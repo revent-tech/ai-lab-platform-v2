@@ -39,7 +39,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
 
   return (
     <section
-      className="relative isolate overflow-hidden pt-[clamp(50px,5vw,86px)] pb-[42px] text-center before:absolute before:inset-0 before:-z-[2] before:bg-[radial-gradient(#7c819b_.85px,transparent_1px)] before:bg-size-[18px_18px] before:bg-center before:content-[''] before:[mask-image:linear-gradient(transparent_8%,rgb(22_24_55/.28)_62%,transparent_97%)] max-[780px]:pt-[52px]"
+      className="relative isolate overflow-hidden pt-[clamp(50px,5vw,86px)] pb-[42px] text-center before:absolute before:inset-0 before:-z-[2] before:bg-[radial-gradient(var(--text-muted)_.85px,transparent_1px)] before:bg-size-[18px_18px] before:bg-center before:content-[''] before:[mask-image:linear-gradient(transparent_8%,rgb(22_24_55/.28)_62%,transparent_97%)] max-[780px]:pt-[52px]"
       onKeyDown={(e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         const next = move(deck.current + (e.key === "ArrowRight" ? 1 : -1));
@@ -51,10 +51,10 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           14 AI agents available <Icon name="next" />
         </a>
       </Badge>
-      <h1 className="mx-auto mt-[26px] mb-[23px] text-[clamp(68px,7.25vw,116px)] leading-[1.065] tracking-[-0.055em] max-[780px]:text-[9.6vw] max-[560px]:mt-6 max-[560px]:mb-[19px] max-[560px]:text-[10.1vw] max-[560px]:leading-[1.04]">
+      <h1 className="mx-auto mt-[26px] mb-[23px] text-[clamp(68px,7.25vw,116px)] leading-[1.065] tracking-[-0.035em] max-[780px]:text-[9.6vw] max-[560px]:mt-6 max-[560px]:mb-[19px] max-[560px]:text-[10.1vw] max-[560px]:leading-[1.04]">
         Your AI workforce,
         <br />
-        <em className="bg-[linear-gradient(135deg,#11c5ce_0%,#5986d8_40%,#895cdf_71%,#e40eeb_100%)] bg-clip-text px-[.06em] text-transparent not-italic forced-colors:text-[CanvasText]">
+        <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic forced-colors:text-[CanvasText]">
           ready on day one.
         </em>
       </h1>
@@ -132,7 +132,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
                 alt=""
                 src={`/media/${a.art}.webp`}
               />
-              <strong className="text-left font-heading text-[calc(var(--w)*.084)] font-[620] tracking-[-0.05em] whitespace-nowrap max-[560px]:text-[calc(var(--w)*.083)]">
+              <strong className="text-left font-heading text-[calc(var(--w)*.084)] font-medium tracking-[-0.03em] whitespace-nowrap max-[560px]:text-[calc(var(--w)*.083)]">
                 {a.name}
               </strong>
             </button>
@@ -168,7 +168,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           <Icon name="right" />
         </Button>
         <button
-          className="absolute left-[calc(100%+14px)] text-[#666]"
+          className="absolute left-[calc(100%+14px)] text-muted-foreground"
           aria-label={paused ? "Play motion" : "Pause motion"}
           onClick={onTogglePaused}
         >

@@ -28,16 +28,16 @@ export function How() {
           {steps.map((s, i) => (
             <button
               key={s.title}
-              className="group block w-full border-t border-border py-[21px] text-left text-[21px] font-medium tracking-[-0.04em]"
+              className="group block w-full border-t border-border py-[21px] text-left text-[21px] font-medium tracking-[-0.01em]"
               aria-pressed={i === step}
               onClick={() => setStep(i)}
             >
-              <span className="mr-[18px] text-sm text-[#777] group-aria-pressed:text-brand">
+              <span className="mr-[18px] text-sm text-muted-foreground group-aria-pressed:text-(--color-brand-purple)">
                 0{i + 1}
               </span>
               {s.title}
               <p
-                className="mt-[9px] ml-[35px] text-base font-normal tracking-[-0.02em]"
+                className="mt-[9px] ml-[35px] text-base font-normal tracking-[-0.01em]"
                 hidden={i !== step}
               >
                 {s.copy}

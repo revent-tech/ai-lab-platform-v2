@@ -12,7 +12,7 @@ function Row({ icon, children }: { icon: IconName; children: string }) {
     <div className={row}>
       <Svg name={icon} />
       {children}
-      <Icon name="check" className="ml-auto text-[#1f9d3a]" />
+      <Icon name="check" className="ml-auto text-(--status-success)" />
     </div>
   );
 }

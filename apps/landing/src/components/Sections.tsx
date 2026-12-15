@@ -64,23 +64,23 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
         <div className="rounded-[28px] bg-wash px-[7%] pt-[7%] pb-[3%] max-[950px]:p-[4%]">
           <div className="reveal overflow-hidden rounded-[18px] bg-white text-sm shadow-[0_14px_40px_rgb(22_24_55/.08)]">
             <div className="flex items-center justify-between bg-muted px-[5%] py-3 text-xs text-muted-foreground">
-              <span className="text-[9px] text-brand">● ● ●</span> app.revent.store/app{" "}
-              <span>Owner</span>
+              <span className="text-[9px] text-(--color-brand-purple)">● ● ●</span>{" "}
+              app.revent.store/app <span>Owner</span>
             </div>
             <div className="px-[7%] py-[5%] max-[520px]:p-[5%]">
               <small className={caption}>Northwind Trading</small>
               <h3 className="max-[520px]:text-xl">Good afternoon, Lina</h3>
               <div className="my-[15px] flex items-stretch gap-2.5">
-                <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,#895cdf_12%,white)] p-3">
+                <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,var(--color-brand-purple)_12%,white)] p-3">
                   <small className={caption}>Needs attention</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.04em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
                     3 drafts to review
                   </strong>
                   <small className={caption}>Growth Officer</small>
                 </div>
                 <div className="flex-1 rounded-xl bg-muted p-3">
                   <small className={caption}>Agents installed</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.04em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
                     8
                   </strong>
                 </div>
@@ -118,7 +118,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
         ].map(([value, label]) => (
           <div
             key={label}
-            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-[620] tracking-[-0.06em] not-first:border-l not-first:border-border max-[520px]:nth-3:border-0"
+            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-medium tracking-[-0.035em] not-first:border-l not-first:border-border max-[520px]:nth-3:border-0"
           >
             {value}
             <small className={cn(caption, "pt-2.5 text-base max-[780px]:text-[13px]")}>
@@ -173,7 +173,7 @@ export function Language() {
         <p
           lang="ar"
           dir="rtl"
-          className="justify-self-end rounded-[22px_22px_4px] bg-[#161837] px-[18px] py-3.5 font-['IBM_Plex_Sans_Arabic','Geeza_Pro',Tahoma,sans-serif] leading-[1.7] tracking-normal text-white"
+          className="justify-self-end rounded-[22px_22px_4px] bg-(--color-navy-850) px-[18px] py-3.5 font-(family-name:--font-arabic) leading-[1.7] tracking-normal text-white"
         >
           سيصل طلبك غدًا قبل الساعة الخامسة مساءً.
         </p>
@@ -254,7 +254,7 @@ export function Trust() {
                 className="mb-5 text-2xl text-sky max-[520px]:float-left max-[520px]:mt-[3px] max-[520px]:mr-3 max-[520px]:mb-0 max-[520px]:text-[19px]"
               />
               <h3 className="max-[520px]:text-[21px]">{c.title}</h3>
-              <p className="mt-2 text-base text-input max-[520px]:clear-both">{c.text}</p>
+              <p className="mt-2 text-base text-on-night max-[520px]:clear-both">{c.text}</p>
             </article>
           ))}
         </div>

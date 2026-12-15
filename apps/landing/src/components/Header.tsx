@@ -147,7 +147,7 @@ export function Header() {
     >
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-[550] backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
+          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-medium backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
           pinned ? barGlass : barRest,
         )}
       >
@@ -169,7 +169,7 @@ export function Header() {
           )}
         >
           <a href="#overview" className={navItem} aria-current={current("overview")}>
-            <Icon name="grid" className="size-4 text-brand max-[960px]:order-1" />
+            <Icon name="grid" className="size-4 text-(--color-brand-purple) max-[960px]:order-1" />
             Product
           </a>
           <a href="#agents" className={navItem} aria-current={current("agents")}>
@@ -237,7 +237,7 @@ export function Header() {
           <Button
             asChild
             size="sm"
-            className="group h-[46px] bg-[linear-gradient(110deg,#263b8c,#3a3f6e_160%)] pr-[19px] pl-[22px] font-semibold shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-[#1d2e73] hover:bg-none max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
+            className="group h-[46px] bg-[linear-gradient(110deg,var(--color-brand-indigo),var(--color-navy-600)_160%)] pr-[19px] pl-[22px] font-medium shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-(--brand-hover) hover:bg-none max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
           >
             <a href={`${APP_URL}/signup`}>
               Get started <Icon name="up" />

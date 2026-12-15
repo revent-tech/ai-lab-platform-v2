@@ -2,13 +2,13 @@ export const APP_URL = "https://ailab.revent.store";
 export const FOUNDER_CALL_URL = "https://calendly.com/dhananjay_revent/30-min-with-dhananjay";
 
 export const tones = [
-  "#895cdf",
-  "#11c5ce",
-  "#f0a204",
-  "#5986d8",
-  "#ec0eb3",
-  "#3dc34a",
-  "#53bef6",
+  "var(--color-brand-purple)",
+  "var(--color-brand-teal)",
+  "var(--color-accent-amber)",
+  "var(--color-brand-blue)",
+  "var(--color-accent-magenta)",
+  "var(--color-accent-green)",
+  "var(--color-accent-sky)",
 ].map((c) => `color-mix(in srgb, ${c} 24%, white)`);
 
 export type IconName =

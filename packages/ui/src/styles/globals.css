@@ -1,29 +1,30 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./brand-tokens.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Revent AI Lab design tokens, mapped onto the shadcn variable names. */
+/* Revent brand tokens, vendored from the brand kit (see brand-tokens.css).
+   The app is on the kit's light theme: set data-theme="light" on <html>. */
+/* shadcn variable names, mapped onto the kit's semantic tokens. */
 :root {
-  --background: #ffffff;
-  --foreground: #161837;
-  --card: #ffffff;
-  --card-foreground: #161837;
-  --popover: #ffffff;
-  --popover-foreground: #161837;
-  --primary: #263b8c;
-  --primary-foreground: #ffffff;
-  --secondary: #eef0f7;
-  --secondary-foreground: #161837;
-  --muted: #f7f8fc;
-  --muted-foreground: #494e6e;
-  --accent: #eef0f7;
-  --accent-foreground: #161837;
-  --destructive: #dc2626;
-  --border: #eef0f7;
-  --input: #b8bcd0;
-  --ring: #895cdf;
-  --brand: #895cdf;
+  --background: var(--surface-base);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--brand-fill);
+  --primary-foreground: var(--text-on-brand);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-card);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--status-danger-fill);
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
   --radius: 1.5rem;
 }
 
@@ -46,13 +47,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand: var(--brand);
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "DM Sans", "Helvetica Neue", system-ui, sans-serif;
-  --font-heading: Manrope, "DM Sans", sans-serif;
+  /* Brand and marketing type is Roboto; the kit's --font-sans is Inter, for product UI. */
+  --font-heading: var(--font-brand);
 }
 
 @layer base {

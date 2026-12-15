@@ -43,12 +43,11 @@ const resources = [
 ] as const satisfies readonly { href: string; icon: IconName; key: string }[];
 
 /** Resting state: a plain surface pill with no border or shadow. */
-const barRest =
-  "h-[74px] border-transparent bg-popover/95 shadow-none dark:bg-transparent dark:backdrop-blur-none";
+const barRest = "h-[74px] border-transparent bg-popover/95 shadow-none dark:bg-transparent";
 
 /** Scrolled state: tinted glass with a bright edge. */
 const barGlass =
-  "h-[66px] border-(--border-default) bg-[linear-gradient(110deg,rgb(17_197_206/.14),color-mix(in_srgb,var(--surface-elevated)_62%,transparent)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] backdrop-blur-2xl backdrop-saturate-200 dark:border-transparent dark:backdrop-saturate-100 dark:shadow-[0_12px_35px_rgb(0_0_0/.25)] dark:[background:linear-gradient(color-mix(in_srgb,var(--color-navy-900)_94%,transparent),color-mix(in_srgb,var(--color-navy-900)_94%,transparent))_padding-box,linear-gradient(115deg,color-mix(in_srgb,var(--color-brand-teal)_42%,transparent),color-mix(in_srgb,var(--color-brand-blue)_30%,transparent),color-mix(in_srgb,var(--color-brand-purple)_55%,transparent))_border-box]";
+  "h-[66px] border-(--border-default) bg-[linear-gradient(110deg,rgb(17_197_206/.14),color-mix(in_srgb,var(--surface-elevated)_62%,transparent)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] dark:border-transparent dark:shadow-[0_12px_35px_rgb(0_0_0/.25)] dark:[background:linear-gradient(color-mix(in_srgb,var(--color-navy-900)_94%,transparent),color-mix(in_srgb,var(--color-navy-900)_94%,transparent))_padding-box,linear-gradient(115deg,color-mix(in_srgb,var(--color-brand-teal)_42%,transparent),color-mix(in_srgb,var(--color-brand-blue)_30%,transparent),color-mix(in_srgb,var(--color-brand-purple)_55%,transparent))_border-box]";
 
 export function Header() {
   const t = useTranslations("header");
@@ -92,7 +91,8 @@ export function Header() {
   // Pin the bar and highlight the nav item for the section in view.
   useEffect(() => {
     function update() {
-      setPinned(window.scrollY > 18);
+      // Two thresholds, so the bar does not flip back and forth while the scroll rests near one.
+      setPinned((was) => (was ? window.scrollY > 8 : window.scrollY > 24));
       const threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 4;
       let id: string | null = null;
       for (const sectionId of SECTION_IDS) {
@@ -174,7 +174,7 @@ export function Header() {
     >
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent ps-[26px] pe-3.5 text-[15px] font-medium backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:ps-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:ps-[18px] max-[960px]:pe-[9px] max-[560px]:h-[60px] max-[560px]:ps-4 max-[560px]:pe-2",
+          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent backdrop-blur-2xl backdrop-saturate-200 ps-[26px] pe-3.5 text-[15px] font-medium transition-[box-shadow,height,border-color] duration-300 max-[1100px]:ps-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:ps-[18px] max-[960px]:pe-[9px] max-[560px]:h-[60px] max-[560px]:ps-4 max-[560px]:pe-2",
           pinned ? barGlass : barRest,
         )}
       >

@@ -30,6 +30,10 @@ function apply() {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 }
 
+// Settle once at startup: the script in <head> read the OS setting before the page loaded, and a
+// browser can still correct it by now, such as the first page of a new Incognito window.
+apply();
+
 media.addEventListener("change", () => {
   if (preference === "system") apply();
 });

@@ -17,6 +17,14 @@ type Locale = (typeof LOCALES)[number];
 const PAGES = { home: "/", pricing: "/pricing" } as const;
 type Page = keyof typeof PAGES;
 
+/** The font files each language's first paint needs, preloaded so text does not wait on the CSS. */
+const PRELOADED_FONTS: Record<Locale, string[]> = {
+  en: [400, 500, 700].map((w) => `/fonts/roboto/roboto-latin-${w}-normal.woff2`),
+  ar: [400, 500, 700].map(
+    (w) => `/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-${w}-normal.woff2`,
+  ),
+};
+
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 /** URL of a page in a locale: English has no prefix, Arabic lives under /ar/. */
@@ -74,6 +82,9 @@ function pageHead(): Plugin {
           attrs: { name: "description", content: meta[page].description },
           injectTo: "head",
         },
+        ...PRELOADED_FONTS[locale].map((href) =>
+          link({ rel: "preload", as: "font", type: "font/woff2", href, crossorigin: "" }),
+        ),
         link({ rel: "canonical", href: SITE_URL + localePath(locale, path) }),
         ...LOCALES.map((l) =>
           link({ rel: "alternate", hreflang: l, href: SITE_URL + localePath(l, path) }),

@@ -8,3 +8,28 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
+
+# Project: AI Lab Platform v2
+
+Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1.4.5.
+
+## Layout
+
+- `apps/landing`: Vite + React + TypeScript web app.
+- `packages/ui`: shared React components (`@repo/ui`).
+- `packages/typescript-config`: shared tsconfig presets (`base`, `react-library`, `vite-react`).
+
+## Conventions
+
+- **Web apps use Vite, not Next.js.** Build output goes to `dist/` (matches `turbo.json`).
+- **Lint and format are root-level only**, via oxlint (`.oxlintrc.json`) and oxfmt (`.oxfmtrc.json`) as turbo root tasks (`//#lint`, `//#format`). Do not add ESLint, Prettier, or per-package lint/format scripts.
+- Apps extend `@repo/typescript-config/vite-react.json`. Each app defines `dev`, `build` and `check-types` scripts.
+- Use `bun` (not npm/yarn/pnpm). Add dependencies with `bun add` in the target workspace.
+
+## Before finishing a change
+
+```sh
+bunx turbo run lint format check-types build
+```
+
+Use `bun run format:fix` to fix formatting.

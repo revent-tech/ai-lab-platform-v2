@@ -1,156 +1,68 @@
-# Turborepo starter
+# AI Lab Platform v2
 
-This Turborepo starter is maintained by the Turborepo core team.
+A [Turborepo](https://turborepo.dev/) monorepo using [Bun](https://bun.sh/) workspaces. Web apps are built with [Vite](https://vite.dev/) and React.
 
-## Using this example
+## Requirements
 
-Run the following command:
-
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `@repo/ui`: a stub React component library for web apps (to be built with [Vite](https://vite.dev/))
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [oxlint](https://oxc.rs/docs/guide/usage/linter) for code linting
-- [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+- Node.js >= 24
+- Bun 1.4.5
 
 ```sh
-cd my-turborepo
-turbo build
+bun install
 ```
 
-Without global `turbo`, use your package manager:
+## Structure
+
+| Path                         | Description                                                      |
+| ---------------------------- | ---------------------------------------------------------------- |
+| `apps/landing`               | Vite + React + TypeScript landing app                            |
+| `packages/ui`                | Shared React component library (`@repo/ui`)                      |
+| `packages/typescript-config` | Shared `tsconfig` presets: `base`, `react-library`, `vite-react` |
+
+New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScript.
+
+## Tooling
+
+- [Turborepo](https://turborepo.dev/) for task orchestration and caching
+- [Vite](https://vite.dev/) for web app dev server and builds
+- [TypeScript](https://www.typescriptlang.org/) for type checking
+- [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
+- [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for formatting (`.oxfmtrc.json`)
+
+Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/tools/oxc) over the whole repo, not per package.
+
+## Commands
+
+Run from the repo root:
 
 ```sh
-cd my-turborepo
-npx turbo build
-bun exec turbo build
-bun exec turbo build
+bun run dev          # start all apps in dev mode (turbo)
+bun run build        # build everything (turbo)
+bun run check-types  # type-check all packages (turbo)
+bun run lint         # oxlint
+bun run lint:fix     # oxlint --fix
+bun run format       # oxfmt --check
+bun run format:fix   # oxfmt (write)
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+`turbo run lint` and `turbo run format` also work and are cached.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Target one workspace with a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
 
 ```sh
-turbo build --filter=@repo/ui
+bunx turbo dev --filter=landing
+bunx turbo build --filter=landing
 ```
 
-Without global `turbo`:
+## Adding a web app
 
-```sh
-npx turbo build --filter=@repo/ui
-bun exec turbo build --filter=@repo/ui
-bun exec turbo build --filter=@repo/ui
-```
+1. Scaffold a Vite React TS app in `apps/<name>` (`bun create vite`).
+2. Extend `@repo/typescript-config/vite-react.json` in its `tsconfig.app.json`.
+3. Give it `dev`, `build` (output to `dist/`) and `check-types` scripts. Do not add per-app lint or format scripts.
+4. Run `bun install` from the root.
 
-### Develop
+## Useful links
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
+- [Turborepo tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
 - [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- [Configuration reference](https://turborepo.dev/docs/reference/configuration)

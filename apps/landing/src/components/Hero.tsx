@@ -39,7 +39,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
 
   return (
     <section
-      className="relative isolate overflow-hidden pt-[clamp(50px,5vw,86px)] pb-[42px] text-center before:absolute before:inset-0 before:-z-[2] before:bg-[radial-gradient(var(--text-muted)_.85px,transparent_1px)] before:bg-size-[18px_18px] before:bg-center before:content-[''] before:[mask-image:linear-gradient(transparent_8%,rgb(22_24_55/.28)_62%,transparent_97%)] max-[780px]:pt-[52px]"
+      className="relative isolate overflow-hidden pt-[clamp(50px,5vw,86px)] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--color-brand-purple)_14%,transparent),transparent_66%)] pb-[42px] text-center before:absolute before:inset-0 before:-z-[2] before:bg-[radial-gradient(var(--text-muted)_.85px,transparent_1px)] before:bg-size-[18px_18px] before:bg-center before:content-[''] before:[mask-image:linear-gradient(transparent_8%,rgb(22_24_55/.28)_62%,transparent_97%)] max-[780px]:pt-[52px]"
       onKeyDown={(e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         const next = move(deck.current + (e.key === "ArrowRight" ? 1 : -1));
@@ -54,7 +54,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
       <h1 className="mx-auto mt-[26px] mb-[23px] text-[clamp(68px,7.25vw,116px)] leading-[1.065] tracking-[-0.035em] max-[780px]:text-[9.6vw] max-[560px]:mt-6 max-[560px]:mb-[19px] max-[560px]:text-[10.1vw] max-[560px]:leading-[1.04]">
         Your AI workforce,
         <br />
-        <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic forced-colors:text-[CanvasText]">
+        <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]">
           ready on day one.
         </em>
       </h1>
@@ -108,7 +108,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="absolute top-0 left-1/2 flex h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [transform:translate(-50%)_translate(calc(var(--pos)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
+              className="absolute top-0 left-1/2 flex h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))] dark:hover:border-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [transform:translate(-50%)_translate(calc(var(--pos)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
               tabIndex={pos === 0 ? 0 : -1}
               style={
                 {
@@ -152,7 +152,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           {featuredAgents.map((a, i) => (
             <button
               key={a.name}
-              className="grid h-6 place-items-center before:size-[7px] before:rounded-lg before:bg-input before:transition-all before:duration-300 before:content-[''] aria-[current=true]:before:w-5 aria-[current=true]:before:bg-foreground"
+              className="grid h-6 place-items-center before:size-[7px] before:rounded-lg before:bg-input dark:before:bg-(--text-muted) before:transition-all before:duration-300 before:content-[''] aria-[current=true]:before:w-5 aria-[current=true]:before:bg-foreground"
               aria-label={`Center ${a.name}`}
               aria-current={(deck.pos[i] ?? 0) === 0}
               onClick={() => move(i)}

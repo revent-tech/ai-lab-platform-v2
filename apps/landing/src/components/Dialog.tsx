@@ -38,7 +38,7 @@ function AgentDetails({ index }: { index: number }) {
   return (
     <>
       <div
-        className="relative mb-5 grid place-items-center rounded-[30px] bg-(--tone) p-5"
+        className="relative mb-5 grid place-items-center rounded-[30px] border border-transparent p-5 bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))]"
         style={{ "--tone": tones[a.art] } as CSSProperties}
       >
         <img className="w-[175px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />
@@ -73,7 +73,7 @@ function TourStep({ step, onChange }: { step: number; onChange: Props["onChange"
         <h3>{current.title}</h3>
       </DialogTitle>
       <DialogDescription className="mt-3.5 mb-[22px]">{current.copy}</DialogDescription>
-      <div className="mx-auto my-[25px] w-full rounded-[21px] bg-white p-7 text-left shadow-[0_16px_44px_rgb(22_24_55/.08)] max-[560px]:p-5">
+      <div className="mx-auto my-[25px] w-full rounded-[21px] bg-popover p-7 text-left shadow-[0_16px_44px_rgb(22_24_55/.08)] dark:border dark:border-(--border-default) max-[560px]:p-5">
         <Preview key={step} step={step} />
       </div>
       <div className={cn(buttonRow, "justify-between")}>

@@ -47,7 +47,7 @@ export function How() {
         </div>
       </div>
       <div className="relative grid min-h-[490px] place-items-center rounded-[30px] bg-wash-soft p-[8%] max-[780px]:min-h-[400px] max-[560px]:p-[5%]">
-        <div className="w-[min(100%,390px)] rounded-[21px] bg-white p-7 text-left shadow-[0_16px_44px_rgb(22_24_55/.08)] max-[560px]:p-5 *:animate-rise">
+        <div className="w-[min(100%,390px)] rounded-[21px] bg-popover p-7 text-left shadow-[0_16px_44px_rgb(22_24_55/.08)] dark:border dark:border-(--border-default) dark:shadow-[0_24px_60px_rgb(0_0_0/.4)] max-[560px]:p-5 *:animate-rise">
           <Preview key={step} step={step} />
         </div>
         <small className="absolute bottom-[6%] text-muted-foreground">

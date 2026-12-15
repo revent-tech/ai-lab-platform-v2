@@ -1,6 +1,7 @@
 export const APP_URL = "https://ailab.revent.store";
 export const FOUNDER_CALL_URL = "https://calendly.com/dhananjay_revent/30-min-with-dhananjay";
 
+/** Brand colours behind each artwork; cards tint them per theme. */
 export const tones = [
   "var(--color-brand-purple)",
   "var(--color-brand-teal)",
@@ -9,7 +10,7 @@ export const tones = [
   "var(--color-accent-magenta)",
   "var(--color-accent-green)",
   "var(--color-accent-sky)",
-].map((c) => `color-mix(in srgb, ${c} 24%, white)`);
+];
 
 export type IconName =
   | "grid"
@@ -31,7 +32,10 @@ export type IconName =
   | "exec"
   | "support"
   | "search"
-  | "pulse";
+  | "pulse"
+  | "sun"
+  | "moon"
+  | "monitor";
 
 export type Agent = {
   name: string;

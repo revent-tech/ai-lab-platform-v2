@@ -2,10 +2,10 @@
 @import "tw-animate-css";
 @import "./brand-tokens.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 /* Revent brand tokens, vendored from the brand kit (see brand-tokens.css).
-   The app is on the kit's light theme: set data-theme="light" on <html>. */
+   Dark is the kit default (:root); light is [data-theme="light"]. Set data-theme on <html>. */
 /* shadcn variable names, mapped onto the kit's semantic tokens. */
 :root {
   --background: var(--surface-base);
@@ -26,6 +26,20 @@
   --border: var(--border-subtle);
   --input: var(--border-strong);
   --radius: 1.5rem;
+  --primary-hover: var(--brand-fill-hover);
+  --link: var(--brand);
+}
+
+/* Dark, per the Revent-Source reference: navy-850 panels, 12% borders, inverted
+   (light) filled buttons, and a lavender accent for links and markers. */
+[data-theme="dark"] {
+  --popover: var(--color-navy-850);
+  --primary: var(--text-primary);
+  --primary-foreground: var(--surface-base);
+  --primary-hover: color-mix(in srgb, var(--color-brand-purple) 24%, white);
+  --secondary: var(--color-navy-800);
+  --border: var(--border-default);
+  --link: color-mix(in srgb, var(--color-brand-purple) 60%, white);
 }
 
 @theme inline {
@@ -47,6 +61,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  /* Brand colour for text and icons; --primary is the fill behind white text. */
+  --color-brand: var(--link);
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);

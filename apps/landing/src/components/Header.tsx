@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
+import type { ThemePreference } from "../lib/theme";
+import { scrollToTop } from "../lib/scroll";
+import { useTheme } from "../lib/theme";
 import { Icon } from "./Icon";
 
 const SECTION_IDS = [
@@ -16,8 +19,14 @@ const SECTION_IDS = [
 ];
 const NAV_IDS = ["overview", "agents", "how"];
 
+const themeOptions: Record<ThemePreference, { icon: IconName; label: string }> = {
+  system: { icon: "monitor", label: "System theme" },
+  light: { icon: "sun", label: "Light theme" },
+  dark: { icon: "moon", label: "Dark theme" },
+};
+
 const navItem =
-  "flex items-center gap-[7px] rounded-[30px] px-[clamp(10px,1.05vw,17px)] py-2.5 whitespace-nowrap transition-colors duration-200 hover:bg-muted hover:text-primary aria-[current]:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-[current]:text-primary aria-expanded:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-expanded:text-primary max-[1100px]:px-2.5 max-[960px]:justify-between max-[960px]:rounded-[14px] max-[960px]:px-4 max-[960px]:py-3";
+  "flex items-center gap-[7px] rounded-[30px] px-[clamp(10px,1.05vw,17px)] py-2.5 whitespace-nowrap transition-colors duration-200 hover:bg-muted hover:text-brand aria-[current]:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-[current]:text-brand aria-expanded:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-expanded:text-brand dark:hover:bg-(--color-navy-700) dark:hover:text-foreground dark:aria-[current]:bg-(--color-navy-700) dark:aria-[current]:text-foreground dark:aria-expanded:bg-(--color-navy-700) dark:aria-expanded:text-foreground max-[1100px]:px-2.5 max-[960px]:justify-between max-[960px]:rounded-[14px] max-[960px]:px-4 max-[960px]:py-3";
 
 const resources: { href: string; icon: IconName; label: string }[] = [
   { href: "#tour", icon: "play", label: "Video tour" },
@@ -30,14 +39,16 @@ const resources: { href: string; icon: IconName; label: string }[] = [
   { href: FOUNDER_CALL_URL, icon: "hr", label: "Talk to a founder" },
 ];
 
-/** Resting state: a plain white pill with no border or shadow. */
-const barRest = "h-[74px] border-transparent bg-white/95 shadow-none";
+/** Resting state: a plain surface pill with no border or shadow. */
+const barRest =
+  "h-[74px] border-transparent bg-popover/95 shadow-none dark:bg-transparent dark:backdrop-blur-none";
 
 /** Scrolled state: tinted glass with a bright edge. */
 const barGlass =
-  "h-[66px] border-white/70 bg-[linear-gradient(110deg,rgb(17_197_206/.14),rgb(255_255_255/.62)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] backdrop-blur-2xl backdrop-saturate-200";
+  "h-[66px] border-(--border-default) bg-[linear-gradient(110deg,rgb(17_197_206/.14),color-mix(in_srgb,var(--surface-elevated)_62%,transparent)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] backdrop-blur-2xl backdrop-saturate-200 dark:border-transparent dark:backdrop-saturate-100 dark:shadow-[0_12px_35px_rgb(0_0_0/.25)] dark:[background:linear-gradient(color-mix(in_srgb,var(--color-navy-900)_94%,transparent),color-mix(in_srgb,var(--color-navy-900)_94%,transparent))_padding-box,linear-gradient(115deg,color-mix(in_srgb,var(--color-brand-teal)_42%,transparent),color-mix(in_srgb,var(--color-brand-blue)_30%,transparent),color-mix(in_srgb,var(--color-brand-purple)_55%,transparent))_border-box]";
 
 export function Header() {
+  const { preference, next, cycle } = useTheme();
   const [navOpen, setNavOpen] = useState(false);
   const [resOpen, setResOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -151,10 +162,15 @@ export function Header() {
           pinned ? barGlass : barRest,
         )}
       >
-        <a className="flex items-center justify-center" href="#top">
+        <a className="flex items-center justify-center" href="/" onClick={scrollToTop}>
           <img
-            className="h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px]"
+            className="h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:hidden"
             src="/media/revent-lab-logo.svg"
+            alt="Revent Lab"
+          />
+          <img
+            className="hidden h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:block"
+            src="/media/revent-lab-logo-dark.svg"
             alt="Revent Lab"
           />
         </a>
@@ -165,7 +181,7 @@ export function Header() {
           className={cn(
             "relative flex items-center justify-center gap-0.5 max-[960px]:hidden",
             navOpen &&
-              "animate-pop rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:left-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
+              "animate-pop rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:left-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
           )}
         >
           <a href="#overview" className={navItem} aria-current={current("overview")}>
@@ -207,24 +223,24 @@ export function Header() {
             hidden={!resOpen}
             onPointerEnter={hoverOpen}
             onPointerLeave={hoverClose}
-            className="animate-pop absolute top-[calc(100%+22px)] before:absolute before:inset-x-0 before:-top-[22px] before:h-[22px] before:content-[''] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
+            className="animate-pop absolute top-[calc(100%+22px)] before:absolute before:inset-x-0 before:-top-[22px] before:h-[22px] before:content-[''] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
           >
             {resources.map((r) => (
               <a
                 key={r.label}
                 href={r.href}
-                className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-primary max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
+                className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-brand max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
               >
                 <Icon
                   name={r.icon}
-                  className="box-content shrink-0 rounded-[9px] bg-secondary p-[7px] text-primary"
+                  className="box-content shrink-0 rounded-[9px] bg-secondary p-[7px] text-brand"
                 />
                 {r.label}
               </a>
             ))}
           </div>
           <a
-            className={cn(navItem, "hidden text-primary max-[560px]:flex")}
+            className={cn(navItem, "hidden text-brand max-[560px]:flex")}
             href={`${APP_URL}/login`}
           >
             Sign in <Icon name="up" />
@@ -237,12 +253,21 @@ export function Header() {
           <Button
             asChild
             size="sm"
-            className="group h-[46px] bg-[linear-gradient(110deg,var(--color-brand-indigo),var(--color-navy-600)_160%)] pr-[19px] pl-[22px] font-medium shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-(--brand-hover) hover:bg-none max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
+            className="group h-[46px] bg-[linear-gradient(110deg,var(--color-brand-indigo),var(--color-navy-600)_160%)] pr-[19px] pl-[22px] font-medium shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-(--brand-hover) hover:bg-none dark:bg-none dark:shadow-none dark:hover:bg-(--primary-hover) max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
           >
             <a href={`${APP_URL}/signup`}>
               Get started <Icon name="up" />
             </a>
           </Button>
+          <button
+            type="button"
+            className="grid size-[42px] place-content-center rounded-full bg-secondary text-lg hover:text-brand dark:hover:bg-(--color-navy-700) dark:hover:text-foreground max-[560px]:size-[39px]"
+            aria-label={`${themeOptions[preference].label}. Switch to ${themeOptions[next].label.toLowerCase()}`}
+            title={`${themeOptions[preference].label} (click for ${themeOptions[next].label.toLowerCase()})`}
+            onClick={cycle}
+          >
+            <Icon name={themeOptions[preference].icon} />
+          </button>
           <button
             ref={menuRef}
             id="menu"

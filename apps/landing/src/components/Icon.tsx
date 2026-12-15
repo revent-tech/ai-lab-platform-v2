@@ -22,6 +22,9 @@ const paths: Record<IconName, string> = {
   support: "M3 15v-4a9 9 0 0118 0v6q0 5-8 5M3 11h4v7H3zM21 11h-4v7h4z",
   search: "M17 10a7 7 0 11-14 0 7 7 0 0114 0zm-2 5 6 6",
   pulse: "M1 12h5l4-9 4 18 4-9h5",
+  sun: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  moon: "M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z",
+  monitor: "M3 4h18v12H3zM8 20h8M12 16v4",
 };
 
 const filled = new Set<IconName>(["play", "pause"]);

@@ -35,7 +35,7 @@ export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void 
             group === departments[0] || group === a.department ? (
               <button
                 key={a.name}
-                className="reveal relative rounded-[20px] bg-white p-[22px] text-left transition-transform duration-200 hover:[transform:translateY(-4px)]"
+                className="reveal relative rounded-[20px] bg-popover p-[22px] dark:border dark:border-border dark:hover:border-brand text-left transition-transform duration-200 hover:[transform:translateY(-4px)]"
                 onClick={() => onOpenAgent(i)}
               >
                 <img className="w-[70px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />

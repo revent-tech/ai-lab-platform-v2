@@ -59,16 +59,9 @@
   /* The kit's dark-theme text-secondary, used on the dark Trust section. */
   --color-on-night: #b8bcd0;
 
-  --background-image-wash: linear-gradient(
-    125deg,
-    color-mix(in srgb, var(--color-brand-teal) 14%, white),
-    color-mix(in srgb, var(--color-brand-purple) 20%, white)
-  );
-  --background-image-wash-soft: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--color-brand-teal) 15%, white),
-    color-mix(in srgb, var(--color-brand-purple) 18%, white)
-  );
+  /* Stops are set per theme in the base layer below. */
+  --background-image-wash: var(--wash);
+  --background-image-wash-soft: var(--wash-soft);
 
   --animate-float: float 5s ease-in-out infinite alternate;
   --animate-float-slow: float 6s ease-in-out infinite alternate;
@@ -114,6 +107,30 @@
 }
 
 @layer base {
+  /* Washes: pastel brand tints on light; teal to navy to purple on dark. */
+  html {
+    color-scheme: dark;
+    --wash: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-brand-teal) 12%, var(--color-navy-950)),
+      var(--color-navy-850) 45%,
+      color-mix(in srgb, var(--color-brand-purple) 19%, var(--color-navy-950))
+    );
+    --wash-soft: var(--wash);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --wash: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--color-brand-teal) 14%, var(--surface-base)),
+      color-mix(in srgb, var(--color-brand-purple) 20%, var(--surface-base))
+    );
+    --wash-soft: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-brand-teal) 15%, var(--surface-base)),
+      color-mix(in srgb, var(--color-brand-purple) 18%, var(--surface-base))
+    );
+  }
   html {
     --bar-bottom: 76px;
     --anchor-gap: 28px;
@@ -148,7 +165,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   a:hover {
-    color: var(--primary);
+    color: var(--brand);
   }
 
   h1,

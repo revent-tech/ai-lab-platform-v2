@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { APP_URL, FOUNDER_CALL_URL, agents, type IconName } from "../data";
 import { anchor, block, buttonRow, textLink, wrap } from "../lib/layout";
 import { Icon } from "./Icon";
+import { scrollToTop } from "../lib/scroll";
 
 /** Small grey caption used inside cards. */
 const caption = "block font-normal tracking-normal text-muted-foreground";
@@ -52,7 +53,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
               "Trace each recommendation to its source.",
               "Approve what gets published or paid for.",
             ].map((text) => (
-              <li key={text} className="my-3 flex gap-3 before:text-primary before:content-['✓']">
+              <li key={text} className="my-3 flex gap-3 before:text-brand before:content-['✓']">
                 {text}
               </li>
             ))}
@@ -62,7 +63,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
           </Button>
         </div>
         <div className="rounded-[28px] bg-wash px-[7%] pt-[7%] pb-[3%] max-[950px]:p-[4%]">
-          <div className="reveal overflow-hidden rounded-[18px] bg-white text-sm shadow-[0_14px_40px_rgb(22_24_55/.08)]">
+          <div className="reveal overflow-hidden rounded-[18px] bg-popover text-sm shadow-[0_14px_40px_rgb(22_24_55/.08)] dark:border dark:border-(--border-default) dark:shadow-[0_24px_60px_rgb(0_0_0/.4)]">
             <div className="flex items-center justify-between bg-muted px-[5%] py-3 text-xs text-muted-foreground">
               <span className="text-[9px] text-(--color-brand-purple)">● ● ●</span>{" "}
               app.revent.store/app <span>Owner</span>
@@ -71,7 +72,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
               <small className={caption}>Northwind Trading</small>
               <h3 className="max-[520px]:text-xl">Good afternoon, Lina</h3>
               <div className="my-[15px] flex items-stretch gap-2.5">
-                <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,var(--color-brand-purple)_12%,white)] p-3">
+                <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,var(--color-brand-purple)_12%,var(--surface-base))] p-3">
                   <small className={caption}>Needs attention</small>
                   <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
                     3 drafts to review
@@ -167,13 +168,13 @@ export function Language() {
           <img src="/media/3.webp" width="58" alt="" />
           Customer Copilot
         </div>
-        <p className="justify-self-start rounded-[22px_22px_22px_4px] bg-white px-[18px] py-3.5 text-foreground">
+        <p className="justify-self-start rounded-[22px_22px_22px_4px] bg-popover px-[18px] dark:border dark:border-(--border-default) py-3.5 text-foreground">
           When will my order arrive?
         </p>
         <p
           lang="ar"
           dir="rtl"
-          className="justify-self-end rounded-[22px_22px_4px] bg-(--color-navy-850) px-[18px] py-3.5 font-(family-name:--font-arabic) leading-[1.7] tracking-normal text-white"
+          className="justify-self-end rounded-[22px_22px_4px] bg-(--color-navy-850) px-[18px] py-3.5 dark:bg-(--color-brand-indigo) font-(family-name:--font-arabic) leading-[1.7] tracking-normal text-white"
         >
           سيصل طلبك غدًا قبل الساعة الخامسة مساءً.
         </p>
@@ -306,7 +307,11 @@ export function Integrations() {
             className="reveal flex items-center gap-2.5 rounded-[18px] border border-border bg-muted px-5 py-[13px] transition-transform duration-300 hover:[transform:translateY(-4px)] max-[780px]:p-2.5 max-[780px]:text-sm"
           >
             {"logo" in t ? (
-              <img className={toolIcon} alt="" src={`/media/tools/${t.logo}.svg`} />
+              <img
+                className={cn(toolIcon, "dark:rounded-md dark:bg-white dark:p-[3px]")}
+                alt=""
+                src={`/media/tools/${t.logo}.svg`}
+              />
             ) : (
               <Icon name={t.icon} className={toolIcon} />
             )}
@@ -326,7 +331,7 @@ export function Brief() {
     <section
       className={cn(
         wrap,
-        "flex items-center justify-between gap-6 rounded-[26px] bg-secondary p-11 max-[780px]:flex-col max-[780px]:items-start max-[780px]:gap-3 max-[780px]:p-[25px] max-[520px]:p-5",
+        "flex items-center justify-between gap-6 rounded-[26px] bg-secondary p-11 dark:border dark:border-border dark:bg-popover max-[780px]:flex-col max-[780px]:items-start max-[780px]:gap-3 max-[780px]:p-[25px] max-[520px]:p-5",
       )}
       id="brief"
     >
@@ -579,8 +584,21 @@ export function Footer() {
         "flex flex-wrap items-center justify-center gap-[18px] py-[42px] text-sm max-[560px]:gap-[15px]",
       )}
     >
-      <a className="mr-auto flex items-center justify-center max-[780px]:w-full" href="#top">
-        <img className="h-auto w-[123px]" src="/media/revent-lab-logo.svg" alt="Revent Lab" />
+      <a
+        className="mr-auto flex items-center justify-center max-[780px]:w-full"
+        href="/"
+        onClick={scrollToTop}
+      >
+        <img
+          className="h-auto w-[123px] dark:hidden"
+          src="/media/revent-lab-logo.svg"
+          alt="Revent Lab"
+        />
+        <img
+          className="hidden h-auto w-[123px] dark:block"
+          src="/media/revent-lab-logo-dark.svg"
+          alt="Revent Lab"
+        />
       </a>
       {footerLinks.map(([label, path]) => (
         <a key={path} href={`${APP_URL}/${path}`}>

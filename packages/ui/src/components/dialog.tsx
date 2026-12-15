@@ -40,9 +40,12 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
+  /** Screen-reader text of the close button, for localized pages. */
+  closeLabel?: string;
 }) {
   return (
     <DialogPortal>
@@ -59,10 +62,10 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-3.5 right-3.5 z-10 grid size-[39px] cursor-pointer place-items-center rounded-full border border-input bg-background text-foreground transition-colors outline-none hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
+            className="absolute end-3.5 top-3.5 z-10 grid size-[39px] cursor-pointer place-items-center rounded-full border border-input bg-background text-foreground transition-colors outline-none hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4"
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

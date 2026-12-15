@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent,
+} from "react";
+import { useLocale, useTranslations } from "use-intl";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
-import type { ThemePreference } from "../lib/theme";
+import { localePath, saveLocaleCookie, switchPath } from "../i18n";
 import { scrollToTop } from "../lib/scroll";
 import { useTheme } from "../lib/theme";
 import { Icon } from "./Icon";
@@ -19,25 +26,21 @@ const SECTION_IDS = [
 ];
 const NAV_IDS = ["overview", "agents", "how"];
 
-const themeOptions: Record<ThemePreference, { icon: IconName; label: string }> = {
-  system: { icon: "monitor", label: "System theme" },
-  light: { icon: "sun", label: "Light theme" },
-  dark: { icon: "moon", label: "Dark theme" },
-};
+const themeIcons = { system: "monitor", light: "sun", dark: "moon" } as const;
 
 const navItem =
   "flex items-center gap-[7px] rounded-[30px] px-[clamp(10px,1.05vw,17px)] py-2.5 whitespace-nowrap transition-colors duration-200 hover:bg-muted hover:text-brand aria-[current]:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-[current]:text-brand aria-expanded:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-expanded:text-brand dark:hover:bg-(--color-navy-700) dark:hover:text-foreground dark:aria-[current]:bg-(--color-navy-700) dark:aria-[current]:text-foreground dark:aria-expanded:bg-(--color-navy-700) dark:aria-expanded:text-foreground max-[1100px]:px-2.5 max-[960px]:justify-between max-[960px]:rounded-[14px] max-[960px]:px-4 max-[960px]:py-3";
 
-const resources: { href: string; icon: IconName; label: string }[] = [
-  { href: "#tour", icon: "play", label: "Video tour" },
-  { href: "#integrations", icon: "pulse", label: "Integrations" },
-  { href: "#brief", icon: "pages", label: "Product briefs" },
-  { href: "#updates", icon: "growth", label: "Product updates" },
-  { href: "#faq", icon: "support", label: "FAQs" },
-  { href: `${APP_URL}/security`, icon: "shield", label: "Security" },
-  { href: `${APP_URL}/changelog`, icon: "history", label: "Changelog" },
-  { href: FOUNDER_CALL_URL, icon: "hr", label: "Talk to a founder" },
-];
+const resources = [
+  { href: "#tour", icon: "play", key: "tour" },
+  { href: "#integrations", icon: "pulse", key: "integrations" },
+  { href: "#brief", icon: "pages", key: "briefs" },
+  { href: "#updates", icon: "growth", key: "updates" },
+  { href: "#faq", icon: "support", key: "faqs" },
+  { href: `${APP_URL}/security`, icon: "shield", key: "security" },
+  { href: `${APP_URL}/changelog`, icon: "history", key: "changelog" },
+  { href: FOUNDER_CALL_URL, icon: "hr", key: "founder" },
+] as const satisfies readonly { href: string; icon: IconName; key: string }[];
 
 /** Resting state: a plain surface pill with no border or shadow. */
 const barRest =
@@ -48,7 +51,17 @@ const barGlass =
   "h-[66px] border-(--border-default) bg-[linear-gradient(110deg,rgb(17_197_206/.14),color-mix(in_srgb,var(--surface-elevated)_62%,transparent)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] backdrop-blur-2xl backdrop-saturate-200 dark:border-transparent dark:backdrop-saturate-100 dark:shadow-[0_12px_35px_rgb(0_0_0/.25)] dark:[background:linear-gradient(color-mix(in_srgb,var(--color-navy-900)_94%,transparent),color-mix(in_srgb,var(--color-navy-900)_94%,transparent))_padding-box,linear-gradient(115deg,color-mix(in_srgb,var(--color-brand-teal)_42%,transparent),color-mix(in_srgb,var(--color-brand-blue)_30%,transparent),color-mix(in_srgb,var(--color-brand-purple)_55%,transparent))_border-box]";
 
 export function Header() {
+  const t = useTranslations("header");
+  const common = useTranslations("common");
+  const locale = useLocale();
+  const otherLocale = locale === "en" ? "ar" : "en";
   const { preference, next, cycle } = useTheme();
+  // Just before the language link is followed: keep the current section, and save the
+  // choice for the app's pages, such as /login and /app.
+  const switchLanguage = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    e.currentTarget.href = switchPath(otherLocale);
+    saveLocaleCookie(otherLocale);
+  };
   const [navOpen, setNavOpen] = useState(false);
   const [resOpen, setResOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -158,44 +171,48 @@ export function Header() {
     >
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-medium backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
+          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent ps-[26px] pe-3.5 text-[15px] font-medium backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:ps-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:ps-[18px] max-[960px]:pe-[9px] max-[560px]:h-[60px] max-[560px]:ps-4 max-[560px]:pe-2",
           pinned ? barGlass : barRest,
         )}
       >
-        <a className="flex items-center justify-center" href="/" onClick={scrollToTop}>
+        <a
+          className="flex items-center justify-center"
+          href={localePath(locale)}
+          onClick={scrollToTop}
+        >
           <img
             className="h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:hidden"
             src="/media/revent-lab-logo.svg"
-            alt="Revent Lab"
+            alt={common("logoAlt")}
           />
           <img
             className="hidden h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:block"
             src="/media/revent-lab-logo-dark.svg"
-            alt="Revent Lab"
+            alt={common("logoAlt")}
           />
         </a>
         <nav
           ref={navRef}
           id="navigation"
-          aria-label="Main"
+          aria-label={t("navLabel")}
           className={cn(
             "relative flex items-center justify-center gap-0.5 max-[960px]:hidden",
             navOpen &&
-              "animate-pop rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:left-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
+              "animate-pop rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:start-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
           )}
         >
           <a href="#overview" className={navItem} aria-current={current("overview")}>
             <Icon name="grid" className="size-4 text-(--color-brand-purple) max-[960px]:order-1" />
-            Product
+            {t("product")}
           </a>
           <a href="#agents" className={navItem} aria-current={current("agents")}>
-            Agents
+            {t("agents")}
           </a>
           <a href="#how" className={navItem} aria-current={current("how")}>
-            How it works
+            {t("how")}
           </a>
           <a href={`${APP_URL}/pricing`} className={navItem}>
-            Pricing
+            {t("pricing")}
           </a>
           <button
             ref={resourcesRef}
@@ -212,7 +229,7 @@ export function Header() {
               setResOpen((open) => !open);
             }}
           >
-            Resources{" "}
+            {t("resources")}{" "}
             <Icon
               name="down"
               className="w-3.5 transition-transform duration-200 group-aria-expanded:rotate-180"
@@ -223,11 +240,11 @@ export function Header() {
             hidden={!resOpen}
             onPointerEnter={hoverOpen}
             onPointerLeave={hoverClose}
-            className="animate-pop absolute top-[calc(100%+22px)] before:absolute before:inset-x-0 before:-top-[22px] before:h-[22px] before:content-[''] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
+            className="animate-pop absolute top-[calc(100%+22px)] before:absolute before:inset-x-0 before:-top-[22px] before:h-[22px] before:content-[''] -end-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
           >
             {resources.map((r) => (
               <a
-                key={r.label}
+                key={r.key}
                 href={r.href}
                 className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-brand max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
               >
@@ -235,7 +252,7 @@ export function Header() {
                   name={r.icon}
                   className="box-content shrink-0 rounded-[9px] bg-secondary p-[7px] text-brand"
                 />
-                {r.label}
+                {t(`links.${r.key}`)}
               </a>
             ))}
           </div>
@@ -243,36 +260,55 @@ export function Header() {
             className={cn(navItem, "hidden text-brand max-[560px]:flex")}
             href={`${APP_URL}/login`}
           >
-            Sign in <Icon name="up" />
+            {t("signIn")} <Icon name="up" />
+          </a>
+          <a
+            className={cn(navItem, "hidden max-[560px]:flex")}
+            href={localePath(otherLocale)}
+            onClick={switchLanguage}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+          >
+            {t("otherLanguage")}
           </a>
         </nav>
         <div className="flex items-center justify-center gap-[22px] whitespace-nowrap max-[1100px]:gap-[13px] max-[560px]:gap-[7px]">
+          <a
+            href={localePath(otherLocale)}
+            onClick={switchLanguage}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+            aria-label={t("otherLanguageLabel")}
+            className="max-[560px]:hidden"
+          >
+            {t("otherLanguage")}
+          </a>
           <a href={`${APP_URL}/login`} className="max-[560px]:hidden">
-            Sign in
+            {t("signIn")}
           </a>
           <Button
             asChild
             size="sm"
-            className="group h-[46px] bg-[linear-gradient(110deg,var(--color-brand-indigo),var(--color-navy-600)_160%)] pr-[19px] pl-[22px] font-medium shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-(--brand-hover) hover:bg-none dark:bg-none dark:shadow-none dark:hover:bg-(--primary-hover) max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
+            className="group h-[46px] bg-[linear-gradient(110deg,var(--color-brand-indigo),var(--color-navy-600)_160%)] ps-[22px] pe-[19px] font-medium shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-(--brand-hover) hover:bg-none dark:bg-none dark:shadow-none dark:hover:bg-(--primary-hover) max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5 rtl:group-hover:[&_i]:-translate-x-0.5"
           >
             <a href={`${APP_URL}/signup`}>
-              Get started <Icon name="up" />
+              {t("getStarted")} <Icon name="up" />
             </a>
           </Button>
           <button
             type="button"
             className="grid size-[42px] place-content-center rounded-full bg-secondary text-lg hover:text-brand dark:hover:bg-(--color-navy-700) dark:hover:text-foreground max-[560px]:size-[39px]"
-            aria-label={`${themeOptions[preference].label}. Switch to ${themeOptions[next].label.toLowerCase()}`}
-            title={`${themeOptions[preference].label} (click for ${themeOptions[next].label.toLowerCase()})`}
+            aria-label={`${t(`theme.${preference}.label`)}. ${t(`theme.${next}.switchTo`)}`}
+            title={`${t(`theme.${preference}.label`)}. ${t(`theme.${next}.switchTo`)}`}
             onClick={cycle}
           >
-            <Icon name={themeOptions[preference].icon} />
+            <Icon name={themeIcons[preference]} />
           </button>
           <button
             ref={menuRef}
             id="menu"
             className="group hidden size-[42px] place-content-center gap-[5px] rounded-full bg-secondary max-[960px]:grid max-[560px]:size-[39px]"
-            aria-label="Toggle navigation"
+            aria-label={t("toggleNav")}
             aria-controls="navigation"
             aria-expanded={navOpen}
             onClick={() => {

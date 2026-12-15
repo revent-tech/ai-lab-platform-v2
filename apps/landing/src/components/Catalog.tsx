@@ -2,22 +2,23 @@ import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import { APP_URL, agents, departments } from "../data";
 import { anchor, block, buttonRow, wrap } from "../lib/layout";
 import { Icon } from "./Icon";
 
 export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void }) {
-  const [group, setGroup] = useState(departments[0]);
+  const t = useTranslations("catalog");
+  const tAgents = useTranslations("agents");
+  const tDepartments = useTranslations("departments");
+  const [group, setGroup] = useState<(typeof departments)[number]>("all");
 
   return (
     <section className={cn("bg-muted", anchor)} id="agents">
       <div className={cn(wrap, block)}>
-        <Badge variant="eyebrow">Agent marketplace</Badge>
-        <h2>Meet your team.</h2>
-        <p>
-          Choose a department to see what each agent does. Open a card for details and a link to its
-          guide.
-        </p>
+        <Badge variant="eyebrow">{t("eyebrow")}</Badge>
+        <h2>{t("title")}</h2>
+        <p>{t("body")}</p>
         <div className="mt-6 mb-[34px] flex flex-wrap items-center justify-start gap-2">
           {departments.map((d) => (
             <button
@@ -26,22 +27,22 @@ export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void 
               aria-pressed={d === group}
               onClick={() => setGroup(d)}
             >
-              {d}
+              {tDepartments(d)}
             </button>
           ))}
         </div>
         <div className="grid grid-cols-3 gap-3.5 max-[950px]:grid-cols-2 max-[560px]:grid-cols-1">
           {agents.map((a, i) =>
-            group === departments[0] || group === a.department ? (
+            group === "all" || group === a.department ? (
               <button
-                key={a.name}
-                className="reveal relative rounded-[20px] bg-popover p-[22px] dark:border dark:border-border dark:hover:border-brand text-left transition-transform duration-200 hover:[transform:translateY(-4px)]"
+                key={a.slug}
+                className="reveal relative rounded-[20px] bg-popover p-[22px] dark:border dark:border-border dark:hover:border-brand text-start transition-transform duration-200 hover:[transform:translateY(-4px)]"
                 onClick={() => onOpenAgent(i)}
               >
                 <img className="w-[70px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />
-                <Icon name="up" className="absolute top-6 right-[22px]" />
-                <h3>{a.name}</h3>
-                <p className="mt-[5px] text-base">{a.summary}</p>
+                <Icon name="up" className="absolute end-[22px] top-6" />
+                <h3>{tAgents(`${a.slug}.name`)}</h3>
+                <p className="mt-[5px] text-base">{tAgents(`${a.slug}.summary`)}</p>
               </button>
             ) : null,
           )}
@@ -49,11 +50,11 @@ export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void 
         <div className={buttonRow}>
           <Button asChild>
             <a href={`${APP_URL}/explore`}>
-              Browse marketplace <Icon name="up" />
+              {t("browse")} <Icon name="up" />
             </a>
           </Button>
           <Button asChild variant="outline">
-            <a href={`${APP_URL}/pricing`}>Compare plans</a>
+            <a href={`${APP_URL}/pricing`}>{t("compare")}</a>
           </Button>
         </div>
       </div>

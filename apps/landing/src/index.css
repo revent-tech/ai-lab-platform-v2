@@ -191,6 +191,21 @@
   }
 }
 
+/*
+ * Arabic pages: IBM Plex Sans Arabic, with Roboto kept for Latin words such as product names.
+ * Kept outside the layers so it overrides the Latin tracking and leading utilities: letter
+ * spacing breaks the joins between Arabic letters, and Arabic needs taller lines.
+ */
+html:lang(ar) {
+  --font-brand: "Roboto", var(--font-arabic);
+}
+html:lang(ar) * {
+  letter-spacing: normal;
+}
+html:lang(ar) :is(h1, h2) {
+  line-height: 1.35;
+}
+
 /* The carousel's pause button stops every animation on the page. */
 body.paused * {
   animation: none !important;

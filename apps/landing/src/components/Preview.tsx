@@ -1,5 +1,6 @@
 import { Button } from "@repo/ui/components/button";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import { agents, type IconName } from "../data";
 import { Icon, Svg } from "./Icon";
 
@@ -12,37 +13,41 @@ function Row({ icon, children }: { icon: IconName; children: string }) {
     <div className={row}>
       <Svg name={icon} />
       {children}
-      <Icon name="check" className="ml-auto text-(--status-success)" />
+      <Icon name="check" className="ms-auto text-(--status-success)" />
     </div>
   );
 }
 
 function Approve() {
+  const t = useTranslations("preview");
   const [approved, setApproved] = useState(false);
-  if (approved) return <strong>✓ Sample approved · Nothing published</strong>;
+  if (approved) return <strong>{t("approved")}</strong>;
   return (
     <Button size="sm" onClick={() => setApproved(true)}>
-      Approve sample <Svg name="check" />
+      {t("approve")} <Svg name="check" />
     </Button>
   );
 }
 
 /** Sample UI for each of the four "how it works" steps. */
 export function Preview({ step }: { step: number }) {
+  const t = useTranslations("preview");
+  const tMock = useTranslations("overview.mock");
+  const tAgents = useTranslations("agents");
   switch (step) {
     case 0:
       return (
         <>
-          <h3>Northwind Trading</h3>
-          <Row icon="hr">Team workspace</Row>
-          <Row icon="exec">Owner · Lina</Row>
+          <h3>{tMock("workspace")}</h3>
+          <Row icon="hr">{t("teamWorkspace")}</Row>
+          <Row icon="exec">{t("owner")}</Row>
           <Row icon="support">English / العربية</Row>
         </>
       );
     case 1:
       return (
         <>
-          <h3>Connected sources</h3>
+          <h3>{t("sources")}</h3>
           <Row icon="sales">Google Analytics</Row>
           <Row icon="search">Search Console</Row>
         </>
@@ -52,23 +57,17 @@ export function Preview({ step }: { step: number }) {
         <>
           <div className={row}>
             <img className="w-12" draggable="false" alt="" src={`/media/${agents[0]?.art}.webp`} />
-            Growth Officer
+            {tAgents("growth-officer.name")}
           </div>
-          <p className={copy}>
-            Draft a launch post for our new Riyadh coffee subscription. Focus on fresh beans and
-            home delivery.
-          </p>
-          <small>English · Social post</small>
+          <p className={copy}>{t("prompt")}</p>
+          <small>{t("promptMeta")}</small>
         </>
       );
     default:
       return (
         <>
-          <h3>Launch post</h3>
-          <p className={copy}>
-            Freshly roasted in Riyadh, delivered to your door. Pick your favorite beans and we’ll
-            bring you a fresh bag every month.
-          </p>
+          <h3>{t("postTitle")}</h3>
+          <p className={copy}>{t("post")}</p>
           <Approve />
         </>
       );

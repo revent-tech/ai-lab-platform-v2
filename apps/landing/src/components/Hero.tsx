@@ -1,7 +1,8 @@
 import { useRef, useState, type CSSProperties } from "react";
+import { useLocale, useTranslations } from "use-intl";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
-import { APP_URL, featuredAgents, tones } from "../data";
+import { APP_URL, agents, featuredAgents, tones } from "../data";
 import { buttonRow } from "../lib/layout";
 import { Icon, Svg } from "./Icon";
 
@@ -18,6 +19,11 @@ type Props = {
 };
 
 export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
+  const t = useTranslations("hero");
+  const tAgents = useTranslations("agents");
+  const tDepartments = useTranslations("departments");
+  // In right-to-left pages the deck runs the other way: the next card sits to the left.
+  const forward = useLocale() === "ar" ? -1 : 1;
   const [deck, setDeck] = useState(() => ({
     current: 0,
     pos: positions(0),
@@ -42,43 +48,45 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
       className="relative isolate overflow-hidden pt-[clamp(50px,5vw,86px)] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--color-brand-purple)_14%,transparent),transparent_66%)] pb-[42px] text-center before:absolute before:inset-0 before:-z-[2] before:bg-[radial-gradient(var(--text-muted)_.85px,transparent_1px)] before:bg-size-[18px_18px] before:bg-center before:content-[''] before:[mask-image:linear-gradient(transparent_8%,rgb(22_24_55/.28)_62%,transparent_97%)] max-[780px]:pt-[52px]"
       onKeyDown={(e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        const next = move(deck.current + (e.key === "ArrowRight" ? 1 : -1));
+        const next = move(deck.current + (e.key === "ArrowRight" ? forward : -forward));
         cardRefs.current[next]?.focus({ preventScroll: true });
       }}
     >
       <Badge asChild className="mx-auto flex">
         <a href="#agents">
-          14 AI agents available <Icon name="next" />
+          {t("badge", { count: String(agents.length) })} <Icon name="next" />
         </a>
       </Badge>
       <h1 className="mx-auto mt-[26px] mb-[23px] text-[clamp(68px,7.25vw,116px)] leading-[1.065] tracking-[-0.035em] max-[780px]:text-[9.6vw] max-[560px]:mt-6 max-[560px]:mb-[19px] max-[560px]:text-[10.1vw] max-[560px]:leading-[1.04]">
-        Your AI workforce,
-        <br />
-        <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]">
-          ready on day one.
-        </em>
+        {t.rich("title", {
+          br: () => <br />,
+          em: (chunks) => (
+            <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]">
+              {chunks}
+            </em>
+          ),
+        })}
       </h1>
       <p className="text-[clamp(18px,1.42vw,22px)] leading-[1.46] max-[780px]:mx-auto max-[780px]:max-w-[85%] max-[780px]:text-[17px] max-[560px]:max-w-[90%] max-[560px]:text-base">
-        Connect your tools and put AI agents to work across sales,
-        <br className="max-[780px]:hidden" /> marketing, HR, and more. You stay in control.
+        {t.rich("subtitle", { br: () => <br className="max-[780px]:hidden" /> })}
       </p>
       <div className={buttonRow}>
         <Button asChild>
           <a href={`${APP_URL}/signup`}>
-            Get started <Icon name="right" />
+            {t("getStarted")} <Icon name="right" />
           </a>
         </Button>
         <Button asChild variant="outline">
           <a href="#tour">
             <Icon name="play" />
-            Watch the tour
+            {t("watchTour")}
           </a>
         </Button>
       </div>
       <div
         className="relative mx-auto mt-14 mb-5 h-[calc(var(--w)*1.32)] touch-pan-y [--w:clamp(205px,17.3vw,302px)] max-[950px]:[--w:195px] max-[780px]:mt-[46px] max-[780px]:[--w:clamp(176px,46vw,214px)]"
         role="region"
-        aria-label="Featured agents"
+        aria-label={t("carousel")}
         aria-roledescription="carousel"
         tabIndex={0}
         onPointerDown={(e) => {
@@ -88,7 +96,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           const start = swipeStart.current;
           swipeStart.current = null;
           if (start == null || Math.abs(e.clientX - start) <= 40) return;
-          move(deck.current + Math.sign(start - e.clientX));
+          move(deck.current + Math.sign(start - e.clientX) * forward);
           swallowClick.current = true;
           setTimeout(() => {
             swallowClick.current = false;
@@ -104,11 +112,11 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           const pos = deck.pos[i] ?? 0;
           return (
             <button
-              key={a.name}
+              key={a.slug}
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="absolute top-0 left-1/2 flex h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))] dark:hover:border-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [transform:translate(-50%)_translate(calc(var(--pos)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
+              className="absolute top-0 left-1/2 flex h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))] dark:hover:border-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [--dir:1] rtl:[--dir:-1] [transform:translate(-50%)_translate(calc(var(--pos)*var(--dir)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*var(--dir)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
               tabIndex={pos === 0 ? 0 : -1}
               style={
                 {
@@ -123,8 +131,8 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
             >
               <span className="flex items-center gap-1.5 text-[clamp(13px,1vw,17px)] font-medium max-[950px]:gap-1 max-[950px]:text-xs max-[560px]:text-[11px] max-[365px]:text-[10px]">
                 <Icon name={a.icon} />
-                {a.department}
-                <Icon name="up" className="ml-auto text-lg" />
+                {tDepartments(a.department)}
+                <Icon name="up" className="ms-auto text-lg" />
               </span>
               <img
                 className="pointer-events-none absolute top-[18%] left-[11.5%] w-[77%] animate-float drop-shadow-[0_13px_7px_rgb(22_24_55/.11)] [animation-delay:var(--delay)]"
@@ -132,8 +140,8 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
                 alt=""
                 src={`/media/${a.art}.webp`}
               />
-              <strong className="text-left font-heading text-[calc(var(--w)*.084)] font-medium tracking-[-0.03em] whitespace-nowrap max-[560px]:text-[calc(var(--w)*.083)]">
-                {a.name}
+              <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-medium tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">
+                {tAgents(`${a.slug}.name`)}
               </strong>
             </button>
           );
@@ -143,7 +151,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
         <Button
           variant="outline"
           size="icon"
-          aria-label="Previous agent"
+          aria-label={t("previous")}
           onClick={() => move(deck.current - 1)}
         >
           <Icon name="left" />
@@ -151,9 +159,9 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
         <div className="flex items-center justify-center gap-[7px]">
           {featuredAgents.map((a, i) => (
             <button
-              key={a.name}
+              key={a.slug}
               className="grid h-6 place-items-center before:size-[7px] before:rounded-lg before:bg-input dark:before:bg-(--text-muted) before:transition-all before:duration-300 before:content-[''] aria-[current=true]:before:w-5 aria-[current=true]:before:bg-foreground"
-              aria-label={`Center ${a.name}`}
+              aria-label={t("center", { name: tAgents(`${a.slug}.name`) })}
               aria-current={(deck.pos[i] ?? 0) === 0}
               onClick={() => move(i)}
             />
@@ -162,14 +170,14 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
         <Button
           variant="outline"
           size="icon"
-          aria-label="Next agent"
+          aria-label={t("next")}
           onClick={() => move(deck.current + 1)}
         >
           <Icon name="right" />
         </Button>
         <button
-          className="absolute left-[calc(100%+14px)] text-muted-foreground"
-          aria-label={paused ? "Play motion" : "Pause motion"}
+          className="absolute start-[calc(100%+14px)] text-muted-foreground"
+          aria-label={paused ? t("play") : t("pause")}
           onClick={onTogglePaused}
         >
           <Svg name={paused ? "play" : "pause"} />

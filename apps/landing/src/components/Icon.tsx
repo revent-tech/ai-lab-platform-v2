@@ -29,6 +29,9 @@ const paths: Record<IconName, string> = {
 
 const filled = new Set<IconName>(["play", "pause"]);
 
+/** Icons that point along the reading direction, so they flip in right-to-left pages. */
+const directional = new Set<IconName>(["right", "left", "up", "next"]);
+
 const base = "inline-flex size-[1.2em] align-middle";
 
 /** Bare SVG, sized by the surrounding element. */
@@ -42,7 +45,7 @@ export function Svg({ name, className }: { name: IconName; className?: string })
       strokeLinecap="round"
       strokeLinejoin="round"
       fill={filled.has(name) ? "currentColor" : "none"}
-      className={cn(base, className)}
+      className={cn(base, directional.has(name) && "rtl:-scale-x-100", className)}
     >
       <path d={paths[name]} />
     </svg>

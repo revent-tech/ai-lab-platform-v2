@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@repo/ui/
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useTranslations } from "use-intl";
 import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, agents, steps, tones } from "../data";
 import { buttonRow } from "../lib/layout";
@@ -16,13 +17,14 @@ type Props = {
 };
 
 export function AppDialog({ content, onChange }: Props) {
+  const tCommon = useTranslations("common");
   // Keep the last content mounted while the dialog animates closed.
   const [shown, setShown] = useState(content);
   if (content && content !== shown) setShown(content);
 
   return (
     <Dialog open={content !== null} onOpenChange={(open) => !open && onChange(null)}>
-      <DialogContent>
+      <DialogContent closeLabel={tCommon("close")}>
         <div>
           {shown?.kind === "agent" && <AgentDetails index={shown.index} />}
           {shown?.kind === "tour" && <TourStep step={shown.step} onChange={onChange} />}
@@ -33,6 +35,9 @@ export function AppDialog({ content, onChange }: Props) {
 }
 
 function AgentDetails({ index }: { index: number }) {
+  const t = useTranslations("dialog");
+  const tAgents = useTranslations("agents");
+  const tDepartments = useTranslations("departments");
   const a = agents[index];
   if (!a) return null;
   return (
@@ -43,14 +48,16 @@ function AgentDetails({ index }: { index: number }) {
       >
         <img className="w-[175px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />
       </div>
-      <Badge variant="eyebrow">{a.department}</Badge>
+      <Badge variant="eyebrow">{tDepartments(a.department)}</Badge>
       <DialogTitle asChild>
-        <h3>{a.name}</h3>
+        <h3>{tAgents(`${a.slug}.name`)}</h3>
       </DialogTitle>
-      <DialogDescription className="mt-3.5 mb-[22px]">{a.description}</DialogDescription>
+      <DialogDescription className="mt-3.5 mb-[22px]">
+        {tAgents(`${a.slug}.description`)}
+      </DialogDescription>
       <Button asChild>
         <a href={`${APP_URL}/agents/${a.slug}`}>
-          Explore {a.name} <Svg name="up" />
+          {t("explore", { name: tAgents(`${a.slug}.name`) })} <Svg name="up" />
         </a>
       </Button>
     </>
@@ -58,8 +65,11 @@ function AgentDetails({ index }: { index: number }) {
 }
 
 function TourStep({ step, onChange }: { step: number; onChange: Props["onChange"] }) {
+  const t = useTranslations("dialog");
+  const tHow = useTranslations("how");
   const forwardRef = useRef<HTMLButtonElement>(null);
   const current = steps[step];
+  const last = steps.length - 1;
 
   useEffect(() => {
     forwardRef.current?.focus();
@@ -68,12 +78,16 @@ function TourStep({ step, onChange }: { step: number; onChange: Props["onChange"
   if (!current) return null;
   return (
     <>
-      <Badge variant="eyebrow">Product tour · {step + 1} of 4</Badge>
+      <Badge variant="eyebrow">
+        {t("tourStep", { step: String(step + 1), total: String(steps.length) })}
+      </Badge>
       <DialogTitle asChild>
-        <h3>{current.title}</h3>
+        <h3>{tHow(`steps.${current}.title`)}</h3>
       </DialogTitle>
-      <DialogDescription className="mt-3.5 mb-[22px]">{current.copy}</DialogDescription>
-      <div className="mx-auto my-[25px] w-full rounded-[21px] bg-popover p-7 text-left shadow-[0_16px_44px_rgb(22_24_55/.08)] dark:border dark:border-(--border-default) max-[560px]:p-5">
+      <DialogDescription className="mt-3.5 mb-[22px]">
+        {tHow(`steps.${current}.copy`)}
+      </DialogDescription>
+      <div className="mx-auto my-[25px] w-full rounded-[21px] bg-popover p-7 text-start shadow-[0_16px_44px_rgb(22_24_55/.08)] dark:border dark:border-(--border-default) max-[560px]:p-5">
         <Preview key={step} step={step} />
       </div>
       <div className={cn(buttonRow, "justify-between")}>
@@ -82,14 +96,14 @@ function TourStep({ step, onChange }: { step: number; onChange: Props["onChange"
           size="sm"
           onClick={() => onChange(step ? { kind: "tour", step: step - 1 } : null)}
         >
-          {step ? "Back" : "Exit tour"}
+          {step ? t("back") : t("exit")}
         </Button>
         <Button
           ref={forwardRef}
           size="sm"
-          onClick={() => onChange(step === 3 ? null : { kind: "tour", step: step + 1 })}
+          onClick={() => onChange(step === last ? null : { kind: "tour", step: step + 1 })}
         >
-          {step === 3 ? "Finish tour" : "Next"}
+          {step === last ? t("finish") : t("next")}
           <Svg name="right" />
         </Button>
       </div>

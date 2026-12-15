@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "title": "Revent AI Lab — AI agents for your business",
+    "description": "Meet 14 AI agents for GCC businesses. Plan campaigns, prepare proposals and review work in Arabic and English, all in one workspace."
+  },
+  "common": {
+    "logoAlt": "Revent Lab",
+    "close": "Close"
+  },
+  "header": {
+    "navLabel": "Main",
+    "product": "Product",
+    "agents": "Agents",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "resources": "Resources",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "toggleNav": "Toggle navigation",
+    "otherLanguage": "العربية",
+    "otherLanguageLabel": "View this page in Arabic",
+    "links": {
+      "tour": "Video tour",
+      "integrations": "Integrations",
+      "briefs": "Product briefs",
+      "updates": "Product updates",
+      "faqs": "FAQs",
+      "security": "Security",
+      "changelog": "Changelog",
+      "founder": "Talk to a founder"
+    },
+    "theme": {
+      "system": {
+        "label": "System theme",
+        "switchTo": "Switch to system theme"
+      },
+      "light": {
+        "label": "Light theme",
+        "switchTo": "Switch to light theme"
+      },
+      "dark": {
+        "label": "Dark theme",
+        "switchTo": "Switch to dark theme"
+      }
+    }
+  },
+  "hero": {
+    "badge": "{count} AI agents available",
+    "title": "Your AI workforce,<br></br><em>ready on day one.</em>",
+    "subtitle": "Connect your tools and put AI agents to work across sales,<br></br> marketing, HR, and more. You stay in control.",
+    "getStarted": "Get started",
+    "watchTour": "Watch the tour",
+    "carousel": "Featured agents",
+    "previous": "Previous agent",
+    "next": "Next agent",
+    "center": "Center {name}",
+    "play": "Play motion",
+    "pause": "Pause motion"
+  },
+  "departments": {
+    "all": "All agents",
+    "leadership": "Leadership",
+    "analytics": "Analytics",
+    "marketing": "Marketing",
+    "sales": "Sales",
+    "hr": "HR and hiring",
+    "operations": "Operations",
+    "finance": "Finance",
+    "brand": "Brand",
+    "design": "Design"
+  },
+  "agents": {
+    "growth-officer": {
+      "name": "Growth Officer",
+      "summary": "Plan campaigns and draft on-brand posts.",
+      "description": "Your always-on fractional CMO for GCC SMEs: a living brand kit, a MENA-aware content calendar, on-brand posts, ads and emails in English and Arabic, and an honest weekly read on your Analytics + Search Console."
+    },
+    "sales-officer": {
+      "name": "Sales Officer",
+      "summary": "Qualify leads and draft sales proposals.",
+      "description": "Qualify leads, move deals through a visible pipeline, and draft bilingual proposals grounded in your sales playbook, with manager approval gates on yellow and red deals."
+    },
+    "candidate-screen": {
+      "name": "Candidate Screener",
+      "summary": "Rank candidates against a job description.",
+      "description": "Screen a stack of resumes against a job description in minutes. Scores every candidate with clear evidence and gives you a ranked shortlist you can re-rank instantly."
+    },
+    "business-pulse": {
+      "name": "Business Pulse",
+      "summary": "Turn spreadsheets into a clear action plan.",
+      "description": "Connect up to 5 Google Sheets and get a tabbed dashboard with deep insights, what's working / what's not, and a clear 30/60/90 action plan."
+    },
+    "seo-war-room": {
+      "name": "SEO War Room",
+      "summary": "Find search opportunities and content gaps.",
+      "description": "Your SEO co-pilot on real Search Console + GA4 data. Ranked quick wins, drafted title and meta fixes, content decay alerts, and a weekly action plan. Free."
+    },
+    "customer-copilot": {
+      "name": "Customer Copilot",
+      "summary": "Draft replies from your support policies.",
+      "description": "Turn customer messages into clear tickets and draft replies in Arabic or English from your own FAQs and policies, for your team to review."
+    },
+    "ceo-brain": {
+      "name": "CEO Brain",
+      "summary": "Start each day with a focused brief.",
+      "description": "Your company's memory, briefed every morning. Connect your work accounts for a daily focus brief, a capture inbox, and a brain you can ask anything."
+    },
+    "business-dashboard": {
+      "name": "Business Dashboard",
+      "summary": "Review search and traffic in one place.",
+      "description": "See Search Console and Analytics in one place for your workspace. Choose which properties to include, then review search, traffic, and activity daily."
+    },
+    "offer-letter": {
+      "name": "Offer Letter Generator",
+      "summary": "Prepare a branded offer letter.",
+      "description": "PDF offer letters from a 3-step wizard. Workspace-branded templates, dual signature block, click-to-edit preview before download."
+    },
+    "contract-sentinel": {
+      "name": "Contract Sentinel",
+      "summary": "Check agreements against your standards.",
+      "description": "First-pass contract review, compliance coverage against your standards, and standard agreement drafting. Assistive only, never a substitute for counsel."
+    },
+    "procurement-officer": {
+      "name": "Procurement Officer",
+      "summary": "Compare quotes and prepare purchase orders.",
+      "description": "Turn purchase needs into vendor quotes and purchase orders, with spend visibility, contracts, approvals, and supplier outreach in one desk."
+    },
+    "cap-table-officer": {
+      "name": "Cap Table Officer",
+      "summary": "See ownership and model a funding round.",
+      "description": "Your cap table, done properly and free: import your Pulley export or our Excel template, reconcile every total, see who owns what, model a round with your SAFEs and notes, and ask in English or Arabic."
+    },
+    "brand-radar": {
+      "name": "Brand Radar",
+      "summary": "See how your brand appears online.",
+      "description": "A thorough public-signal audit of your company: how the world sees you across LinkedIn, news, reviews, and search. CEO-grade report with citations and a 30/60/90 action plan."
+    },
+    "signature-generator": {
+      "name": "Signature Generator",
+      "summary": "Create consistent email signatures.",
+      "description": "Branded email signatures from a form. Workspace logo, colour, and badges baked in; copy-paste install into any email client."
+    }
+  },
+  "catalog": {
+    "eyebrow": "Agent marketplace",
+    "title": "Meet your team.",
+    "body": "Choose a department to see what each agent does. Open a card for details and a link to its guide.",
+    "browse": "Browse marketplace",
+    "compare": "Compare plans"
+  },
+  "overview": {
+    "eyebrow": "Revent AI Lab",
+    "title": "Your team’s work<br></br>in one place.",
+    "body": "Built for businesses across the GCC, Revent AI Lab brings Arabic and English AI agents together in one workspace, with one subscription.",
+    "points": {
+      "connect": "Connect the tools your team already uses.",
+      "trace": "Trace each recommendation to its source.",
+      "approve": "Approve what gets published or paid for."
+    },
+    "tryTask": "Try a sample task",
+    "mock": {
+      "role": "Owner",
+      "workspace": "Northwind Trading",
+      "greeting": "Good afternoon, Lina",
+      "attention": "Needs attention",
+      "drafts": "3 drafts to review",
+      "installed": "Agents installed",
+      "activity": "Agent activity",
+      "caption": "Sample workspace"
+    },
+    "activity": {
+      "growth-officer": {
+        "text": "Drafted this week’s calendar",
+        "time": "2m"
+      },
+      "brand-radar": {
+        "text": "Completed a 90-day plan",
+        "time": "14m"
+      },
+      "ceo-brain": {
+        "text": "Posted the morning brief",
+        "time": "1h"
+      },
+      "candidate-screen": {
+        "text": "Ranked 12 applicants",
+        "time": "3h"
+      },
+      "sales-officer": {
+        "text": "Queued follow-ups",
+        "time": "Yesterday"
+      }
+    },
+    "stats": {
+      "agents": "AI agents",
+      "departments": "Departments",
+      "languages": "Languages",
+      "workspace": "Workspace"
+    }
+  },
+  "tour": {
+    "eyebrow": "Product tour · 2 min 26 sec",
+    "title": "Inside the workspace.",
+    "label": "Narrated Revent AI Lab product tour",
+    "fallback": "Your browser cannot play the tour."
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Four steps to<br></br>your first draft.",
+    "example": "Interactive example · {agent}",
+    "steps": {
+      "workspace": {
+        "title": "Open your workspace",
+        "copy": "Create a team account and choose Arabic or English. Your subscription covers one shared workspace."
+      },
+      "connect": {
+        "title": "Connect your tools",
+        "copy": "Review each Google permission before granting access. Here we’ll connect site traffic and search data."
+      },
+      "install": {
+        "title": "Install an agent",
+        "copy": "Check the connectors in the marketplace, then install Growth Officer and describe your campaign."
+      },
+      "review": {
+        "title": "Review and approve",
+        "copy": "Check the sources and copy before approving a draft. This demo never publishes or spends money."
+      }
+    }
+  },
+  "preview": {
+    "teamWorkspace": "Team workspace",
+    "owner": "Owner · Lina",
+    "sources": "Connected sources",
+    "prompt": "Draft a launch post for our new Riyadh coffee subscription. Focus on fresh beans and home delivery.",
+    "promptMeta": "English · Social post",
+    "postTitle": "Launch post",
+    "post": "Freshly roasted in Riyadh, delivered to your door. Pick your favorite beans and we’ll bring you a fresh bag every month.",
+    "approve": "Approve sample",
+    "approved": "✓ Sample approved · Nothing published"
+  },
+  "dialog": {
+    "explore": "Explore {name}",
+    "tourStep": "Product tour · {step} of {total}",
+    "back": "Back",
+    "exit": "Exit tour",
+    "next": "Next",
+    "finish": "Finish tour"
+  },
+  "language": {
+    "eyebrow": "Built for the GCC",
+    "title": "Two languages.<br></br>One workspace.",
+    "body": "Draft a response in Arabic, review a proposal in English, or switch the whole workspace to a right-to-left layout. Your team can work in the language each customer prefers.",
+    "link": "Explore the marketplace",
+    "ready": "Draft ready for review"
+  },
+  "trust": {
+    "eyebrow": "Trust and security",
+    "title": "Check the work.<br></br>Keep control.",
+    "link": "How Revent protects your data",
+    "cards": {
+      "numbers": {
+        "title": "Numbers you can check",
+        "text": "See the data behind each figure alongside the result."
+      },
+      "approval": {
+        "title": "Human approval",
+        "text": "Your team approves publishing and spending before an agent acts."
+      },
+      "privacy": {
+        "title": "Workspace privacy",
+        "text": "Each workspace is encrypted. Your business data stays separate from other customers’ data."
+      },
+      "region": {
+        "title": "Designed for the GCC",
+        "text": "Work in Arabic and plan campaigns around Ramadan with a calendar that understands the region."
+      },
+      "access": {
+        "title": "Limited access",
+        "text": "Grant permissions separately for each job. Access stays read-only unless the agent needs to send something."
+      },
+      "sources": {
+        "title": "Sources in every report",
+        "text": "Follow citations from a plan, draft or analysis back to the original material."
+      }
+    }
+  },
+  "integrations": {
+    "eyebrow": "Integrations",
+    "title": "Bring the tools you use.",
+    "body": "Each listing shows which connections the agent supports. Choose what to share before you install it.",
+    "link": "Find an agent",
+    "tools": {
+      "driveSheets": "Google Drive & Sheets",
+      "embed": "Website embed",
+      "chat": "Website chat",
+      "x": "X (Twitter)",
+      "supplier": "Supplier portal"
+    }
+  },
+  "brief": {
+    "eyebrow": "Share with your team",
+    "title": "Revent AI Lab in one page",
+    "body": "Get an overview of the agents and the work they do.",
+    "english": "English PDF ↓",
+    "arabic": "العربية PDF ↓"
+  },
+  "updates": {
+    "eyebrow": "Changelog",
+    "title": "Product updates.",
+    "viewAll": "View all updates",
+    "releases": {
+      "2026-W46": {
+        "title": "Supplier outreach and customer replies",
+        "text": "Procurement emails now greet vendors by name. Customer Desk adds a reply queue and a morning digest, with tighter access controls for CEO Brain."
+      },
+      "2026-W45": {
+        "title": "Cap Table Officer joins the marketplace",
+        "text": "GCC startups can track ownership for free. Procurement teams can export quotes, and SEO War Room now lets you explore coverage in detail."
+      },
+      "2026-W44": {
+        "title": "Clearer AI status and bilingual proposals",
+        "text": "See why AI activity paused and review updated English and Arabic proposal layouts in Sales Officer."
+      },
+      "2026-W43": {
+        "title": "Yearly billing and scheduled briefs",
+        "text": "Choose annual billing, schedule Business Pulse reports with calendar sync, and explore search coverage in SEO War Room."
+      }
+    }
+  },
+  "founders": {
+    "eyebrow": "Meet Revent",
+    "title": "Talk to a founder.",
+    "body": "Bring the task that costs your team the most time. Spend 30 minutes exploring how an agent could help.",
+    "book": "Book 30 minutes",
+    "role": "Co-founder, Revent",
+    "people": {
+      "dhananjay": "Dhananjay Choubey",
+      "baldeep": "Baldeep Singh"
+    }
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": {
+      "connect": {
+        "question": "What can I connect?",
+        "answer": "You can connect Google Workspace and select the sources an agent needs, such as Gmail, Sheets, Analytics or Search Console. Access depends on the agent you choose."
+      },
+      "approve": {
+        "question": "Who approves the work?",
+        "answer": "Your team does. Agents prepare drafts and recommendations. A person must approve publishing and spending."
+      },
+      "access": {
+        "question": "How do I control access to my data?",
+        "answer": "Choose which accounts and sources to share. You can revoke access from your Google account. Read more about <link>Revent’s data controls</link>."
+      },
+      "free": {
+        "question": "Which agents are free?",
+        "answer": "SEO War Room and Cap Table Officer are free. Compare the current <link>plans and pricing</link> to see which other agents are included."
+      },
+      "discuss": {
+        "question": "Can I discuss my workflow with someone?",
+        "answer": "Yes. <link>Book 30 minutes with a founder</link> to walk through a task your team handles regularly."
+      }
+    }
+  },
+  "end": {
+    "title": "Put your first agent to work.",
+    "getStarted": "Get started",
+    "talk": "Talk to a founder"
+  },
+  "directory": {
+    "title": "Agent guides"
+  },
+  "footer": {
+    "copyright": "© 2026 Revent AI Lab",
+    "links": {
+      "pricing": "Pricing",
+      "changelog": "Changelog",
+      "security": "Security",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "custom-agents": "Custom agents",
+      "request-access": "Request access",
+      "partners": "Partners"
+    }
+  }
+}

@@ -3,7 +3,11 @@ import { useSyncExternalStore } from "react";
 /** What the visitor chose; "system" follows the OS setting. */
 export type ThemePreference = "system" | "light" | "dark";
 
-const KEY = "theme";
+/**
+ * The Revent AI Lab app's own key and values (its src/components/theme/theme-preference.ts),
+ * so the landing and the app share one choice when served from the same host.
+ */
+const KEY = "revent.theme";
 const ORDER: ThemePreference[] = ["system", "light", "dark"];
 const media = matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
@@ -11,7 +15,7 @@ const listeners = new Set<() => void>();
 function readStored(): ThemePreference {
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") return saved;
+    if (saved === "light" || saved === "dark" || saved === "system") return saved;
   } catch {
     // Storage can be blocked; fall back to the OS setting.
   }
@@ -20,7 +24,7 @@ function readStored(): ThemePreference {
 
 let preference = readStored();
 
-/** Put the resolved theme on <html>, as the inline script in index.html does before first paint. */
+/** Put the resolved theme on <html>, as theme-init.js does before first paint. */
 function apply() {
   const dark = preference === "dark" || (preference === "system" && media.matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -30,11 +34,18 @@ media.addEventListener("change", () => {
   if (preference === "system") apply();
 });
 
+// A choice made in another tab, on the landing or in the app, applies here too.
+window.addEventListener("storage", (e) => {
+  if (e.key !== KEY && e.key !== null) return;
+  preference = readStored();
+  apply();
+  listeners.forEach((cb) => cb());
+});
+
 function setPreference(next: ThemePreference) {
   preference = next;
   try {
-    if (next === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, next);
+    localStorage.setItem(KEY, next);
   } catch {
     // Storage can be blocked; the choice then lasts for this visit only.
   }

@@ -33,3 +33,7 @@ bunx turbo run lint format check-types build
 ```
 
 Use `bun run format:fix` to fix formatting.
+
+## Git hooks
+
+Lefthook (`lefthook.yml`) runs on pre-commit: oxlint and oxfmt on staged files, plus `turbo run check-types`. Hooks install automatically on `bun install` (root `prepare` script). Fix failures instead of bypassing with `--no-verify`.

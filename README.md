@@ -29,6 +29,8 @@ New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScri
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
 - [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for formatting (`.oxfmtrc.json`)
 
+Git hooks ([lefthook](https://lefthook.dev/), `lefthook.yml`) check staged files and types on every commit; they install on `bun install`.
+
 Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/tools/oxc) over the whole repo, not per package.
 
 ## Commands

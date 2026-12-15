@@ -1,0 +1,13 @@
+# Git hooks. Installed by `bun install` via the root "prepare" script.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs}"
+      run: bunx oxlint {staged_files}
+    - name: oxfmt
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,md,html,yml,yaml}"
+      run: bunx oxfmt --check {staged_files}
+    - name: check-types
+      glob: "*.{ts,tsx,json}"
+      run: bunx turbo run check-types

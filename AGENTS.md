@@ -16,7 +16,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 ## Layout
 
 - `apps/landing`: Vite + React + TypeScript web app.
-- `packages/ui`: shared React components (`@repo/ui`).
+- `packages/ui`: shared shadcn-style components, brand tokens and theme (`@repo/ui`).
 - `packages/typescript-config`: shared tsconfig presets (`base`, `react-library`, `vite-react`).
 
 ## Conventions
@@ -25,6 +25,15 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 - **Lint and format are root-level only**, via oxlint (`.oxlintrc.json`) and oxfmt (`.oxfmtrc.json`) as turbo root tasks (`//#lint`, `//#format`). Do not add ESLint, Prettier, or per-package lint/format scripts.
 - Apps extend `@repo/typescript-config/vite-react.json`. Each app defines `dev`, `build` and `check-types` scripts.
 - Use `bun` (not npm/yarn/pnpm). Add dependencies with `bun add` in the target workspace.
+
+## Styling and brand
+
+- **Tailwind v4 utility classes first.** Class names must be literal strings, since Tailwind cannot detect composed ones. CSS files hold only theme tokens, `@font-face` and base typography.
+- **Reusable primitives go in `packages/ui`; page-specific code stays in `apps/landing`.** Components follow shadcn (new-york) conventions on the `radix-ui` package; write them by hand, not through the CLI.
+- **Follow the Revent brand kit.** Colors come from the vendored `packages/ui/src/styles/brand-tokens.css`: use its variables, never raw hex values, and never sample colors by eye. Do not edit that file by hand; re-copy it from the kit.
+- Brand type is Roboto (IBM Plex Sans Arabic for Arabic). White text goes only on `*-fill` tokens, such as `--brand-fill`. Copy is in sentence case.
+- Embed `revent-lab-logo.svg`; never redraw, recolor, mirror or rotate it. If the palette lacks a color you need, ask instead of inventing one.
+- `@repo/ui` keeps `react` as a peer dependency to avoid duplicate React copies.
 
 ## Before finishing a change
 

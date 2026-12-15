@@ -13,11 +13,11 @@ bun install
 
 ## Structure
 
-| Path                         | Description                                                      |
-| ---------------------------- | ---------------------------------------------------------------- |
-| `apps/landing`               | Vite + React + TypeScript landing app                            |
-| `packages/ui`                | Shared React component library (`@repo/ui`)                      |
-| `packages/typescript-config` | Shared `tsconfig` presets: `base`, `react-library`, `vite-react` |
+| Path                         | Description                                                         |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `apps/landing`               | Vite + React + TypeScript landing page (Revent AI Lab)              |
+| `packages/ui`                | Shared shadcn-style components, brand tokens and theme (`@repo/ui`) |
+| `packages/typescript-config` | Shared `tsconfig` presets: `base`, `react-library`, `vite-react`    |
 
 New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScript.
 
@@ -26,12 +26,23 @@ New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScri
 - [Turborepo](https://turborepo.dev/) for task orchestration and caching
 - [Vite](https://vite.dev/) for web app dev server and builds
 - [TypeScript](https://www.typescriptlang.org/) for type checking
+- [Tailwind CSS v4](https://tailwindcss.com/) for styling, with [shadcn](https://ui.shadcn.com/)-style components built on Radix
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
 - [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for formatting (`.oxfmtrc.json`)
 
 Git hooks ([lefthook](https://lefthook.dev/), `lefthook.yml`) check staged files and types on every commit; they install on `bun install`.
 
 Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/tools/oxc) over the whole repo, not per package.
+
+## Styling and brand
+
+Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/index.css`).
+
+- **Reusable primitives** (button, badge, dialog, accordion) live in `packages/ui/src/components`. Page-specific components stay in `apps/landing`.
+- **Brand tokens** come from the Revent brand kit and are vendored in `packages/ui/src/styles/brand-tokens.css` (a copy of the kit's `tokens.css`). Do not edit it by hand: re-copy it from the kit when the kit version changes. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values.
+- **Theme:** the page uses the kit's light theme (`data-theme="light"` on `<html>`). `packages/ui/src/styles/globals.css` maps the shadcn variable names onto the kit's semantic tokens.
+- **Type:** Roboto for brand and marketing pages, IBM Plex Sans Arabic for Arabic. Font files are vendored from the kit in `apps/landing/public/fonts`.
+- **Logo:** embed `apps/landing/public/media/revent-lab-logo.svg` (from the kit). Never redraw or recolor it.
 
 ## Commands
 

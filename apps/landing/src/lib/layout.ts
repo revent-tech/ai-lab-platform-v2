@@ -14,3 +14,7 @@ export const buttonRow = "mt-[29px] flex items-center justify-center gap-3 max-[
 
 /** Arrow link that sits under a section. */
 export const textLink = "mt-[25px] flex items-center justify-start gap-2 font-medium";
+
+/** Brand-gradient text for the `<em>` words in headings. */
+export const gradientText =
+  "bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]";

@@ -2,7 +2,8 @@ import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { useState } from "react";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
+import { localePath } from "../i18n";
 import { APP_URL, agents, departments } from "../data";
 import { anchor, block, buttonRow, wrap } from "../lib/layout";
 import { Icon } from "./Icon";
@@ -54,7 +55,7 @@ export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void 
             </a>
           </Button>
           <Button asChild variant="outline">
-            <a href={`${APP_URL}/pricing`}>{t("compare")}</a>
+            <a href={localePath(useLocale(), "/pricing")}>{t("compare")}</a>
           </Button>
         </div>
       </div>

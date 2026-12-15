@@ -1,7 +1,13 @@
 {
   "meta": {
-    "title": "Revent AI Lab — AI agents for your business",
-    "description": "Meet 14 AI agents for GCC businesses. Plan campaigns, prepare proposals and review work in Arabic and English, all in one workspace."
+    "home": {
+      "title": "Revent AI Lab — AI agents for your business",
+      "description": "Meet 14 AI agents for GCC businesses. Plan campaigns, prepare proposals and review work in Arabic and English, all in one workspace."
+    },
+    "pricing": {
+      "title": "Pricing — Revent AI Lab",
+      "description": "Compare Free, Pro, Max and Enterprise Ultimate plans for Revent AI Lab. Choose monthly or yearly billing for your workspace."
+    }
   },
   "common": {
     "logoAlt": "Revent Lab",
@@ -381,6 +387,111 @@
       "custom-agents": "Custom agents",
       "request-access": "Request access",
       "partners": "Partners"
+    }
+  },
+  "pricing": {
+    "title": "Start free. <em>Grow together.</em>",
+    "subtitle": "One subscription for your whole workspace. No per-agent fees.",
+    "interval": {
+      "label": "Billing frequency",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "saveUpTo": "Save up to {percent}%"
+    },
+    "status": {
+      "monthly": "Monthly billing",
+      "yearly": "Yearly billing",
+      "plan": "{tier}: {price} per month",
+      "planYearly": "{tier}: {price} per month, {total} a year"
+    },
+    "plansLabel": "Workspace plans",
+    "perMonth": "/mo",
+    "savePercent": "Save {percent}%",
+    "billedYearly": "{total} billed yearly · Save {saving}/yr",
+    "billedMonthly": "Billed monthly · Cancel anytime",
+    "seats": "Up to {count} paid seats",
+    "ctaTrial": "Start {days}-day free trial",
+    "free": {
+      "name": "Free",
+      "tagline": "Explore the essentials",
+      "charge": "Free forever. No payment details.",
+      "cta": "Start free",
+      "features": {
+        "agents": "{count} agents with free features",
+        "noCard": "No credit card required",
+        "encrypted": "Data encrypted per workspace"
+      }
+    },
+    "pro": {
+      "name": "Pro",
+      "features": {
+        "free": "Everything in Free",
+        "full": "All {count} agents with full features"
+      }
+    },
+    "max": {
+      "name": "Max",
+      "features": {
+        "pro": "Everything in Pro",
+        "learning": "Agents that learn your business over time",
+        "scheduled": "Scheduled agent runs",
+        "experts": "Direct access to Revent experts"
+      }
+    },
+    "enterprise": {
+      "name": "Enterprise Ultimate",
+      "body": "Unlimited agent access, custom features and seat limits, and a service agreement tailored to your team.",
+      "cta": "Talk to sales"
+    },
+    "note": "All prices are in USD. Stripe processes payments. Monthly plans renew each month. Yearly plans renew every 12 months and are paid upfront. Cancel anytime.",
+    "compare": {
+      "eyebrow": "Plan comparison",
+      "title": "What’s included?",
+      "caption": "Revent plan features and agent access",
+      "workspace": "Workspace",
+      "rows": {
+        "agents": "Agents",
+        "seats": "Paid seats",
+        "trial": "Free trial",
+        "encryption": "Workspace encryption",
+        "full": "Full agent features",
+        "learning": "Learning over time",
+        "scheduled": "Scheduled runs",
+        "experts": "Direct expert access"
+      },
+      "values": {
+        "count": "{value}",
+        "seats": "Up to {value}",
+        "days": "{value} days",
+        "included": "Included",
+        "unavailable": "Unavailable",
+        "basic": "Basic",
+        "full": "Full"
+      },
+      "allAgents": "Compare all {count} agents"
+    },
+    "faq": {
+      "title": "Pricing questions",
+      "perAgent": {
+        "question": "Do I pay for each agent?",
+        "answer": "No. One subscription covers the agents and paid seats included in your workspace plan."
+      },
+      "free": {
+        "question": "What can I use for free?",
+        "answer": "You can use the free features of {count} agents without a credit card. Pro and Max unlock the full catalog, including {proAgents}."
+      },
+      "yearly": {
+        "question": "How much do I save with yearly billing?",
+        "answer": "Pro costs {proYearly} upfront for 12 months, saving {proSaving} compared with monthly billing. Max costs {maxYearly} upfront, saving {maxSaving}. Yearly plans renew annually."
+      },
+      "cancel": {
+        "question": "Can I cancel?",
+        "answer": "Yes, you can cancel anytime. Monthly plans renew every month and annual plans renew every year."
+      },
+      "seats": {
+        "question": "What if we need more than {seats} paid seats?",
+        "answer": "Enterprise Ultimate offers custom seat limits. <link>Book a call</link> to discuss your team’s needs."
+      }
     }
   }
 }

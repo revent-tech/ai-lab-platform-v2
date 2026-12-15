@@ -1,8 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
+import { defineConfig, type Connect, type HtmlTagDescriptor, type Plugin } from "vite";
 
 /** Public origin of the site, for canonical and hreflang links. */
 const SITE_URL = "https://ailab.revent.store";
@@ -10,30 +10,57 @@ const SITE_URL = "https://ailab.revent.store";
 const LOCALES = ["en", "ar"] as const;
 type Locale = (typeof LOCALES)[number];
 
+/**
+ * The site's pages and their paths. Each exists once per locale, as `<path>/index.html` for
+ * English and `ar/<path>/index.html` for Arabic, with its title under `meta.<page>`.
+ */
+const PAGES = { home: "/", pricing: "/pricing" } as const;
+type Page = keyof typeof PAGES;
+
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 /** URL of a page in a locale: English has no prefix, Arabic lives under /ar/. */
-const localePath = (locale: Locale, path: string) => (locale === "en" ? path : `/${locale}${path}`);
+const localePath = (locale: Locale, path: string) =>
+  locale === "en" ? path : path === "/" ? `/${locale}/` : `/${locale}${path}`;
+
+/** The HTML file behind a URL path, such as ar/pricing/index.html for /ar/pricing. */
+const htmlFile = (path: string) => `.${path.replace(/\/?$/, "/")}index.html`;
 
 /**
- * Fills in each page's head from its `<html lang>`: the localized title and description,
- * canonical and hreflang links, and the theme script that runs before first paint.
- * Each page's HTML file holds only its language and direction.
+ * Fills in each page's head from its `<html lang>` and path: the localized title and
+ * description, canonical and hreflang links, and the theme script that runs before first
+ * paint. Each page's HTML file holds only its language, direction and entry script.
  */
 function pageHead(): Plugin {
   const themeScript = readFileSync(file("./src/lib/theme-init.js"), "utf8");
+  // Serve /pricing as well as /pricing/, as the production server will.
+  const pagesWithoutSlash: Connect.NextHandleFunction = (req, _res, next) => {
+    const [path, query] = (req.url ?? "").split(/(?=\?)/);
+    if (path && !path.endsWith("/") && !path.includes(".") && existsSync(file(htmlFile(path)))) {
+      req.url = `${path}/${query ?? ""}`;
+    }
+    next();
+  };
   return {
     name: "landing-page-head",
+    configureServer: (server) => void server.middlewares.use(pagesWithoutSlash),
+    configurePreviewServer: (server) => void server.middlewares.use(pagesWithoutSlash),
     transformIndexHtml(html, ctx) {
       const locale = html.match(/<html[^>]*\slang="([a-z]+)"/)?.[1] as Locale | undefined;
       if (!locale || !LOCALES.includes(locale)) {
         throw new Error(`${ctx.path}: <html lang> must be one of ${LOCALES.join(", ")}`);
       }
+      // The page's path without its locale prefix, such as "/pricing" for ar/pricing/index.html.
+      const path =
+        ctx.path
+          .replace(/index\.html$/, "")
+          .replace(/^\/ar\//, "/")
+          .replace(/(.)\/$/, "$1") || "/";
+      const page = (Object.keys(PAGES) as Page[]).find((p) => PAGES[p] === path);
+      if (!page) throw new Error(`${ctx.path}: add the page to PAGES in vite.config.ts`);
       const { meta } = JSON.parse(readFileSync(file(`./locales/${locale}.json`), "utf8")) as {
-        meta: { title: string; description: string };
+        meta: Record<Page, { title: string; description: string }>;
       };
-      // The page's path without its locale prefix, such as "/" for both /index.html and /ar/index.html.
-      const path = ctx.path.replace(/index\.html$/, "").replace(/^\/ar\//, "/");
       const link = (attrs: Record<string, string>): HtmlTagDescriptor => ({
         tag: "link",
         attrs,
@@ -41,10 +68,10 @@ function pageHead(): Plugin {
       });
       return [
         { tag: "script", children: themeScript, injectTo: "head-prepend" },
-        { tag: "title", children: meta.title, injectTo: "head" },
+        { tag: "title", children: meta[page].title, injectTo: "head" },
         {
           tag: "meta",
-          attrs: { name: "description", content: meta.description },
+          attrs: { name: "description", content: meta[page].description },
           injectTo: "head",
         },
         link({ rel: "canonical", href: SITE_URL + localePath(locale, path) }),
@@ -64,10 +91,14 @@ export default defineConfig({
   appType: "mpa",
   build: {
     rollupOptions: {
-      input: {
-        en: file("./index.html"),
-        ar: file("./ar/index.html"),
-      },
+      input: Object.fromEntries(
+        LOCALES.flatMap((l) =>
+          (Object.keys(PAGES) as Page[]).map((p) => [
+            `${l}-${p}`,
+            file(htmlFile(localePath(l, PAGES[p]))),
+          ]),
+        ),
+      ),
     },
   },
   resolve: {

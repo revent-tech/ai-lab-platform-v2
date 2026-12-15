@@ -55,8 +55,11 @@ export function Header() {
   const common = useTranslations("common");
   const locale = useLocale();
   const otherLocale = locale === "en" ? "ar" : "en";
+  // Section links go to the home page, so they also work from other pages.
+  const home = localePath(locale);
+  const pricing = localePath(locale, "/pricing");
   const { preference, next, cycle } = useTheme();
-  // Just before the language link is followed: keep the current section, and save the
+  // Just before the language link is followed: refresh the section it keeps, and save the
   // choice for the app's pages, such as /login and /app.
   const switchLanguage = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     e.currentTarget.href = switchPath(otherLocale);
@@ -201,17 +204,21 @@ export function Header() {
               "animate-pop rounded-3xl border border-border bg-popover p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:start-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
           )}
         >
-          <a href="#overview" className={navItem} aria-current={current("overview")}>
+          <a href={`${home}#overview`} className={navItem} aria-current={current("overview")}>
             <Icon name="grid" className="size-4 text-(--color-brand-purple) max-[960px]:order-1" />
             {t("product")}
           </a>
-          <a href="#agents" className={navItem} aria-current={current("agents")}>
+          <a href={`${home}#agents`} className={navItem} aria-current={current("agents")}>
             {t("agents")}
           </a>
-          <a href="#how" className={navItem} aria-current={current("how")}>
+          <a href={`${home}#how`} className={navItem} aria-current={current("how")}>
             {t("how")}
           </a>
-          <a href={`${APP_URL}/pricing`} className={navItem}>
+          <a
+            href={pricing}
+            className={navItem}
+            aria-current={location.pathname === pricing ? "page" : undefined}
+          >
             {t("pricing")}
           </a>
           <button
@@ -245,7 +252,7 @@ export function Header() {
             {resources.map((r) => (
               <a
                 key={r.key}
-                href={r.href}
+                href={r.href.startsWith("#") ? home + r.href : r.href}
                 className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-brand max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
               >
                 <Icon
@@ -264,7 +271,7 @@ export function Header() {
           </a>
           <a
             className={cn(navItem, "hidden max-[560px]:flex")}
-            href={localePath(otherLocale)}
+            href={switchPath(otherLocale)}
             onClick={switchLanguage}
             hrefLang={otherLocale}
             lang={otherLocale}
@@ -274,7 +281,7 @@ export function Header() {
         </nav>
         <div className="flex items-center justify-center gap-[22px] whitespace-nowrap max-[1100px]:gap-[13px] max-[560px]:gap-[7px]">
           <a
-            href={localePath(otherLocale)}
+            href={switchPath(otherLocale)}
             onClick={switchLanguage}
             hrefLang={otherLocale}
             lang={otherLocale}

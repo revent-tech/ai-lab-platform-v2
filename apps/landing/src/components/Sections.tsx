@@ -423,17 +423,20 @@ export function Founders() {
   );
 }
 
-/** FAQ entries and where each answer's `<link>` goes, if it has one. */
+/** FAQ entries and where each answer's `<link>` goes, if it has one: an app URL or a landing path. */
 const faqs = [
   { key: "connect" },
   { key: "approve" },
   { key: "access", href: `${APP_URL}/security` },
-  { key: "free", href: `${APP_URL}/pricing` },
+  { key: "free", href: "/pricing" },
   { key: "discuss", href: FOUNDER_CALL_URL },
 ] as const satisfies readonly { key: string; href?: string }[];
 
 export function Faq() {
   const t = useTranslations("faq");
+  const locale = useLocale();
+  // Paths starting with "/" are landing pages, in the page's language.
+  const landingHref = (href: string) => (href.startsWith("/") ? localePath(locale, href) : href);
   return (
     <section className={cn(wrap, block, anchor, "max-w-[820px] border-t border-border")} id="faq">
       <h2>{t("title")}</h2>
@@ -445,7 +448,7 @@ export function Faq() {
               <p>
                 {t.rich(`items.${f.key}.answer`, {
                   link: (chunks: ReactNode) =>
-                    "href" in f ? <a href={f.href}>{chunks}</a> : chunks,
+                    "href" in f ? <a href={landingHref(f.href)}>{chunks}</a> : chunks,
                 })}
               </p>
             </AccordionContent>
@@ -520,7 +523,7 @@ export function Directory() {
   );
 }
 
-export function Footer() {
+export function Footer({ className }: { className?: string }) {
   const t = useTranslations("footer");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -529,6 +532,7 @@ export function Footer() {
       className={cn(
         wrap,
         "flex flex-wrap items-center justify-center gap-[18px] py-[42px] text-sm max-[560px]:gap-[15px]",
+        className,
       )}
     >
       <a
@@ -548,7 +552,10 @@ export function Footer() {
         />
       </a>
       {footerLinks.map((path) => (
-        <a key={path} href={`${APP_URL}/${path}`}>
+        <a
+          key={path}
+          href={path === "pricing" ? localePath(locale, "/pricing") : `${APP_URL}/${path}`}
+        >
           {t(`links.${path}`)}
         </a>
       ))}

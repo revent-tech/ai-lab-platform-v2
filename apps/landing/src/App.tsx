@@ -30,6 +30,12 @@ function App() {
     document.body.classList.toggle("paused", paused);
   }, [paused]);
 
+  // Arriving with a section hash, such as /#agents from the pricing page: the browser looked
+  // for the section before React rendered it, so go there now.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
   const openAgent = (index: number) => setDialog({ kind: "agent", index });
 
   return (

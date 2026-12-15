@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { APP_URL, agents, featuredAgents, tones } from "../data";
-import { buttonRow } from "../lib/layout";
+import { buttonRow, gradientText } from "../lib/layout";
 import { Icon, Svg } from "./Icon";
 
 const COUNT = featuredAgents.length;
@@ -60,11 +60,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
       <h1 className="mx-auto mt-[26px] mb-[23px] text-[clamp(68px,7.25vw,116px)] leading-[1.065] tracking-[-0.035em] max-[780px]:text-[9.6vw] max-[560px]:mt-6 max-[560px]:mb-[19px] max-[560px]:text-[10.1vw] max-[560px]:leading-[1.04]">
         {t.rich("title", {
           br: () => <br />,
-          em: (chunks) => (
-            <em className="bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]">
-              {chunks}
-            </em>
-          ),
+          em: (chunks) => <em className={gradientText}>{chunks}</em>,
         })}
       </h1>
       <p className="text-[clamp(18px,1.42vw,22px)] leading-[1.46] max-[780px]:mx-auto max-[780px]:max-w-[85%] max-[780px]:text-[17px] max-[560px]:max-w-[90%] max-[560px]:text-base">

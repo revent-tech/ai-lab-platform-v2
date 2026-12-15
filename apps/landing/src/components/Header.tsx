@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@repo/ui/components/button";
+import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
 import { Icon } from "./Icon";
 
@@ -13,6 +15,9 @@ const SECTION_IDS = [
   "faq",
 ];
 const NAV_IDS = ["overview", "agents", "how"];
+
+const navItem =
+  "flex items-center gap-[7px] rounded-[30px] px-[clamp(10px,1.05vw,17px)] py-2.5 whitespace-nowrap transition-colors duration-200 hover:bg-muted hover:text-primary aria-[current]:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-[current]:text-primary aria-expanded:bg-[linear-gradient(105deg,rgb(89_134_216/.11),rgb(137_92_223/.13))] aria-expanded:text-primary max-[1100px]:px-2.5 max-[960px]:justify-between max-[960px]:rounded-[14px] max-[960px]:px-4 max-[960px]:py-3";
 
 const resources: { href: string; icon: IconName; label: string }[] = [
   { href: "#tour", icon: "play", label: "Video tour" },
@@ -111,58 +116,109 @@ export function Header() {
   const resourcesActive = !NAV_IDS.includes(active);
 
   return (
-    <header ref={headerRef} className={pinned ? "pinned" : undefined}>
-      <div className="wrap bar">
-        <a className="logo" href="#top">
-          <img src="/media/revent-lab-logo.svg" alt="Revent Lab" />
+    <header
+      ref={headerRef}
+      className={cn(
+        "pointer-events-none sticky top-0 z-10 h-[92px] pt-[18px] transition-[padding] duration-250 max-[960px]:h-[76px] max-[960px]:pt-3 max-[560px]:h-[72px]",
+        pinned && "pt-2.5",
+      )}
+    >
+      <div
+        className={cn(
+          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-[550] backdrop-blur-[18px] transition-[box-shadow,height] duration-250 [background:linear-gradient(rgb(255_255_255/.94),rgb(255_255_255/.94))_padding-box,linear-gradient(110deg,rgb(17_197_206/.24),rgb(89_134_216/.2),rgb(137_92_223/.32))_border-box] max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
+          pinned
+            ? "h-[66px] shadow-[0_6px_32px_rgb(22_24_55/.13)]"
+            : "h-[74px] shadow-[0_3px_6px_rgb(22_24_55/.03),0_12px_35px_rgb(58_63_110/.075)]",
+        )}
+      >
+        <a className="flex items-center justify-center" href="#top">
+          <img
+            className="h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px]"
+            src="/media/revent-lab-logo.svg"
+            alt="Revent Lab"
+          />
         </a>
         <nav
           ref={navRef}
           id="navigation"
           aria-label="Main"
-          className={navOpen ? "open" : undefined}
+          className={cn(
+            "relative flex items-center justify-center gap-0.5 max-[960px]:hidden",
+            navOpen &&
+              "animate-pop rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:absolute max-[960px]:top-[calc(100%+9px)] max-[960px]:left-0 max-[960px]:flex max-[960px]:max-h-[calc(100dvh-102px)] max-[960px]:w-full max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:justify-start max-[960px]:overflow-auto max-[960px]:text-base",
+          )}
         >
-          <a href="#overview" aria-current={current("overview")}>
-            <Icon name="grid" />
+          <a href="#overview" className={navItem} aria-current={current("overview")}>
+            <Icon name="grid" className="size-4 text-brand max-[960px]:order-1" />
             Product
           </a>
-          <a href="#agents" aria-current={current("agents")}>
+          <a href="#agents" className={navItem} aria-current={current("agents")}>
             Agents
           </a>
-          <a href="#how" aria-current={current("how")}>
+          <a href="#how" className={navItem} aria-current={current("how")}>
             How it works
           </a>
-          <a href={`${APP_URL}/pricing`}>Pricing</a>
+          <a href={`${APP_URL}/pricing`} className={navItem}>
+            Pricing
+          </a>
           <button
             ref={resourcesRef}
             id="resources"
+            className={cn(navItem, "group")}
             aria-controls="links"
             aria-expanded={resOpen}
             aria-current={resourcesActive ? "location" : undefined}
             onClick={() => setResOpen((open) => !open)}
           >
-            Resources <Icon name="down" />
+            Resources{" "}
+            <Icon
+              name="down"
+              className="w-3.5 transition-transform duration-200 group-aria-expanded:rotate-180"
+            />
           </button>
-          <div id="links" hidden={!resOpen}>
+          <div
+            id="links"
+            hidden={!resOpen}
+            className="animate-pop absolute top-[calc(100%+22px)] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
+          >
             {resources.map((r) => (
-              <a key={r.label} href={r.href}>
-                <Icon name={r.icon} />
+              <a
+                key={r.label}
+                href={r.href}
+                className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-primary max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
+              >
+                <Icon
+                  name={r.icon}
+                  className="box-content shrink-0 rounded-[9px] bg-secondary p-[7px] text-primary"
+                />
                 {r.label}
               </a>
             ))}
           </div>
-          <a className="mobile-login" href={`${APP_URL}/login`}>
+          <a
+            className={cn(navItem, "hidden text-primary max-[560px]:flex")}
+            href={`${APP_URL}/login`}
+          >
             Sign in <Icon name="up" />
           </a>
         </nav>
-        <div className="actions">
-          <a href={`${APP_URL}/login`}>Sign in</a>
-          <a className="btn small" href={`${APP_URL}/signup`}>
-            Get started <Icon name="up" />
+        <div className="flex items-center justify-center gap-[22px] whitespace-nowrap max-[1100px]:gap-[13px] max-[560px]:gap-[7px]">
+          <a href={`${APP_URL}/login`} className="max-[560px]:hidden">
+            Sign in
           </a>
+          <Button
+            asChild
+            size="sm"
+            className="group h-[46px] bg-[linear-gradient(110deg,#263b8c,#3a3f6e_160%)] pr-[19px] pl-[22px] font-semibold shadow-[inset_0_1px_2px_rgb(255_255_255/.25),0_3px_7px_rgb(38_59_140/.16)] hover:bg-[#1d2e73] hover:bg-none max-[960px]:h-[42px] max-[960px]:px-[17px] max-[560px]:h-[39px] max-[560px]:px-3.5 max-[560px]:text-[13px] max-[360px]:px-2.5 [&_i]:transition-transform group-hover:[&_i]:translate-x-0.5 group-hover:[&_i]:-translate-y-0.5"
+          >
+            <a href={`${APP_URL}/signup`}>
+              Get started <Icon name="up" />
+            </a>
+          </Button>
           <button
             ref={menuRef}
             id="menu"
+            className="group hidden size-[42px] place-content-center gap-[5px] rounded-full bg-secondary max-[960px]:grid max-[560px]:size-[39px]"
             aria-label="Toggle navigation"
             aria-controls="navigation"
             aria-expanded={navOpen}
@@ -171,8 +227,8 @@ export function Header() {
               setResOpen(false);
             }}
           >
-            <span></span>
-            <span></span>
+            <span className="h-0.5 w-[17px] rounded-sm bg-foreground transition-transform duration-[230ms] group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45"></span>
+            <span className="h-0.5 w-[17px] rounded-sm bg-foreground transition-transform duration-[230ms] group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45"></span>
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { cn } from "@repo/ui/lib/utils";
 import type { IconName } from "../data";
 
 const paths: Record<IconName, string> = {
@@ -25,8 +26,10 @@ const paths: Record<IconName, string> = {
 
 const filled = new Set<IconName>(["play", "pause"]);
 
+const base = "inline-flex size-[1.2em] align-middle";
+
 /** Bare SVG, sized by the surrounding element. */
-export function Svg({ name }: { name: IconName }) {
+export function Svg({ name, className }: { name: IconName; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -36,16 +39,17 @@ export function Svg({ name }: { name: IconName }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       fill={filled.has(name) ? "currentColor" : "none"}
+      className={cn(base, className)}
     >
       <path d={paths[name]} />
     </svg>
   );
 }
 
-/** Icon wrapped in an `<i data-i>` element, which the stylesheet targets. */
-export function Icon({ name }: { name: IconName }) {
+/** Icon wrapped in an `<i>` box, so its size can be set independently of the SVG. */
+export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
-    <i data-i={name}>
+    <i className={cn(base, className)}>
       <Svg name={name} />
     </i>
   );

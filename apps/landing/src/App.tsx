@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Catalog } from "./components/Catalog";
-import { AppDialog, type DialogContent } from "./components/Dialog";
+import { AppDialog, type DialogState } from "./components/Dialog";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { How } from "./components/How";
@@ -20,7 +20,7 @@ import {
 } from "./components/Sections";
 
 function App() {
-  const [dialog, setDialog] = useState<DialogContent>(null);
+  const [dialog, setDialog] = useState<DialogState>(null);
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );

@@ -1,15 +1,18 @@
+import { Button } from "@repo/ui/components/button";
 import { useState } from "react";
 import { agents, type IconName } from "../data";
-import { Svg } from "./Icon";
+import { Icon, Svg } from "./Icon";
+
+const row = "flex items-center gap-[13px] border-b border-border py-4";
+
+const copy = "mt-2.5 mb-[18px] text-base";
 
 function Row({ icon, children }: { icon: IconName; children: string }) {
   return (
-    <div className="row">
+    <div className={row}>
       <Svg name={icon} />
       {children}
-      <i>
-        <Svg name="check" />
-      </i>
+      <Icon name="check" className="ml-auto text-[#1f9d3a]" />
     </div>
   );
 }
@@ -18,9 +21,9 @@ function Approve() {
   const [approved, setApproved] = useState(false);
   if (approved) return <strong>✓ Sample approved · Nothing published</strong>;
   return (
-    <button className="btn small approve" onClick={() => setApproved(true)}>
+    <Button size="sm" onClick={() => setApproved(true)}>
       Approve sample <Svg name="check" />
-    </button>
+    </Button>
   );
 }
 
@@ -47,11 +50,11 @@ export function Preview({ step }: { step: number }) {
     case 2:
       return (
         <>
-          <div className="row">
-            <img draggable="false" alt="" src={`/media/${agents[0]?.art}.webp`} />
+          <div className={row}>
+            <img className="w-12" draggable="false" alt="" src={`/media/${agents[0]?.art}.webp`} />
             Growth Officer
           </div>
-          <p>
+          <p className={copy}>
             Draft a launch post for our new Riyadh coffee subscription. Focus on fresh beans and
             home delivery.
           </p>
@@ -62,7 +65,7 @@ export function Preview({ step }: { step: number }) {
       return (
         <>
           <h3>Launch post</h3>
-          <p>
+          <p className={copy}>
             Freshly roasted in Riyadh, delivered to your door. Pick your favorite beans and we’ll
             bring you a fresh bag every month.
           </p>

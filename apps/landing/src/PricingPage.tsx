@@ -156,7 +156,7 @@ export function PricingPage() {
             "mt-6 flex items-center gap-7 rounded-[26px] bg-(--surface-elevated) bg-[linear-gradient(120deg,color-mix(in_srgb,var(--color-brand-teal)_9%,transparent),color-mix(in_srgb,var(--color-brand-purple)_10%,transparent))] px-[38px] py-8 dark:bg-(--surface-card) max-[900px]:max-w-[560px] max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[18px] max-[900px]:p-7 max-[540px]:p-[23px]",
           )}
         >
-          <img className="w-[82px]" src="/media/1.webp" alt="" />
+          <img className="w-[82px]" src="/media/1-160.webp" width="160" height="160" alt="" />
           <div>
             <h2 className={cn(planName, "text-[25px]")}>{t("enterprise.name")}</h2>
             <p className="max-w-[630px] text-base">{t("enterprise.body")}</p>
@@ -202,7 +202,7 @@ function FreeCard() {
   const t = useTranslations("pricing");
   return (
     <article className={cn(card, "[--hue:var(--color-brand-blue)]")}>
-      <img className={art} src="/media/3.webp" alt="" />
+      <img className={art} src="/media/3-160.webp" width="160" height="160" alt="" />
       <h2 className={planName}>{t("free.name")}</h2>
       <p className="text-base">{t("free.tagline")}</p>
       <Amount price={usd(0)} />
@@ -260,7 +260,9 @@ function PaidCard({ plan, interval }: { plan: PaidPlan; interval: Interval }) {
     >
       <img
         className={cn(art, pro ? "[animation-delay:-2s]" : "[animation-delay:-4s]")}
-        src={`/media/${plan.art}.webp`}
+        src={`/media/${plan.art}-160.webp`}
+        width="160"
+        height="160"
         alt=""
       />
       <h2 className={planName}>{t(`${plan.tier}.name`)}</h2>

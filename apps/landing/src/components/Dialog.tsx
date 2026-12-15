@@ -46,7 +46,14 @@ function AgentDetails({ index }: { index: number }) {
         className="relative mb-5 grid place-items-center rounded-[30px] border border-transparent p-5 bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))]"
         style={{ "--tone": tones[a.art] } as CSSProperties}
       >
-        <img className="w-[175px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />
+        <img
+          className="w-[175px]"
+          draggable="false"
+          alt=""
+          width="320"
+          height="320"
+          src={`/media/${a.art}-320.webp`}
+        />
       </div>
       <Badge variant="eyebrow">{tDepartments(a.department)}</Badge>
       <DialogTitle asChild>

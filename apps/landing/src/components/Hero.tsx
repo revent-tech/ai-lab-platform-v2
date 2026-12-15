@@ -134,7 +134,11 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
                 className="pointer-events-none absolute top-[18%] left-[11.5%] w-[77%] animate-float drop-shadow-[0_13px_7px_rgb(22_24_55/.11)] [animation-delay:var(--delay)]"
                 draggable="false"
                 alt=""
+                width="640"
+                height="640"
                 src={`/media/${a.art}.webp`}
+                srcSet={`/media/${a.art}-320.webp 320w, /media/${a.art}.webp 640w`}
+                sizes="(max-width: 950px) 40vw, 20vw"
               />
               <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-medium tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">
                 {tAgents(`${a.slug}.name`)}
@@ -156,7 +160,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
           {featuredAgents.map((a, i) => (
             <button
               key={a.slug}
-              className="grid h-6 place-items-center before:size-[7px] before:rounded-lg before:bg-input dark:before:bg-(--text-muted) before:transition-all before:duration-300 before:content-[''] aria-[current=true]:before:w-5 aria-[current=true]:before:bg-foreground"
+              className="grid h-6 w-6 place-items-center before:size-[7px] before:rounded-lg before:bg-input dark:before:bg-(--text-muted) before:transition-all before:duration-300 before:content-[''] aria-[current=true]:before:w-5 aria-[current=true]:before:bg-foreground"
               aria-label={t("center", { name: tAgents(`${a.slug}.name`) })}
               aria-current={(deck.pos[i] ?? 0) === 0}
               onClick={() => move(i)}

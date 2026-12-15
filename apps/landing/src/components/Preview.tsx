@@ -56,7 +56,14 @@ export function Preview({ step }: { step: number }) {
       return (
         <>
           <div className={row}>
-            <img className="w-12" draggable="false" alt="" src={`/media/${agents[0]?.art}.webp`} />
+            <img
+              className="w-12"
+              draggable="false"
+              alt=""
+              width="160"
+              height="160"
+              src={`/media/${agents[0]?.art}-160.webp`}
+            />
             {tAgents("growth-officer.name")}
           </div>
           <p className={copy}>{t("prompt")}</p>

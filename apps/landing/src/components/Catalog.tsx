@@ -40,7 +40,14 @@ export function Catalog({ onOpenAgent }: { onOpenAgent: (index: number) => void 
                 className="reveal relative rounded-[20px] bg-popover p-[22px] dark:border dark:border-border dark:hover:border-brand text-start transition-transform duration-200 hover:[transform:translateY(-4px)]"
                 onClick={() => onOpenAgent(i)}
               >
-                <img className="w-[70px]" draggable="false" alt="" src={`/media/${a.art}.webp`} />
+                <img
+                  className="w-[70px]"
+                  draggable="false"
+                  alt=""
+                  width="160"
+                  height="160"
+                  src={`/media/${a.art}-160.webp`}
+                />
                 <Icon name="up" className="absolute end-[22px] top-6" />
                 <h3>{tAgents(`${a.slug}.name`)}</h3>
                 <p className="mt-[5px] text-base">{tAgents(`${a.slug}.summary`)}</p>

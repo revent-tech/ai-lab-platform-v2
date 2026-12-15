@@ -95,7 +95,13 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
                   className="flex items-center gap-2.5 border-t border-border py-[9px] font-medium max-[520px]:text-[13px]"
                   key={a.slug}
                 >
-                  <img className="w-8 max-[520px]:w-[26px]" src={`/media/${a.art}.webp`} alt="" />
+                  <img
+                    className="w-8 max-[520px]:w-[26px]"
+                    width="160"
+                    height="160"
+                    src={`/media/${a.art}-160.webp`}
+                    alt=""
+                  />
                   <div>
                     {tAgents(`${a.slug}.name`)}
                     <small className={caption}>{t(`activity.${a.slug}.text`)}</small>
@@ -166,7 +172,7 @@ export function Language() {
     >
       <div className="relative grid min-h-[490px] place-items-center content-center gap-6 rounded-[30px] bg-secondary p-[8%] max-[780px]:min-h-[400px]">
         <div className="flex items-center justify-center gap-3 text-[21px] font-medium">
-          <img src="/media/3.webp" width="58" alt="" />
+          <img src="/media/3-160.webp" width="58" height="58" alt="" />
           {tAgents("customer-copilot.name")}
         </div>
         {/*
@@ -287,6 +293,8 @@ export function Integrations() {
                 <img
                   className={cn(toolIcon, "dark:rounded-md dark:bg-white dark:p-[3px]")}
                   alt=""
+                  width="26"
+                  height="26"
                   src={`/media/tools/${tool.logo}.svg`}
                 />
               ) : (
@@ -411,6 +419,8 @@ export function Founders() {
               <img
                 className="mx-auto mb-[15px] block aspect-square w-[clamp(110px,14vw,185px)] rounded-full object-cover max-[520px]:w-[min(32vw,140px)]"
                 src={`/media/${p.src}.jpg`}
+                width="400"
+                height="400"
                 alt=""
               />
               {t(`people.${p.key}`)}
@@ -465,12 +475,16 @@ export function End() {
     <section className="relative overflow-hidden bg-wash-soft py-[110px] text-center max-[780px]:py-[75px]">
       <img
         className="absolute top-[5%] -left-[10%] w-1/4 animate-float-slow"
-        src="/media/1.webp"
+        src="/media/1-320.webp"
+        width="320"
+        height="320"
         alt=""
       />
       <img
         className="absolute right-[-10%] bottom-[3%] w-1/4 animate-float-slow"
-        src="/media/0.webp"
+        src="/media/0-320.webp"
+        width="320"
+        height="320"
         alt=""
       />
       <h2 className="text-[min(5vw,78px)] max-[780px]:mx-auto max-[780px]:mb-0 max-[780px]:max-w-[72%] max-[780px]:text-[42px]">
@@ -543,11 +557,15 @@ export function Footer({ className }: { className?: string }) {
         <img
           className="h-auto w-[123px] dark:hidden"
           src="/media/revent-lab-logo.svg"
+          width="123"
+          height="26"
           alt={tCommon("logoAlt")}
         />
         <img
           className="hidden h-auto w-[123px] dark:block"
           src="/media/revent-lab-logo-dark.svg"
+          width="123"
+          height="26"
           alt={tCommon("logoAlt")}
         />
       </a>

@@ -186,11 +186,15 @@ export function Header() {
           <img
             className="h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:hidden"
             src="/media/revent-lab-logo.svg"
+            width="144"
+            height="31"
             alt={common("logoAlt")}
           />
           <img
             className="hidden h-auto w-36 max-[1100px]:w-[126px] max-[560px]:w-[115px] max-[360px]:w-[98px] dark:block"
             src="/media/revent-lab-logo-dark.svg"
+            width="144"
+            height="31"
             alt={common("logoAlt")}
           />
         </a>

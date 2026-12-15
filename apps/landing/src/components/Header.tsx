@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
@@ -30,22 +30,44 @@ const resources: { href: string; icon: IconName; label: string }[] = [
   { href: FOUNDER_CALL_URL, icon: "hr", label: "Talk to a founder" },
 ];
 
+/** Resting state: a plain white pill with no border or shadow. */
+const barRest = "h-[74px] border-transparent bg-white/95 shadow-none";
+
+/** Scrolled state: tinted glass with a bright edge. */
+const barGlass =
+  "h-[66px] border-white/70 bg-[linear-gradient(110deg,rgb(17_197_206/.14),rgb(255_255_255/.62)_45%,rgb(137_92_223/.16))] shadow-[0_10px_40px_rgb(58_63_110/.18),inset_0_1px_0_rgb(255_255_255/.85)] backdrop-blur-2xl backdrop-saturate-200";
+
 export function Header() {
   const [navOpen, setNavOpen] = useState(false);
   const [resOpen, setResOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
-  const [active, setActive] = useState("overview");
+  const [active, setActive] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const resourcesRef = useRef<HTMLButtonElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+
+  // On desktop with a mouse, the Resources menu also opens on hover.
+  const canHover = (e: PointerEvent) =>
+    e.pointerType === "mouse" && matchMedia("(min-width: 961px)").matches;
+  const hoverOpen = (e: PointerEvent) => {
+    if (!canHover(e)) return;
+    clearTimeout(hoverTimer.current);
+    setResOpen(true);
+  };
+  const hoverClose = (e: PointerEvent) => {
+    if (!canHover(e)) return;
+    hoverTimer.current = window.setTimeout(() => setResOpen(false), 150);
+  };
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
   // Pin the bar and highlight the nav item for the section in view.
   useEffect(() => {
     function update() {
       setPinned(window.scrollY > 18);
       const threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 4;
-      let id = "overview";
+      let id: string | null = null;
       for (const sectionId of SECTION_IDS) {
         const el = document.getElementById(sectionId);
         if (!el) continue;
@@ -113,7 +135,7 @@ export function Header() {
   }, [navOpen]);
 
   const current = (id: string) => (active === id ? "location" : undefined);
-  const resourcesActive = !NAV_IDS.includes(active);
+  const resourcesActive = active !== null && !NAV_IDS.includes(active);
 
   return (
     <header
@@ -125,10 +147,8 @@ export function Header() {
     >
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-[550] backdrop-blur-[18px] transition-[box-shadow,height] duration-250 [background:linear-gradient(rgb(255_255_255/.94),rgb(255_255_255/.94))_padding-box,linear-gradient(110deg,rgb(17_197_206/.24),rgb(89_134_216/.2),rgb(137_92_223/.32))_border-box] max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
-          pinned
-            ? "h-[66px] shadow-[0_6px_32px_rgb(22_24_55/.13)]"
-            : "h-[74px] shadow-[0_3px_6px_rgb(22_24_55/.03),0_12px_35px_rgb(58_63_110/.075)]",
+          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent pr-3.5 pl-[26px] text-[15px] font-[550] backdrop-blur-[18px] transition-[box-shadow,height,border-color] duration-300 max-[1100px]:pl-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:pr-[9px] max-[960px]:pl-[18px] max-[560px]:h-[60px] max-[560px]:pr-2 max-[560px]:pl-4",
+          pinned ? barGlass : barRest,
         )}
       >
         <a className="flex items-center justify-center" href="#top">
@@ -168,7 +188,13 @@ export function Header() {
             aria-controls="links"
             aria-expanded={resOpen}
             aria-current={resourcesActive ? "location" : undefined}
-            onClick={() => setResOpen((open) => !open)}
+            onPointerEnter={hoverOpen}
+            onPointerLeave={hoverClose}
+            onClick={(e) => {
+              // A mouse click on a hover-opened menu keeps it open; keyboard and touch toggle.
+              if (e.detail > 0 && resOpen && matchMedia("(min-width: 961px)").matches) return;
+              setResOpen((open) => !open);
+            }}
           >
             Resources{" "}
             <Icon
@@ -179,7 +205,9 @@ export function Header() {
           <div
             id="links"
             hidden={!resOpen}
-            className="animate-pop absolute top-[calc(100%+22px)] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
+            onPointerEnter={hoverOpen}
+            onPointerLeave={hoverClose}
+            className="animate-pop absolute top-[calc(100%+22px)] before:absolute before:inset-x-0 before:-top-[22px] before:h-[22px] before:content-[''] -right-[62px] grid w-[411px] grid-cols-2 gap-1 rounded-3xl border border-border bg-white p-3 shadow-[0_18px_54px_rgb(22_24_55/.12)] max-[960px]:static max-[960px]:w-full max-[960px]:border-0 max-[960px]:p-1 max-[960px]:shadow-none max-[560px]:grid-cols-1"
           >
             {resources.map((r) => (
               <a

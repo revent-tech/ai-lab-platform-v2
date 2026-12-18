@@ -514,23 +514,17 @@
       "faq": "FAQs"
     },
     "print": "Print or save PDF",
-    "stepsLabel": "Campaign steps",
-    "comparePrices": "Compare prices"
+    "stepsLabel": "Walkthrough steps",
+    "comparePrices": "Compare prices",
+    "paidStart": "Explore Pro",
+    "paidNote": "Pro and Max",
+    "inputs": "What you need"
   },
   "guides": {
     "growth-officer": {
       "summary": "Plan campaigns for the Gulf, write in English and Arabic, and see what’s working every Monday.",
       "description": "Build a brand kit, plan campaigns for the GCC, write in English and Arabic, and review your marketing performance with Growth Officer.",
       "setup": "10 min setup",
-      "hero": {
-        "clicks": "Organic clicks",
-        "clicksValue": "1,240",
-        "clicksChange": "24%",
-        "drafted": "Post drafted",
-        "draftedLanguages": "English · العربية",
-        "calendar": "Content calendar",
-        "days": ["Su", "Mo", "Tu", "We", "Th"]
-      },
       "workflow": {
         "eyebrow": "How it works",
         "title": "One campaign, start to finish.",
@@ -732,6 +726,2434 @@
         "body": "Create a free workspace and install Growth Officer in one click.",
         "cta": "Create your workspace"
       }
+    },
+    "sales-officer": {
+      "summary": "Turn inquiries into bilingual proposals, check pricing against your playbook and follow each deal through to a decision.",
+      "description": "Turn inquiries into bilingual proposals, check pricing against your playbook and follow each deal through to a decision.",
+      "setup": "Setup in about 15 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "From inquiry to proposal",
+        "body": "Follow a sample office coffee order for a team in Dubai.",
+        "steps": [
+          {
+            "tab": "Playbook",
+            "title": "Install and load your playbook",
+            "body": "Installing seeds a default approval matrix your admin can review in Settings. Then paste or upload your product catalog, pricing rules and case studies — this is the corpus every qualification and proposal is grounded in.",
+            "mock": {
+              "label": "Example · Playbook",
+              "title": "Office coffee service",
+              "rows": [
+                {
+                  "term": "Product",
+                  "detail": "Monthly supply"
+                },
+                {
+                  "term": "List price",
+                  "detail": "AED 750 per month"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Lead",
+            "title": "Add a lead and qualify it",
+            "body": "Capture the inquiry with its source, then run qualification: playbook-grounded BANT scoring with suggested discovery questions. You confirm the outcome — the AI scores, a human decides.",
+            "mock": {
+              "label": "Example · Lead",
+              "title": "Dubai design studio",
+              "rows": [
+                {
+                  "term": "Budget",
+                  "detail": "AED 8,400"
+                },
+                {
+                  "term": "Next question",
+                  "detail": "Who approves the order?"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Proposal",
+            "title": "Open an opportunity and draft the proposal",
+            "body": "Track the deal with amount, stage and risk tier, then generate a proposal draft with line items — bilingual-capable, citing your playbook, and editable before you send it.",
+            "mock": {
+              "label": "Example · Proposal",
+              "title": "Annual supply",
+              "rows": [
+                {
+                  "term": "Term",
+                  "detail": "12 months"
+                },
+                {
+                  "term": "Value",
+                  "detail": "AED 8,400"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Approval",
+            "title": "Route approvals before sending",
+            "body": "Green deals proceed; yellow and red wait in Approvals for a manager. Only after sign-off do you mark the proposal sent — the gate sits before the customer, not after.",
+            "mock": {
+              "label": "Example · Approval",
+              "title": "Below list price",
+              "rows": [
+                {
+                  "term": "Discount",
+                  "detail": "AED 600 per year"
+                },
+                {
+                  "term": "Status",
+                  "detail": "Pending manager review"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Follow-up",
+            "title": "Work the follow-up queue to won or lost",
+            "body": "Due-dated follow-ups with AI-drafted notes keep every open deal moving. The Overview dashboard shows leads, opportunities, pending approvals and open follow-ups in one snapshot.",
+            "mock": {
+              "label": "Example · Follow-up",
+              "title": "Confirm the tasting",
+              "rows": [
+                {
+                  "term": "Due",
+                  "detail": "Tuesday"
+                },
+                {
+                  "term": "Draft",
+                  "detail": "Would 10 am suit your team?"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Sales Officer?",
+        "items": [
+          {
+            "title": "Sales leads",
+            "body": "Founders and sales leads running deals from inboxes and spreadsheets who want a pipeline without buying a CRM."
+          },
+          {
+            "title": "Gulf teams",
+            "body": "Teams selling in the GCC who need proposals that can carry Arabic sections alongside English."
+          },
+          {
+            "title": "Managers",
+            "body": "Sales managers who want drafting speed for the team but approval control over what customers actually receive."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Load the playbook: catalog, pricing, case studies (~15 min).",
+        "items": [
+          {
+            "title": "Gmail and Reventry",
+            "body": "On Pro, sync inquiries or use the Chrome extension inside Gmail."
+          },
+          {
+            "title": "Google Calendar",
+            "body": "Prepare meeting invitations on Pro with your permission."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Qualify leads and draft proposals within monthly and pipeline limits.",
+        "pro": "Connect your website, mailbox and calendar to handle inquiries.",
+        "max": "Add forecasting, deal intelligence and pipeline health scores."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Can proposals go out automatically?",
+            "answer": "Proposals and follow-ups are drafted for your review. On Pro there is an optional, guarded green-tier auto-send for follow-ups, which is off until you switch it on."
+          },
+          {
+            "question": "Who confirms the qualification score?",
+            "answer": "Qualification scores and proposal drafts are AI-generated and assistive only — review before sending, and they are not legal advice."
+          },
+          {
+            "question": "What limits apply on Free?",
+            "answer": "The free tier caps leads, open opportunities, monthly qualifications and proposals, and playbook articles; Pro removes the caps and adds channels."
+          },
+          {
+            "question": "Which plan includes forecasts?",
+            "answer": "Forecasting, deal intelligence and pipeline-health scoring are Max features — the free tier is the pipeline and drafting spine."
+          }
+        ]
+      },
+      "end": {
+        "title": "Build your sales playbook.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "candidate-screen": {
+      "summary": "Compare résumés against the same job description and trace each score to evidence before your team decides who to interview.",
+      "description": "Compare résumés against the same job description and trace each score to evidence before your team decides who to interview.",
+      "setup": "Setup in about 5–10 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "A closer look at a shortlist",
+        "body": "See how a hiring team reviews a sample customer support role.",
+        "steps": [
+          {
+            "tab": "Role",
+            "title": "Install and open Screen",
+            "body": "The agent is free. Paste the full job description — the fuller it is, the better the criteria it derives.",
+            "mock": {
+              "label": "Example · Role",
+              "title": "Support specialist",
+              "rows": [
+                {
+                  "term": "Skill",
+                  "detail": "Ticket triage"
+                },
+                {
+                  "term": "Language",
+                  "detail": "Arabic and English"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Résumés",
+            "title": "Add the resumes",
+            "body": "Upload PDF, Word or text files, or one ZIP of up to 200 resumes. The agent reads the text of each one.",
+            "mock": {
+              "label": "Example · Résumés",
+              "title": "12 applications",
+              "rows": [
+                {
+                  "term": "PDF",
+                  "detail": "9 files"
+                },
+                {
+                  "term": "Word",
+                  "detail": "3 files"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Progress",
+            "title": "Watch the run",
+            "body": "A live progress bar shows exactly where the run is (\"Screening 12 of 80\") and results stream in as they finish. Any file it couldn’t read is listed by name — no candidate silently disappears.",
+            "mock": {
+              "label": "Example · Progress",
+              "title": "Review in progress",
+              "rows": [
+                {
+                  "term": "Processed",
+                  "detail": "10 of 12"
+                },
+                {
+                  "term": "Remaining",
+                  "detail": "2 files"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Evidence",
+            "title": "Read the shortlist with its evidence",
+            "body": "Each candidate gets a 0–100 fit score built from per-criterion sub-scores. Open the evidence view to see the rationale and the quoted resume line behind every sub-score.",
+            "mock": {
+              "label": "Example · Evidence",
+              "title": "Sample résumé excerpt",
+              "rows": [
+                {
+                  "term": "Criterion",
+                  "detail": "Ticket triage"
+                },
+                {
+                  "term": "Source",
+                  "detail": "“Assigned 40 tickets daily”"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Weights",
+            "title": "Tune the weights",
+            "body": "Adjust the criteria weights and save — the shortlist re-orders instantly, as many times as you like, with zero waiting.",
+            "mock": {
+              "label": "Example · Weights",
+              "title": "Review criteria",
+              "rows": [
+                {
+                  "term": "Experience",
+                  "detail": "60%"
+                },
+                {
+                  "term": "Skills",
+                  "detail": "40%"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Export",
+            "title": "Export and share",
+            "body": "Download a formatted Excel workbook (one column per criterion), a plain CSV, or print a clean PDF for stakeholders.",
+            "mock": {
+              "label": "Example · Export",
+              "title": "Review workbook",
+              "rows": [
+                {
+                  "term": "Format",
+                  "detail": "Excel"
+                },
+                {
+                  "term": "Next step",
+                  "detail": "Hiring team review"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Candidate Screener?",
+        "items": [
+          {
+            "title": "Small HR teams",
+            "body": "Founders and small HR teams facing a pile of applications with no time to read them all properly."
+          },
+          {
+            "title": "Hiring managers",
+            "body": "Hiring managers who want evidence for a shortlist, not a black-box score."
+          },
+          {
+            "title": "Specialist recruiters",
+            "body": "Anyone screening for a role where the priorities shifted mid-search — re-weighting is free and instant."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "What you need",
+        "title": "Start with your own files.",
+        "body": "Paste a job description and upload resumes (~5–10 min).",
+        "items": [
+          {
+            "title": "Job description",
+            "body": "Paste the full role and its requirements into the screening form."
+          },
+          {
+            "title": "Résumé files",
+            "body": "Upload readable PDF, Word or text files directly. No account connection is needed."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Upload résumés, review supporting evidence and export the shortlist.",
+        "pro": "Keep the same screening workflow for a workspace with up to 3 paid seats.",
+        "max": "Share a workspace with up to 10 paid seats and the full agent catalog."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Who makes the hiring decision?",
+            "answer": "It assists screening; it does not make hiring decisions, and no AI ranking is bias-free — always read the evidence before rejecting anyone."
+          },
+          {
+            "question": "Can I upload scans?",
+            "answer": "It only sees the text in the resume. Image-only or scanned files may be unreadable — they’re listed by name so you can handle them manually."
+          },
+          {
+            "question": "Can I connect an applicant tracking system?",
+            "answer": "There are no ATS integrations today: resumes come in by upload, results go out as Excel, CSV or PDF."
+          },
+          {
+            "question": "Is Interview Co-Pilot available?",
+            "answer": "The Interview Co-Pilot card in the agent is a preview of a planned paid companion — it isn’t live yet."
+          }
+        ]
+      },
+      "end": {
+        "title": "Start with a job description.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "business-pulse": {
+      "summary": "Connect your Google Sheets to spot changes in performance and build a 90-day action plan from your own numbers.",
+      "description": "Connect your Google Sheets to spot changes in performance and build a 90-day action plan from your own numbers.",
+      "setup": "Setup in about 10–15 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "From spreadsheets to priorities",
+        "body": "Follow a fictional retailer investigating a dip in repeat orders.",
+        "steps": [
+          {
+            "tab": "Workspace",
+            "title": "Install the agent",
+            "body": "Business Pulse comes with the Pro plan. Install from the marketplace inside your workspace.",
+            "mock": {
+              "label": "Example · Workspace",
+              "title": "Retail review",
+              "rows": [
+                {
+                  "term": "Plan",
+                  "detail": "Pro"
+                },
+                {
+                  "term": "Goal",
+                  "detail": "Understand repeat sales"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Files",
+            "title": "Connect Google and pick your sheets",
+            "body": "Authorize Google, then use the file picker to choose up to 5 spreadsheets (15 worksheets total). The agent can only read the files you explicitly pick — nothing else in your Drive.",
+            "mock": {
+              "label": "Example · Files",
+              "title": "Two spreadsheets",
+              "rows": [
+                {
+                  "term": "Sales",
+                  "detail": "Orders and returns"
+                },
+                {
+                  "term": "Customers",
+                  "detail": "Monthly activity"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Tabs",
+            "title": "Choose which tabs count",
+            "body": "On Files & Tabs, include the worksheets that matter and leave out scratch tabs. The dashboard and insights are built only from what you include.",
+            "mock": {
+              "label": "Example · Tabs",
+              "title": "3 sheets selected",
+              "rows": [
+                {
+                  "term": "Included",
+                  "detail": "Orders, returns, activity"
+                },
+                {
+                  "term": "Excluded",
+                  "detail": "Archive"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Brief",
+            "title": "Generate your first brief",
+            "body": "One click builds the whole read-out: health score, per-tab dashboards, the honest analysis, and the action plan. Briefs are on-demand — regenerate whenever the sheets have moved.",
+            "mock": {
+              "label": "Example · Brief",
+              "title": "Repeat orders fell",
+              "rows": [
+                {
+                  "term": "Last month",
+                  "detail": "480 orders"
+                },
+                {
+                  "term": "This month",
+                  "detail": "420 orders"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Plan",
+            "title": "Work the 30/60/90 plan",
+            "body": "The plan runs quick wins, then stabilise, then scale — each item with priority, an effort estimate, and an open / in-progress / done status the whole team can update.",
+            "mock": {
+              "label": "Example · Plan",
+              "title": "Retention priorities",
+              "rows": [
+                {
+                  "term": "30 days",
+                  "detail": "Ask returning shoppers"
+                },
+                {
+                  "term": "60 days",
+                  "detail": "Test a reorder reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Slack",
+            "title": "Pull it into Slack when you need it",
+            "body": "Use one Slack command to share the health score, key metrics and priorities in your channel, with a link to the full report.",
+            "mock": {
+              "label": "Example · Slack",
+              "title": "Share the finding",
+              "rows": [
+                {
+                  "term": "Channel",
+                  "detail": "Retail operations"
+                },
+                {
+                  "term": "Focus",
+                  "detail": "60 fewer repeat orders"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Business Pulse?",
+        "items": [
+          {
+            "title": "Operators",
+            "body": "Founders and operators whose real dashboard is a spreadsheet they’re behind on reading."
+          },
+          {
+            "title": "Small teams",
+            "body": "Small teams who want a monthly business review written for them, grounded in their own numbers."
+          },
+          {
+            "title": "Board reporting",
+            "body": "Anyone preparing a board or bank update who needs a health read and priorities, not just charts."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Connect Google and pick up to 5 spreadsheets (~10–15 min).",
+        "items": [
+          {
+            "title": "Google Sheets",
+            "body": "Select up to five files and fifteen worksheets through Google Drive. Your files stay unchanged."
+          },
+          {
+            "title": "Slack",
+            "body": "Request a brief from your team channel when you need one."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "Available on Pro and Max.",
+        "free": "Business Pulse requires a paid workspace.",
+        "pro": "Connect up to five spreadsheets and request reports on demand.",
+        "max": "Keep the same spreadsheet limits with up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Can it edit the sheets?",
+            "answer": "Your spreadsheets stay as they are: the agent never edits, adds to, or reorganizes them."
+          },
+          {
+            "question": "Is every row analyzed?",
+            "answer": "The AI reads a representative sample of rows per tab, not every cell; charts and KPIs use the full data. Caps are 5 files and 15 worksheets."
+          },
+          {
+            "question": "What happens to the sample data?",
+            "answer": "A row sample is processed by the AI and the generated brief is stored, so \"the data never leaves Google\" wouldn’t be true — we’d rather tell you that plainly."
+          },
+          {
+            "question": "When do reports refresh?",
+            "answer": "Briefs run on demand (button, Slack, or Teams) — there’s no scheduled re-analysis or weekly digest."
+          }
+        ]
+      },
+      "end": {
+        "title": "Turn your sheets into a plan.",
+        "body": "Choose Pro or Max to add this agent to your workspace.",
+        "cta": "Compare prices"
+      }
+    },
+    "seo-war-room": {
+      "summary": "Find search opportunities using Search Console and Analytics. Review suggested titles, monitor declining pages and choose what to fix first.",
+      "description": "Find search opportunities using Search Console and Analytics. Review suggested titles, monitor declining pages and choose what to fix first.",
+      "setup": "Setup in about 10 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "A week of search improvements",
+        "body": "Follow a sample shop working on its Arabic coffee guide.",
+        "steps": [
+          {
+            "tab": "Access",
+            "title": "Install the agent and connect Google",
+            "body": "One click from the marketplace, then authorize read-only access to Search Console and Analytics. The agent never changes anything in your Google account — it only reads.",
+            "mock": {
+              "label": "Example · Access",
+              "title": "Connect Google",
+              "rows": [
+                {
+                  "term": "Search Console",
+                  "detail": "Read only"
+                },
+                {
+                  "term": "Analytics",
+                  "detail": "Optional context"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Property",
+            "title": "Pick the property to work on",
+            "body": "Choose exactly one Search Console property (and its GA4 counterpart — optional, recommended for traffic numbers). The whole workspace works against that property, so everyone sees the same numbers.",
+            "mock": {
+              "label": "Example · Property",
+              "title": "Coffee shop",
+              "rows": [
+                {
+                  "term": "Site",
+                  "detail": "beans.example"
+                },
+                {
+                  "term": "Focus",
+                  "detail": "Arabic coffee"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Baseline",
+            "title": "Let the first ingest finish",
+            "body": "The agent pulls your recent history on install and refreshes daily after that. The KPI ribbon shows exactly how many days of data each metric is based on — it never blends partial windows silently.",
+            "mock": {
+              "label": "Example · Baseline",
+              "title": "Coffee guide",
+              "rows": [
+                {
+                  "term": "Impressions",
+                  "detail": "8,400"
+                },
+                {
+                  "term": "Clicks",
+                  "detail": "168"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Quick wins",
+            "title": "Work the Quick Wins list",
+            "body": "Each quick win names the page, the query, the evidence, and the suggested action — including drafted title and meta-description rewrites you can paste in. Start at the top; the list is ordered by expected impact.",
+            "mock": {
+              "label": "Example · Quick wins",
+              "title": "A clearer title",
+              "rows": [
+                {
+                  "term": "Current",
+                  "detail": "Brewing guide"
+                },
+                {
+                  "term": "Draft",
+                  "detail": "How to brew Arabic coffee"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Weekly plan",
+            "title": "Check the weekly plan",
+            "body": "Every week the agent assembles an action plan from what changed — new decay, new AI-Overview exposure, wins to consolidate. Treat it as your Monday SEO standup.",
+            "mock": {
+              "label": "Example · Weekly plan",
+              "title": "Test one change",
+              "rows": [
+                {
+                  "term": "Monday",
+                  "detail": "Review the new title"
+                },
+                {
+                  "term": "Friday",
+                  "detail": "Check search clicks"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses SEO War Room?",
+        "items": [
+          {
+            "title": "Site owners",
+            "body": "Founders and marketing leads who own a website but don’t have a dedicated SEO person."
+          },
+          {
+            "title": "Marketing teams",
+            "body": "Marketing teams who want a weekly, prioritized to-do list instead of raw Search Console exports."
+          },
+          {
+            "title": "Agencies",
+            "body": "Agencies preparing an honest, data-grounded SEO review for a client site."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Connect Google and pick one Search Console property (~10 min).",
+        "items": [
+          {
+            "title": "Google Search Console",
+            "body": "Choose one search property. Read-only Analytics access adds context about visits."
+          },
+          {
+            "title": "Slack",
+            "body": "Connect a channel if you want to share search findings with the team."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Review opportunities, title suggestions and weekly priorities.",
+        "pro": "Keep the SEO tools and add access to Business Dashboard and Business Pulse.",
+        "max": "Use the full catalog with up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Will it edit my website?",
+            "answer": "The agent drafts fixes; it never edits your website. Applying changes stays with you."
+          },
+          {
+            "question": "How fresh are the numbers?",
+            "answer": "Numbers come from Google’s APIs and carry Google’s own reporting lag (typically 1–2 days). The coverage labels tell you exactly what window each figure covers."
+          },
+          {
+            "question": "Are traffic gains guaranteed?",
+            "answer": "Recommendations are ranked estimates, not guarantees — SEO outcomes depend on your content, competitors, and Google."
+          }
+        ]
+      },
+      "end": {
+        "title": "Find your next search opportunity.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "customer-copilot": {
+      "summary": "Turn messages into support tickets and draft Arabic or English replies grounded in your own policies and FAQs.",
+      "description": "Turn messages into support tickets and draft Arabic or English replies grounded in your own policies and FAQs.",
+      "setup": "Setup in about 10 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "One question, one sourced reply",
+        "body": "See how a sample store handles a delivery question.",
+        "steps": [
+          {
+            "tab": "Knowledge",
+            "title": "Install and load your knowledge",
+            "body": "Upload or paste your policies, FAQs and help content. Free includes 20 articles — the knowledge base is what every draft is grounded in, so start with your most-asked questions.",
+            "mock": {
+              "label": "Example · Knowledge",
+              "title": "16 articles",
+              "rows": [
+                {
+                  "term": "Policy",
+                  "detail": "Local delivery"
+                },
+                {
+                  "term": "Window",
+                  "detail": "2 working days"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Inbox",
+            "title": "Get messages flowing in",
+            "body": "The web inbox works from day one. On Pro you can add your website’s chat widget (one copy-paste snippet) and sync a support-scoped Gmail inbox. WhatsApp Business is coming soon.",
+            "mock": {
+              "label": "Example · Inbox",
+              "title": "New request",
+              "rows": [
+                {
+                  "term": "Channel",
+                  "detail": "Web inbox"
+                },
+                {
+                  "term": "Message",
+                  "detail": "Do you deliver to Sharjah?"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Draft",
+            "title": "Work the triaged inbox",
+            "body": "Each ticket arrives with intent, risk, sentiment and language already read, plus a drafted reply with its citations and a confidence label. Review, edit if needed, then send, escalate or resolve.",
+            "mock": {
+              "label": "Example · Draft",
+              "title": "Delivery question",
+              "rows": [
+                {
+                  "term": "Intent",
+                  "detail": "Shipping"
+                },
+                {
+                  "term": "Reply",
+                  "detail": "Yes, within two working days."
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Ask",
+            "title": "Ask the knowledge base yourself",
+            "body": "The Ask tab is an internal answer box for your team — \"what’s our returns policy for opened products?\" — grounded in your articles, with source excerpts.",
+            "mock": {
+              "label": "Example · Ask",
+              "title": "Delivery policy",
+              "rows": [
+                {
+                  "term": "Area",
+                  "detail": "Sharjah"
+                },
+                {
+                  "term": "Source",
+                  "detail": "Local delivery FAQ"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Service levels",
+            "title": "Tighten the operation (Pro)",
+            "body": "Set first-response and resolution SLA targets (business-hours aware), see merged Customer 360 profiles across email and phone, and — only if you choose — switch on guarded auto-send for the safest FAQ replies, which applies to WhatsApp only (coming soon).",
+            "mock": {
+              "label": "Example · Service levels",
+              "title": "Team review",
+              "rows": [
+                {
+                  "term": "First reply",
+                  "detail": "Target of 30 minutes"
+                },
+                {
+                  "term": "Escalation",
+                  "detail": "Shift lead"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Customer Copilot?",
+        "items": [
+          {
+            "title": "Support teams",
+            "body": "SME support teams in the GCC answering customers in both Arabic and English."
+          },
+          {
+            "title": "Founders",
+            "body": "Founders still handling support themselves who want faster, consistent, policy-accurate replies."
+          },
+          {
+            "title": "Operations leads",
+            "body": "Ops leads who need response-time visibility and one ticket history per customer across channels (Pro)."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Load policies and FAQs into the knowledge base (~10 min). Chat and Gmail can wait (Pro).",
+        "items": [
+          {
+            "title": "Website chat",
+            "body": "Add a chat widget to your site on Pro. Start with the web inbox on Free."
+          },
+          {
+            "title": "Gmail",
+            "body": "Connect a dedicated support mailbox, an alias or a label on Pro."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Use up to 20 knowledge articles and create 50 drafts per month.",
+        "pro": "Add chat, Gmail, Customer 360 and optional automatic replies for low-risk FAQs.",
+        "max": "Give up to 10 paid seats access to the support workflow."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Does every reply need approval?",
+            "answer": "Human review is the default for every reply. Auto-send exists only if you explicitly configure it, only for green-risk allowlisted intents with verified citations — and angry or legal-risk messages never auto-send."
+          },
+          {
+            "question": "Where do answers come from?",
+            "answer": "Drafts come only from your knowledge base. A thin knowledge base means frequent honest \"no coverage\" answers — that’s by design."
+          },
+          {
+            "question": "Can I rely on the GCC FAQ pack for advice?",
+            "answer": "The GCC FAQ pack is operational pointers (customs, VAT, e-invoicing, labor portals), not legal or tax advice — the product says so too."
+          },
+          {
+            "question": "Can I connect WhatsApp?",
+            "answer": "WhatsApp Business is marked Coming soon in the product and cannot be connected yet. Guarded auto-send covers WhatsApp replies only; a web-chat or email draft always waits for a person."
+          }
+        ]
+      },
+      "end": {
+        "title": "Prepare your first reply.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "ceo-brain": {
+      "summary": "Collect notes, emails and meeting decisions in one private place. Start the morning with a short brief and ask questions with sources.",
+      "description": "Collect notes, emails and meeting decisions in one private place. Start the morning with a short brief and ask questions with sources.",
+      "setup": "Setup in about 5 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "From a note to a decision",
+        "body": "Follow a founder preparing for a sample supplier call.",
+        "steps": [
+          {
+            "tab": "Briefing",
+            "title": "Install and open your Briefing",
+            "body": "The brain starts empty — the briefing page shows you what it needs. Connect the channels you actually use; each one is optional and private to you.",
+            "mock": {
+              "label": "Example · Briefing",
+              "title": "Monday morning",
+              "rows": [
+                {
+                  "term": "Calendar",
+                  "detail": "Supplier meeting"
+                },
+                {
+                  "term": "Time",
+                  "detail": "10 am"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Capture",
+            "title": "Capture without thinking about it",
+            "body": "Six ways in: type into the Capture inbox, forward an email, send a Telegram message, drop a voice note, upload a file, or connect your work accounts. The rule of thumb: if you’d scribble it somewhere, send it to the brain instead.",
+            "mock": {
+              "label": "Example · Capture",
+              "title": "8 saved notes",
+              "rows": [
+                {
+                  "term": "Topic",
+                  "detail": "Packaging"
+                },
+                {
+                  "term": "Note",
+                  "detail": "Request a smaller print run"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Priorities",
+            "title": "Read the morning brief",
+            "body": "A short daily brief lands by email (and Telegram if connected): what changed, what’s pending, what you flagged. Free includes the brief — it’s the habit that makes everything else work.",
+            "mock": {
+              "label": "Example · Priorities",
+              "title": "Before the call",
+              "rows": [
+                {
+                  "term": "Review",
+                  "detail": "Last quote"
+                },
+                {
+                  "term": "Ask",
+                  "detail": "Can we order 500 units?"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Ask",
+            "title": "Ask it anything",
+            "body": "Use Ask for plain-language questions about your own history. Every answer cites the captured items it drew from, so you can verify rather than trust.",
+            "mock": {
+              "label": "Example · Ask",
+              "title": "What did we agree?",
+              "rows": [
+                {
+                  "term": "Quantity",
+                  "detail": "500 units"
+                },
+                {
+                  "term": "Source",
+                  "detail": "Friday meeting notes"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Preferences",
+            "title": "Shape your Brain DNA",
+            "body": "Brain DNA holds your standing context — priorities, people, projects, how you like things summarized. The more honest it is, the sharper the briefs get.",
+            "mock": {
+              "label": "Example · Preferences",
+              "title": "Briefing style",
+              "rows": [
+                {
+                  "term": "Format",
+                  "detail": "Three priorities"
+                },
+                {
+                  "term": "Focus",
+                  "detail": "Supplier deadlines"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses CEO Brain?",
+        "items": [
+          {
+            "title": "Founders and CEOs",
+            "body": "Founders and CEOs drowning in threads, calls and half-remembered commitments."
+          },
+          {
+            "title": "Individual users",
+            "body": "Anyone who wants one private place where decisions, context and follow-ups accumulate instead of evaporating."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Connect only the channels you actually use (~5 min).",
+        "items": [
+          {
+            "title": "Email and calendar",
+            "body": "Forward selected messages to your private address or authorize read-only access to work accounts."
+          },
+          {
+            "title": "Telegram",
+            "body": "Capture notes and receive your brief in Telegram if you choose."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Capture notes, read the daily brief and ask questions.",
+        "pro": "Search more sources and look further back through your history.",
+        "max": "Add up to 10 paid seats. Each person’s notes stay private."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Can my team see my notes?",
+            "answer": "The brain is private to you — it is not a team knowledge base and teammates cannot see your captures."
+          },
+          {
+            "question": "What can I ask about?",
+            "answer": "It reasons only over what you’ve captured or connected. An empty brain writes thin briefs — the first week is an investment."
+          },
+          {
+            "question": "How can I check an answer?",
+            "answer": "Answers are AI-generated from your data; the citations exist so you can check the source before acting on anything important."
+          },
+          {
+            "question": "Can I search older material?",
+            "answer": "Deeper retrieval (how far back and how broadly Ask searches) is the paid upgrade; capture and the daily brief are free."
+          }
+        ]
+      },
+      "end": {
+        "title": "Start your private brief.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "business-dashboard": {
+      "summary": "See search visibility and site traffic together. Choose the Google properties to track and get a daily view of what changed.",
+      "description": "See search visibility and site traffic together. Choose the Google properties to track and get a daily view of what changed.",
+      "setup": "Setup in about 10 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "Two views of one site",
+        "body": "Track a sample travel site from search results to visits.",
+        "steps": [
+          {
+            "tab": "Workspace",
+            "title": "Install the agent",
+            "body": "Business Dashboard comes with the Pro plan. Install from the marketplace inside your workspace.",
+            "mock": {
+              "label": "Example · Workspace",
+              "title": "Travel guide",
+              "rows": [
+                {
+                  "term": "Plan",
+                  "detail": "Pro"
+                },
+                {
+                  "term": "View",
+                  "detail": "Site performance"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Access",
+            "title": "Connect your Google account",
+            "body": "Authorize read-only access to Search Console and Analytics on the Connections page. The agent reads your data; it never changes anything in your Google account.",
+            "mock": {
+              "label": "Example · Access",
+              "title": "Google account",
+              "rows": [
+                {
+                  "term": "Search Console",
+                  "detail": "Read only"
+                },
+                {
+                  "term": "Analytics",
+                  "detail": "Read only"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Properties",
+            "title": "Opt in the properties you want",
+            "body": "Choose which Search Console sites and Analytics properties the agent should ingest. Each resource is an explicit opt-in, so only what you select is pulled.",
+            "mock": {
+              "label": "Example · Properties",
+              "title": "Travel guide",
+              "rows": [
+                {
+                  "term": "Search",
+                  "detail": "trips.example"
+                },
+                {
+                  "term": "Analytics",
+                  "detail": "Travel website"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Daily view",
+            "title": "Let the first daily ingestion land",
+            "body": "Data refreshes on a daily cycle. Once the first ingestion completes, the Overview page and the Search and Analytics drill-downs fill in.",
+            "mock": {
+              "label": "Example · Daily view",
+              "title": "Site activity",
+              "rows": [
+                {
+                  "term": "Sessions",
+                  "detail": "3,200"
+                },
+                {
+                  "term": "Search clicks",
+                  "detail": "760"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Insights",
+            "title": "Generate an Insights brief when you want one",
+            "body": "From the Insights page, request an AI-written brief of your last 7 days — a plain-language summary to skim instead of reading the tables.",
+            "mock": {
+              "label": "Example · Insights",
+              "title": "Traffic highlights",
+              "rows": [
+                {
+                  "term": "Top page",
+                  "detail": "Weekend trips"
+                },
+                {
+                  "term": "Top source",
+                  "detail": "Organic search"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Business Dashboard?",
+        "items": [
+          {
+            "title": "Web teams",
+            "body": "Teams who want their Search Console and Analytics numbers in one place without opening two Google products."
+          },
+          {
+            "title": "Workspace admins",
+            "body": "Workspace admins who want per-property control over exactly which Google resources are ingested."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Connect Google and opt in properties (~10 min). Numbers arrive on the next daily ingest.",
+        "items": [
+          {
+            "title": "Google Search Console",
+            "body": "Authorize read-only access to the sites you want to track."
+          },
+          {
+            "title": "Google Analytics 4",
+            "body": "Select the properties to include in your daily traffic view."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "Available on Pro and Max.",
+        "free": "Business Dashboard requires a paid workspace.",
+        "pro": "Track daily performance and generate insights when you need them.",
+        "max": "Make the dashboard available to a team with up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Which tool should I start with?",
+            "answer": "This is the platform’s original agent, and its jobs are being taken over by stronger dedicated agents: SEO War Room for search intelligence and recommendations, Business Pulse for AI-written business insight. If you’re choosing today, start with those."
+          },
+          {
+            "question": "Does it prioritize SEO fixes?",
+            "answer": "It reports and summarizes; it doesn’t rank opportunities or draft fixes — that’s SEO War Room’s job."
+          },
+          {
+            "question": "How should I check a brief?",
+            "answer": "The Insights brief is AI-generated from your ingested data — treat it as a summary to verify, not a source of record."
+          },
+          {
+            "question": "Why do numbers sometimes lag?",
+            "answer": "Numbers come from Google’s APIs and carry Google’s own reporting lag; the dashboard shows what the daily ingestion has landed."
+          }
+        ]
+      },
+      "end": {
+        "title": "Bring your traffic into focus.",
+        "body": "Choose Pro or Max to add this agent to your workspace.",
+        "cta": "Compare prices"
+      }
+    },
+    "offer-letter": {
+      "summary": "Create a branded offer letter from an approved template. Edit the preview and download a PDF with space for both signatures.",
+      "description": "Create a branded offer letter from an approved template. Edit the preview and download a PDF with space for both signatures.",
+      "setup": "Setup in about 10 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "From a template to a PDF",
+        "body": "Follow a fictional studio preparing an offer for a designer.",
+        "steps": [
+          {
+            "tab": "Templates",
+            "title": "Install the agent",
+            "body": "It’s free, and it ships with four neutral starter templates — intern, technical, operations and senior. Your workspace branding (logo, brand colour, name) flows in automatically.",
+            "mock": {
+              "label": "Example · Templates",
+              "title": "4 starting points",
+              "rows": [
+                {
+                  "term": "Company",
+                  "detail": "Line Studio"
+                },
+                {
+                  "term": "Location",
+                  "detail": "Dubai"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Settings",
+            "title": "Set up Settings once",
+            "body": "An admin adds the signatories list, the office address, and an optional footer line. These appear on every letter.",
+            "mock": {
+              "label": "Example · Settings",
+              "title": "Letterhead",
+              "rows": [
+                {
+                  "term": "Logo",
+                  "detail": "Line Studio"
+                },
+                {
+                  "term": "Signatory",
+                  "detail": "People director"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Offer",
+            "title": "Run the wizard",
+            "body": "Choose a template — one is suggested from the job title — and fill in the candidate and role details, then the offer terms. The fields adapt: stipend and duration for interns, salary and probation for salaried roles.",
+            "mock": {
+              "label": "Example · Offer",
+              "title": "Designer",
+              "rows": [
+                {
+                  "term": "Start",
+                  "detail": "1 September"
+                },
+                {
+                  "term": "Location",
+                  "detail": "Dubai"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Preview",
+            "title": "Click to edit the preview",
+            "body": "The finished letter renders on screen and is directly editable — click into any sentence and adjust the wording before you commit.",
+            "mock": {
+              "label": "Example · Preview",
+              "title": "Signature blocks",
+              "rows": [
+                {
+                  "term": "Company",
+                  "detail": "People director"
+                },
+                {
+                  "term": "Candidate",
+                  "detail": "Signature line"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Download",
+            "title": "Download the PDF",
+            "body": "An A4 PDF with your logo, address, and side-by-side signature blocks for the company signatory and the candidate.",
+            "mock": {
+              "label": "Example · Download",
+              "title": "Offer letter",
+              "rows": [
+                {
+                  "term": "Paper",
+                  "detail": "A4"
+                },
+                {
+                  "term": "File",
+                  "detail": "PDF"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Offer Letter Generator?",
+        "items": [
+          {
+            "title": "Founders and office managers",
+            "body": "Founders and office managers who write offers occasionally and want them consistent and on-brand."
+          },
+          {
+            "title": "HR teams",
+            "body": "Small HR teams standardizing offers across intern, technical, operations and senior roles."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "What you need",
+        "title": "Set up your letterhead.",
+        "body": "Admin sets signatories and address once (~10 min). Each letter is a few minutes after that.",
+        "items": [
+          {
+            "title": "Workspace settings",
+            "body": "An administrator sets the company identity, address and signatories."
+          },
+          {
+            "title": "PDF export",
+            "body": "Download the finished letter and share it through your own process."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Select a template, edit the preview and download the PDF.",
+        "pro": "Use the same templates across up to 3 paid seats.",
+        "max": "Use the same workflow with up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Are the templates legally reviewed?",
+            "answer": "The templates are neutral starting points, not legal documents — have counsel review your employment terms for your jurisdiction before you rely on them."
+          },
+          {
+            "question": "Does AI write the letter?",
+            "answer": "There’s no AI in the letter: content comes from your template and your inputs, which is exactly why it’s predictable."
+          },
+          {
+            "question": "Who can edit templates?",
+            "answer": "Editing templates and settings is admin-only; generating letters is open to the whole team."
+          },
+          {
+            "question": "How do I send the letter?",
+            "answer": "The output is a downloadable PDF."
+          }
+        ]
+      },
+      "end": {
+        "title": "Prepare your first offer.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "contract-sentinel": {
+      "summary": "Find notice periods, flag clauses for review and compare a contract with your internal standards before speaking with counsel.",
+      "description": "Find notice periods, flag clauses for review and compare a contract with your internal standards before speaking with counsel.",
+      "setup": "Setup in about 5 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "Review a supplier agreement",
+        "body": "Explore a sample renewal clause and the questions it raises.",
+        "steps": [
+          {
+            "tab": "Contract",
+            "title": "Install and add your first contract",
+            "body": "Upload a PDF or Word file, or pick one from Google Drive. Non-contracts are politely rejected. Free includes up to 5 active contracts.",
+            "mock": {
+              "label": "Example · Contract",
+              "title": "Supply agreement",
+              "rows": [
+                {
+                  "term": "Source",
+                  "detail": "Vendor PDF"
+                },
+                {
+                  "term": "Term",
+                  "detail": "12 months"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Findings",
+            "title": "Read the first-pass report",
+            "body": "In a minute or two you get the summary, key dates, renewal alerts and risky-clause flags — each with a citation you can click through to the exact wording.",
+            "mock": {
+              "label": "Example · Findings",
+              "title": "Automatic renewal",
+              "rows": [
+                {
+                  "term": "Notice",
+                  "detail": "30 days"
+                },
+                {
+                  "term": "Reference",
+                  "detail": "Clause 8"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Ask",
+            "title": "Ask the contract questions",
+            "body": "\"What happens on early termination?\" — answers quote the source text, or refuse when the document doesn’t answer. It will not fill gaps with guesses.",
+            "mock": {
+              "label": "Example · Ask",
+              "title": "How do we opt out?",
+              "rows": [
+                {
+                  "term": "Method",
+                  "detail": "Written notice"
+                },
+                {
+                  "term": "Source",
+                  "detail": "Clause 8.2"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Coverage",
+            "title": "Check coverage against your standards",
+            "body": "Upload a policy or standard (Free includes 1 reference pack and 3 compliance runs a month). It’s decomposed into obligations and each is scored: addressed, partially addressed, not addressed, or needs review — never a blanket \"compliant\" stamp.",
+            "mock": {
+              "label": "Example · Coverage",
+              "title": "Compare notice periods",
+              "rows": [
+                {
+                  "term": "Policy",
+                  "detail": "60 days"
+                },
+                {
+                  "term": "Agreement",
+                  "detail": "30 days"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Draft",
+            "title": "Draft standard agreements",
+            "body": "Six guided templates — NDAs, service agreement, MSA, consulting, simple lease — with UAE, KSA or England & Wales options. Edit in-browser; Free includes 2 drafts a month with a watermarked PDF.",
+            "mock": {
+              "label": "Example · Draft",
+              "title": "Confidentiality agreement",
+              "rows": [
+                {
+                  "term": "Parties",
+                  "detail": "Buyer and supplier"
+                },
+                {
+                  "term": "Next step",
+                  "detail": "Counsel review"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Contract Sentinel?",
+        "items": [
+          {
+            "title": "Business owners",
+            "body": "SME operators who sign vendor, lease and service agreements without in-house counsel."
+          },
+          {
+            "title": "Operations and finance",
+            "body": "Ops and finance owners tracking renewal dates and notice periods across a growing pile of contracts."
+          },
+          {
+            "title": "Legal coordinators",
+            "body": "Anyone preparing for a lawyer conversation who wants to arrive with the risky clauses already located."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Upload the first contract (PDF or Word, or pick from Drive) (~5 min).",
+        "items": [
+          {
+            "title": "Google Drive",
+            "body": "Optionally choose a contract from Drive after granting access."
+          },
+          {
+            "title": "Local files",
+            "body": "Upload a PDF or Word contract and supply your own policy documents for comparison."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Track 5 active contracts with 1 reference pack, 3 monthly checks and 2 watermarked drafts per month.",
+        "pro": "Lift the free limits and add folder, collection and export features.",
+        "max": "Extend the same review tools to up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Is this legal advice?",
+            "answer": "Assistive only. Contract Sentinel is a first-pass reading aid — it is not legal advice, it does not ensure compliance, and it is never a substitute for a qualified lawyer. A persistent banner in the product says the same."
+          },
+          {
+            "question": "Does a coverage check certify compliance?",
+            "answer": "It will never tell you a contract is \"compliant with\" any law. Its entire vocabulary is: addressed, partially addressed, not addressed, needs review."
+          },
+          {
+            "question": "Are drafts ready to sign?",
+            "answer": "Redlines and drafts are language to discuss with counsel — there is no sign or send path, by design."
+          },
+          {
+            "question": "Which languages can I use?",
+            "answer": "The working screens are English today; this overview page is localized."
+          }
+        ]
+      },
+      "end": {
+        "title": "Review your first contract.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "procurement-officer": {
+      "summary": "Turn purchase requests into bilingual quote requests, compare supplier terms and prepare a purchase order for approval.",
+      "description": "Turn purchase requests into bilingual quote requests, compare supplier terms and prepare a purchase order for approval.",
+      "setup": "Setup in about 15 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "From request to order",
+        "body": "See how a sample office compares quotes for twenty chairs.",
+        "steps": [
+          {
+            "tab": "Policies",
+            "title": "Install and load your policies and vendors",
+            "body": "Paste or upload your SOPs, approval matrix and payment terms — they’re indexed so drafts can quote them back. Add your suppliers to the registry; a built-in what-to-do-next guide walks you through the path.",
+            "mock": {
+              "label": "Example · Policies",
+              "title": "Office furniture",
+              "rows": [
+                {
+                  "term": "Requirement",
+                  "detail": "Two quotes"
+                },
+                {
+                  "term": "Vendors",
+                  "detail": "2 on file"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Request",
+            "title": "Raise a purchase request",
+            "body": "Capture what’s needed with budget, department and cost center. Each request gets a tracked reference and a risk tier.",
+            "mock": {
+              "label": "Example · Request",
+              "title": "20 desk chairs",
+              "rows": [
+                {
+                  "term": "Budget",
+                  "detail": "AED 6,000"
+                },
+                {
+                  "term": "Delivery",
+                  "detail": "Dubai"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "RFQ",
+            "title": "Draft the RFQ and send it your way",
+            "body": "Generate a bilingual RFQ letter with line items and policy citations, edit it, and send it through your own email. On Pro, Channels adds Gmail sending and syncs supplier replies back in.",
+            "mock": {
+              "label": "Example · RFQ",
+              "title": "Request for quotes",
+              "rows": [
+                {
+                  "term": "Include",
+                  "detail": "Delivery and assembly"
+                },
+                {
+                  "term": "Deadline",
+                  "detail": "Thursday"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Quotes",
+            "title": "Paste quotes and compare",
+            "body": "Drop in supplier quotes as-is. The agent normalizes them into a ranked comparison with a recommendation, a written rationale, citations to your policy, and a risk tier.",
+            "mock": {
+              "label": "Example · Quotes",
+              "title": "Two offers",
+              "rows": [
+                {
+                  "term": "Supplier A",
+                  "detail": "AED 5,600"
+                },
+                {
+                  "term": "Supplier B",
+                  "detail": "AED 5,900"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Order",
+            "title": "Approve, then issue the PO yourself",
+            "body": "Yellow and red picks wait for approval; only after sign-off can a PO draft be generated — and it stays a draft until a human marks it issued.",
+            "mock": {
+              "label": "Example · Order",
+              "title": "Draft purchase order",
+              "rows": [
+                {
+                  "term": "Quantity",
+                  "detail": "20 chairs"
+                },
+                {
+                  "term": "Total",
+                  "detail": "AED 5,600"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Procurement Officer?",
+        "items": [
+          {
+            "title": "Office managers",
+            "body": "Founders and office managers buying over email and spreadsheets who want structure without an ERP."
+          },
+          {
+            "title": "Finance leads",
+            "body": "Finance owners who want every purchase to follow the company’s own policy — and to see the citation."
+          },
+          {
+            "title": "Gulf buyers",
+            "body": "GCC businesses that need supplier letters in Arabic and English from one draft."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Choose what to connect.",
+        "body": "Index policies and add the first vendors (~15 min).",
+        "items": [
+          {
+            "title": "Gmail",
+            "body": "Send quote requests and collect supplier replies on Pro with your permission."
+          },
+          {
+            "title": "Supplier portal",
+            "body": "Let registered suppliers submit information on your site with Pro. Free supports manual entry."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Manage vendors, draft requests and compare quotes within plan limits.",
+        "pro": "Add Gmail, supplier submissions, spend reports, contracts and invoices.",
+        "max": "Add scoring and optimization for purchasing decisions."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Who approves a purchase?",
+            "answer": "The agent never self-approves a yellow or red item, never issues a PO, and never commits spend — a human clicks the final button on each. Sending is separate: on Pro, RFQs can go out under an auto-send policy that is off until you switch it on, and two fixed, templated replies can go to a supplier already on file who emails you."
+          },
+          {
+            "question": "Should I review generated documents?",
+            "answer": "RFQs, recommendations and POs are AI-drafted — review before sending to suppliers. They are not legal or financial advice."
+          },
+          {
+            "question": "Can I send requests on Free?",
+            "answer": "On Free, RFQs and POs are drafts you send through your own channels; Gmail outreach, the spend dashboard, contract tracking and invoice recording are Pro."
+          },
+          {
+            "question": "Which limits apply?",
+            "answer": "The free core is capped (vendors, policy documents, requests, RFQs and quote comparisons per month); Pro removes the caps. Vendor risk scoring, scorecards and spend optimization are Max."
+          }
+        ]
+      },
+      "end": {
+        "title": "Start a purchase request.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "cap-table-officer": {
+      "summary": "Reconcile your ownership records, check who owns what and model dilution before your next funding round.",
+      "description": "Reconcile your ownership records, check who owns what and model dilution before your next funding round.",
+      "setup": "Setup in about 20 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "Model a funding round",
+        "body": "See a simplified example with two founders and one new investor.",
+        "steps": [
+          {
+            "tab": "Access",
+            "title": "Install the agent",
+            "body": "Only a workspace owner can install it. It is free, and it stays visible to owners only until they give specific admins access in Settings → Access.",
+            "mock": {
+              "label": "Example · Access",
+              "title": "Private company record",
+              "rows": [
+                {
+                  "term": "Role",
+                  "detail": "Workspace owner"
+                },
+                {
+                  "term": "Company",
+                  "detail": "Palm Studio"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Import",
+            "title": "Bring your cap table",
+            "body": "Upload a Pulley detailed export, fill in the Revent template, or start empty and add your company, share classes, plans, holders and securities by hand.",
+            "mock": {
+              "label": "Example · Import",
+              "title": "Ownership workbook",
+              "rows": [
+                {
+                  "term": "Format",
+                  "detail": "Revent template"
+                },
+                {
+                  "term": "Founders",
+                  "detail": "2"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Reconcile",
+            "title": "Review and confirm",
+            "body": "The import shows a reconciliation and any warnings. Nothing goes live until you click Confirm; blocking errors keep Confirm disabled and list the rows to fix.",
+            "mock": {
+              "label": "Example · Reconcile",
+              "title": "Totals agree",
+              "rows": [
+                {
+                  "term": "Expected",
+                  "detail": "10,000 shares"
+                },
+                {
+                  "term": "Imported",
+                  "detail": "10,000 shares"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Ownership",
+            "title": "Explore the picture",
+            "body": "Overview, Cap Table, Securities, Vesting and Health show where things stand, each stamped with an as-of date.",
+            "mock": {
+              "label": "Example · Ownership",
+              "title": "Before the round",
+              "rows": [
+                {
+                  "term": "Founder A",
+                  "detail": "60%"
+                },
+                {
+                  "term": "Founder B",
+                  "detail": "40%"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Scenario",
+            "title": "Model a round",
+            "body": "Enter a pre-money valuation and an investment in Fundraising to see the price per share, how every SAFE and note converts, and ownership before and after. Nothing changes your cap table, and you can save the scenario.",
+            "mock": {
+              "label": "Example · Scenario",
+              "title": "Illustrative investment",
+              "rows": [
+                {
+                  "term": "Pre-money",
+                  "detail": "USD 4 million"
+                },
+                {
+                  "term": "New capital",
+                  "detail": "USD 1 million"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Ask",
+            "title": "Ask or export",
+            "body": "Ask a question in plain English or Arabic, or export the whole cap table to Excel or CSV whenever you like.",
+            "mock": {
+              "label": "Example · Ask",
+              "title": "After the round",
+              "rows": [
+                {
+                  "term": "Founders",
+                  "detail": "80% combined"
+                },
+                {
+                  "term": "Investor",
+                  "detail": "20%"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Cap Table Officer?",
+        "items": [
+          {
+            "title": "Founders and finance leads",
+            "body": "Founders and finance leads at GCC startups and SMEs who track equity in spreadsheets, or in a tool they are leaving."
+          },
+          {
+            "title": "Workspace owners",
+            "body": "Workspace owners, and the admins they choose, who need a trustworthy answer to \"who owns what\" for a board meeting, a round or diligence."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "What you need",
+        "title": "Bring your ownership records.",
+        "body": "Import your cap table, review the reconciliation and confirm (~20 min, depending on your file).",
+        "items": [
+          {
+            "title": "Spreadsheet import",
+            "body": "Upload a detailed Pulley export or fill in the Revent template."
+          },
+          {
+            "title": "Owner access",
+            "body": "The owner controls who can see the records and confirms changes."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Maintain one company and save up to three scenarios.",
+        "pro": "Use the workspace with up to 3 paid seats. Access to ownership records is separate.",
+        "max": "Use up to 10 paid seats while keeping the owner’s access controls."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Is this the official register?",
+            "answer": "This is your working record of who owns what — the official share register is kept by your registrar. Figures and round models are for planning, not legal, tax or valuation advice."
+          },
+          {
+            "question": "Can AI issue shares?",
+            "answer": "The AI never grants, issues or records anything. Only a workspace owner, or an admin an owner gave edit access, changes the cap table."
+          },
+          {
+            "question": "How are unconverted securities counted?",
+            "answer": "Unconverted SAFEs and notes stay out of fully diluted ownership until they convert, and vesting schedules it cannot read are listed, never guessed."
+          },
+          {
+            "question": "Which imports are supported?",
+            "answer": "Imports are Pulley exports and the Revent template. Exports from other tools need to be copied into the template first."
+          },
+          {
+            "question": "Can administrators see the data?",
+            "answer": "Access is private by design: admins see nothing until an owner gives them access, and workspace members cannot be given access."
+          },
+          {
+            "question": "Are Arabic answers available?",
+            "answer": "Arabic answers need the Arabic AI provider; if it is unavailable you still get the figures table."
+          }
+        ]
+      },
+      "end": {
+        "title": "Review your ownership records.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "brand-radar": {
+      "summary": "See how customers encounter your brand across public channels. Check the sources and turn the findings into a 90-day plan.",
+      "description": "See how customers encounter your brand across public channels. Check the sources and turn the findings into a 90-day plan.",
+      "setup": "Setup in about 2 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "An outside look at a brand",
+        "body": "Follow a sample bakery checking how easily customers can find it.",
+        "steps": [
+          {
+            "tab": "Workspace",
+            "title": "Install the agent — it’s free",
+            "body": "One click from the marketplace, no card, no trial clock. Brand Radar is entirely free by design.",
+            "mock": {
+              "label": "Example · Workspace",
+              "title": "Brand review",
+              "rows": [
+                {
+                  "term": "Market",
+                  "detail": "Riyadh"
+                },
+                {
+                  "term": "Focus",
+                  "detail": "Local discovery"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Company",
+            "title": "Enter the company to audit",
+            "body": "Give it a company name and website on the Your Company page. It can be your own company or any other — a competitor check is a popular first run.",
+            "mock": {
+              "label": "Example · Company",
+              "title": "Oven Bakery",
+              "rows": [
+                {
+                  "term": "Website",
+                  "detail": "oven.example"
+                },
+                {
+                  "term": "Category",
+                  "detail": "Bakery"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Audit",
+            "title": "Watch the report build",
+            "body": "The audit takes about 90 seconds and unlocks progressively — the headline score lands first, then the pillar deep dives, then the action plan — with live narration of what it’s researching.",
+            "mock": {
+              "label": "Example · Audit",
+              "title": "18 public sources",
+              "rows": [
+                {
+                  "term": "Reviews",
+                  "detail": "12 references"
+                },
+                {
+                  "term": "Other mentions",
+                  "detail": "6 references"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Findings",
+            "title": "Read the pillars, check the citations",
+            "body": "Each of the five pillars — website and messaging, social presence, PR and news, reputation and reviews, search visibility — is scored with what’s-working and what’s-not lists and verbatim quotes from real pages. The Citations page lists every source with a link and quoted snippet.",
+            "mock": {
+              "label": "Example · Findings",
+              "title": "Inconsistent hours",
+              "rows": [
+                {
+                  "term": "Website",
+                  "detail": "Opens at 8 am"
+                },
+                {
+                  "term": "Public listing",
+                  "detail": "Opens at 9 am"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Plan",
+            "title": "Work the 30/60/90 plan",
+            "body": "The action plan phases fixes across 30, 60 and 90 days, each item with priority and effort labels. Anyone in your workspace can mark items open, in progress or done between audits.",
+            "mock": {
+              "label": "Example · Plan",
+              "title": "Improve discovery",
+              "rows": [
+                {
+                  "term": "First 30 days",
+                  "detail": "Correct opening hours"
+                },
+                {
+                  "term": "By day 60",
+                  "detail": "Check listings again"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Brand Radar?",
+        "items": [
+          {
+            "title": "Founders and CEOs",
+            "body": "Founders and CEOs who want an outside-in view of their brand without commissioning an agency audit."
+          },
+          {
+            "title": "Marketing leads",
+            "body": "Marketing leads preparing a branding conversation and needing evidence, not opinions."
+          },
+          {
+            "title": "Competitor research",
+            "body": "Anyone curious how a competitor’s brand stacks up — the audit works on any company with a public presence."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "What you need",
+        "title": "Start with a company name.",
+        "body": "Name the company. First audit takes ~90 seconds.",
+        "items": [
+          {
+            "title": "Public sources",
+            "body": "The audit checks public search results, news, reviews and company profiles."
+          },
+          {
+            "title": "Slack",
+            "body": "Connect Slack if you want to share results with your team."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Run public audits with a workspace rate limit.",
+        "pro": "Use the audit alongside the complete agent catalog with up to 3 paid seats.",
+        "max": "Give a larger team access with up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Can I check the findings?",
+            "answer": "The report is AI-generated from public signals. The citations exist so you can verify every finding against its source before acting on it."
+          },
+          {
+            "question": "Can it read private accounts?",
+            "answer": "It reads only what’s publicly visible — it can’t see your internal metrics, private channels, or anything behind a login."
+          },
+          {
+            "question": "Does it make changes for me?",
+            "answer": "It diagnoses and plans; it doesn’t execute. Heavier action items carry an optional \"Have Revent help\" button that sends an inquiry to Revent’s branding team — nothing is booked or charged from the report."
+          },
+          {
+            "question": "What if there are very few sources?",
+            "answer": "If fewer than a handful of credible sources exist, the agent declines to score rather than fabricate one."
+          }
+        ]
+      },
+      "end": {
+        "title": "Run your first brand audit.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    },
+    "signature-generator": {
+      "summary": "Give everyone a consistent email signature. Set the branding once, then let each colleague enter their details and copy the result.",
+      "description": "Give everyone a consistent email signature. Set the branding once, then let each colleague enter their details and copy the result.",
+      "setup": "Setup in about 5 min",
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "One identity for the whole team",
+        "body": "Build a sample signature for a new colleague at a design studio.",
+        "steps": [
+          {
+            "tab": "Setup",
+            "title": "Install the agent — it’s free",
+            "body": "One click from the marketplace, no card. Signature Generator is entirely free.",
+            "mock": {
+              "label": "Example · Setup",
+              "title": "Studio signature",
+              "rows": [
+                {
+                  "term": "Workspace",
+                  "detail": "Palm Studio"
+                },
+                {
+                  "term": "Team",
+                  "detail": "Design"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Branding",
+            "title": "Admin: set the branding once",
+            "body": "Your workspace name, logo, brand colour and website come from your workspace profile. On the agent’s Settings page, an admin adds the workspace-wide tagline, default social links, and any award badges to show at the bottom of every signature.",
+            "mock": {
+              "label": "Example · Branding",
+              "title": "Two links",
+              "rows": [
+                {
+                  "term": "Website",
+                  "detail": "palm.example"
+                },
+                {
+                  "term": "Social",
+                  "detail": "LinkedIn"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Details",
+            "title": "Fill in your details",
+            "body": "On the Generator page, type your name, title and contact info, and add a photo if you like. The preview updates live as you type.",
+            "mock": {
+              "label": "Example · Details",
+              "title": "Lina Ali",
+              "rows": [
+                {
+                  "term": "Role",
+                  "detail": "Designer"
+                },
+                {
+                  "term": "Email",
+                  "detail": "lina@palm.example"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Copy",
+            "title": "Copy it out",
+            "body": "Click Copy (or Copy HTML if your client wants raw markup) and paste the signature into your email client’s signature settings. That’s it — you’re done.",
+            "mock": {
+              "label": "Example · Copy",
+              "title": "Signature ready",
+              "rows": [
+                {
+                  "term": "Name",
+                  "detail": "Lina Ali"
+                },
+                {
+                  "term": "Company",
+                  "detail": "Palm Studio"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Rollout",
+            "title": "Roll it out to the team",
+            "body": "Anyone in the workspace can generate their own signature from the same branding. Point the team at the Generator page and consistency takes care of itself.",
+            "mock": {
+              "label": "Example · Rollout",
+              "title": "New joiner checklist",
+              "rows": [
+                {
+                  "term": "First",
+                  "detail": "Add personal details"
+                },
+                {
+                  "term": "Then",
+                  "detail": "Paste into email settings"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Who uses Signature Generator?",
+        "items": [
+          {
+            "title": "Administrators",
+            "body": "Admins and office managers tired of chasing inconsistent signatures across the team."
+          },
+          {
+            "title": "Small businesses",
+            "body": "Small businesses that want every outgoing email to look like it came from the same company."
+          },
+          {
+            "title": "New employees",
+            "body": "New joiners who need a proper signature on day one without asking anyone how."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "What you need",
+        "title": "Use your workspace identity.",
+        "body": "Admin sets branding once (~5 min). Each person copies their signature in a minute.",
+        "items": [
+          {
+            "title": "Workspace branding",
+            "body": "Reuse your workspace logo, colors and approved links."
+          },
+          {
+            "title": "Email settings",
+            "body": "Copy the signature into your email app without granting mailbox access."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "What each plan includes.",
+        "free": "Build and copy a signature using the workspace identity.",
+        "pro": "Use the same branded template with up to 3 paid seats.",
+        "max": "Make the template available across up to 10 paid seats."
+      },
+      "faq": {
+        "title": "FAQs",
+        "items": [
+          {
+            "question": "Can an admin push signatures to everyone?",
+            "answer": "Signatures are copy-pasted by each employee into their own email client — the agent doesn’t deploy them centrally or push updates to signatures already in use."
+          },
+          {
+            "question": "Are personal details saved?",
+            "answer": "Personal details aren’t stored: close the page and the form starts fresh next time. If the branding changes, regenerate and re-paste."
+          },
+          {
+            "question": "Who controls brand elements?",
+            "answer": "The workspace branding pieces (tagline, social links, badges) are admin-only to edit; employees control only their own personal fields."
+          },
+          {
+            "question": "Does AI write the signature?",
+            "answer": "It’s a form-and-template system, not AI writing — what you type is what appears, which for a signature is exactly what you want."
+          }
+        ]
+      },
+      "end": {
+        "title": "Create your team signature.",
+        "body": "Create a free workspace and install the agent from the marketplace.",
+        "cta": "Create your workspace"
+      }
+    }
+  },
+  "motion": {
+    "pause": "Pause animation",
+    "resume": "Resume animation",
+    "replay": "Replay animation",
+    "sales": {
+      "title": "Sales pipeline",
+      "period": "Annual supply",
+      "lead": "Lead",
+      "proposal": "Proposal",
+      "review": "Review",
+      "client": "Dubai studio",
+      "value": "AED 8,400",
+      "deal": "AED 600 discount",
+      "pending": "Manager review"
+    },
+    "brief": {
+      "title": "Morning brief",
+      "ready": "Ready",
+      "calendar": "Calendar",
+      "notes": "Notes",
+      "email": "Email",
+      "meeting": "10 am · Supplier call",
+      "notesLine": "Ask for a smaller print run",
+      "quote": "Confirm the quote for 500 units"
+    },
+    "contract": {
+      "file": "Supplier agreement.pdf",
+      "title": "Supply agreement",
+      "clause": "8. Automatic renewal",
+      "terms": "This agreement renews unless either party gives 30 days’ written notice.",
+      "check": "Policy check",
+      "finding": "Notice period gap",
+      "agreement": "Contract · 30 days",
+      "policy": "Policy · 60 days"
+    },
+    "growth-officer": {
+      "title": "September campaign",
+      "launch": "Subscription launch",
+      "post": "Delivery day",
+      "draft": "Bilingual draft",
+      "clicks": "Organic clicks"
+    },
+    "candidate-screen": {
+      "title": "Support specialist",
+      "files": "12 résumés",
+      "evidence": "Evidence from résumé",
+      "quote": "“Assigned 40 tickets daily”",
+      "criteria": "Review weights",
+      "experience": "Experience",
+      "skills": "Skills"
+    },
+    "business-pulse": {
+      "sheet": "Monthly activity",
+      "month": "Month",
+      "orders": "Repeat orders",
+      "last": "Last month",
+      "now": "This month",
+      "drop": "60 fewer repeat orders",
+      "next": "Next step",
+      "survey": "Ask returning shoppers why"
+    },
+    "seo-war-room": {
+      "query": "Arabic coffee",
+      "views": "Impressions",
+      "clicks": "Clicks",
+      "old": "Brewing guide",
+      "draft": "Suggested title",
+      "new": "How to brew Arabic coffee",
+      "plan": "Friday · Check search clicks"
+    },
+    "customer-copilot": {
+      "title": "Delivery question",
+      "library": "16 articles",
+      "question": "Do you deliver to Sharjah?",
+      "reply": "Yes, within two working days.",
+      "source": "Local delivery FAQ",
+      "draft": "Draft for review"
+    },
+    "business-dashboard": {
+      "title": "Travel guide",
+      "sessions": "Sessions",
+      "clicks": "Search clicks",
+      "week": "Last 7 days",
+      "top": "Top page",
+      "page": "Weekend trips"
+    },
+    "offer-letter": {
+      "templates": "4 templates",
+      "brand": "Line Studio",
+      "title": "Offer letter",
+      "role": "Designer",
+      "location": "Dubai",
+      "start": "Start date",
+      "date": "1 September",
+      "employer": "People director",
+      "candidate": "Candidate",
+      "ready": "PDF preview"
+    },
+    "procurement-officer": {
+      "request": "20 desk chairs",
+      "budget": "Budget",
+      "a": "Supplier A",
+      "b": "Supplier B",
+      "order": "Draft purchase order",
+      "diff": "AED 400 under budget",
+      "unit": "AED"
+    },
+    "cap-table-officer": {
+      "total": "10,000 shares checked",
+      "title": "Funding scenario",
+      "new": "New capital",
+      "before": "Before",
+      "after": "After",
+      "founder": "Founders",
+      "investor": "Investor",
+      "round": "USD 1M"
+    },
+    "brand-radar": {
+      "sources": "18 public sources",
+      "name": "Oven Bakery",
+      "conflict": "Hours differ",
+      "site": "Website",
+      "listing": "Listing",
+      "action": "Correct opening hours"
+    },
+    "signature-generator": {
+      "title": "New message",
+      "brand": "Palm Studio",
+      "name": "Lina Ali",
+      "role": "Designer",
+      "links": "Brand links",
+      "copy": "Signature ready to copy"
     }
   }
 }

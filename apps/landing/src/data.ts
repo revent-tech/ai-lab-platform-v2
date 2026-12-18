@@ -86,10 +86,6 @@ export const featuredAgents = agents.slice(0, 7);
 /** The four "how it works" steps; copy is under `how.steps.<key>`. */
 export const steps = ["workspace", "connect", "install", "review"] as const;
 
-/**
- * Agents whose guide is built into the landing at /agents/<slug>, with copy under
- * `guides.<slug>` in the locale files. Links to any other agent's guide go to the app's page.
- */
-export const guides = ["growth-officer"] as const satisfies readonly AgentSlug[];
-
-export type GuideSlug = (typeof guides)[number];
+/** Every listed agent has an English and Arabic guide. */
+export const guides = agents.map(({ slug }) => slug);
+export type GuideSlug = AgentSlug;

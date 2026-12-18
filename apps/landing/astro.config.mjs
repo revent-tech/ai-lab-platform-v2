@@ -12,6 +12,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: "never" },
+  // The site has no Markdown, and Shiki's inline styles do not work with the CSP below.
+  markdown: { syntaxHighlight: false },
   // Astro hashes its own inline scripts and styles into a policy in each page's <meta>.
   security: {
     csp: {

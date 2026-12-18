@@ -174,9 +174,14 @@ export function Header() {
         pinned && "pt-2.5",
       )}
     >
+      {/*
+        The bar is the content column (wrap, 90%) plus its padding and border on each side, so
+        the logo and the last button line up with the page's content edges. A 6–12px minimum margin keeps
+        it off the window edge on narrow screens. Change both together.
+      */}
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex w-[min(1192px,94%)] items-center justify-between rounded-[50px] border border-transparent backdrop-blur-2xl backdrop-saturate-200 ps-[26px] pe-3.5 text-[15px] font-medium transition-[box-shadow,height,border-color] duration-300 max-[1100px]:ps-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:ps-[18px] max-[960px]:pe-[9px] max-[560px]:h-[60px] max-[560px]:ps-4 max-[560px]:pe-2",
+          "pointer-events-auto relative mx-auto flex w-[min(1246px,calc(90%+54px),calc(100%-24px))] items-center justify-between rounded-[50px] border border-transparent backdrop-blur-2xl backdrop-saturate-200 px-[26px] text-[15px] font-medium transition-[box-shadow,height,border-color] duration-300 max-[1100px]:w-[min(calc(90%+42px),calc(100%-24px))] max-[1100px]:px-5 max-[1100px]:text-sm max-[960px]:h-16 max-[960px]:w-[min(calc(90%+38px),calc(100%-16px))] max-[960px]:px-[18px] max-[560px]:h-[60px] max-[560px]:w-[min(calc(90%+26px),calc(100%-12px))] max-[560px]:px-3",
           pinned ? barGlass : barRest,
         )}
       >

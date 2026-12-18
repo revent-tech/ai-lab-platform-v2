@@ -4,15 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "bun run check-locales && tsc -b && vite build && vite build --ssr entry-server.tsx --outDir ../node_modules/.ssr --emptyOutDir && bun scripts/prerender.ts",
-    "preview": "vite preview",
-    "check-types": "bun run check-locales && tsc -b",
+    "dev": "astro dev",
+    "build": "bun run check-locales && astro build",
+    "preview": "astro preview",
+    "check-types": "bun run check-locales && tsc --noEmit -p tsconfig.json",
     "check-locales": "bun scripts/check-locales.ts"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
     "@repo/ui": "*",
     "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
@@ -20,12 +22,8 @@
     "use-intl": "^4.16.2"
   },
   "devDependencies": {
-    "@repo/typescript-config": "*",
-    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "typescript": "~7.0.2"
   }
 }

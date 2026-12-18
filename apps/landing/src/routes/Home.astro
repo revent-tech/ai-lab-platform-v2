@@ -1,0 +1,63 @@
+---
+import Page from "../components/Page.astro";
+import { Static } from "../components/Static.tsx";
+import CatalogIsland from "../components/islands/CatalogIsland.tsx";
+import FaqIsland from "../components/islands/FaqIsland.tsx";
+import HeroIsland from "../components/islands/HeroIsland.tsx";
+import HowIsland from "../components/islands/HowIsland.tsx";
+import OverviewIsland from "../components/islands/OverviewIsland.tsx";
+import TourDialogIsland from "../components/islands/TourDialogIsland.tsx";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const path = localePath(locale, "/");
+const common = { locale, path };
+const s = (name: string) => ({ name, locale, path }) as never;
+---
+
+<Page locale={locale} page="home" path="/">
+  <main>
+    <HeroIsland client:load {...common} messages={pick(locale, "agents", "departments", "hero")} />
+    <OverviewIsland
+      client:visible
+      {...common}
+      messages={pick(locale, "overview", "agents", "preview")}
+    />
+    <CatalogIsland
+      client:visible
+      {...common}
+      messages={pick(locale, "agents", "catalog", "departments")}
+    />
+    <Static {...s("Tour")} />
+    <HowIsland
+      client:visible
+      {...common}
+      messages={pick(locale, "agents", "how", "preview", "overview")}
+    />
+    <Static {...s("Language")} />
+    <Static {...s("Trust")} />
+    <Static {...s("Integrations")} />
+    <Static {...s("Brief")} />
+    <Static {...s("Updates")} />
+    <Static {...s("Founders")} />
+    <FaqIsland client:visible {...common} messages={pick(locale, "faq")} />
+    <Static {...s("End")} />
+  </main>
+  <Static {...s("Directory")} />
+  <TourDialogIsland
+    client:idle
+    {...common}
+    messages={pick(locale, "common", "dialog", "how", "preview", "overview", "agents")}
+  />
+</Page>
+<script>
+  // Arriving with a section hash (such as /#agents): the browser looked for the section
+  // before the islands drew, so go there once everything is in place.
+  addEventListener("load", () => {
+    if (location.hash)
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  });
+</script>

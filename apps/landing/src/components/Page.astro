@@ -1,0 +1,30 @@
+---
+import { Static } from "./Static.tsx";
+import HeaderIsland from "./islands/HeaderIsland.tsx";
+import Layout from "../layouts/Layout.astro";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+
+interface Props {
+  locale: Locale;
+  /** A key of PAGES, or "notFound". */
+  page: string;
+  /** Path without locale prefix, e.g. "/pricing". */
+  path: string;
+  footerClass?: string;
+}
+const { locale, page, path, footerClass } = Astro.props;
+const pagePath = localePath(locale, path);
+---
+
+<Layout locale={locale} page={page}>
+  <div id="top">
+    <HeaderIsland
+      client:load
+      locale={locale}
+      path={pagePath}
+      messages={pick(locale, "header", "common")}
+    />
+    <slot />
+    <Static name="Footer" locale={locale} path={pagePath} className={footerClass} />
+  </div>
+</Layout>

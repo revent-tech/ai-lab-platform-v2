@@ -39,3 +39,4 @@ yarn-error.log*
 
 # Claude Code preview servers (per machine)
 .claude/launch.json
+.astro

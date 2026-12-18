@@ -1,0 +1,15 @@
+---
+import Page from "../components/Page.astro";
+import { Static } from "../components/Static.tsx";
+import { localePath, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+  slug: "privacy" | "terms";
+}
+const { locale, slug } = Astro.props;
+const path = `/${slug}`;
+---
+
+<Page locale={locale} page={slug} path={path} footerClass="border-t border-border">
+  <Static name="Legal" slug={slug} locale={locale} path={localePath(locale, path)} />
+</Page>

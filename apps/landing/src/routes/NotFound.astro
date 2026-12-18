@@ -1,0 +1,13 @@
+---
+import Page from "../components/Page.astro";
+import { Static } from "../components/Static.tsx";
+import { localePath, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Page locale={locale} page="notFound" path="/404.html" footerClass="border-t border-border">
+  <Static name="NotFound" locale={locale} path={localePath(locale, "/404.html")} />
+</Page>

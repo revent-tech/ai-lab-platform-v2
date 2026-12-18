@@ -1,0 +1,26 @@
+---
+import Page from "../components/Page.astro";
+import GuideIsland from "../components/islands/GuideIsland.tsx";
+import { localePath, messagesFor, pick, type Locale } from "../lib/site.ts";
+import type { GuideSlug } from "@/data.ts";
+interface Props {
+  locale: Locale;
+  slug: GuideSlug;
+}
+const { locale, slug } = Astro.props;
+const path = `/agents/${slug}`;
+const messages = {
+  ...pick(locale, "guide", "agents", "departments", "pricing", "motion", "common"),
+  guides: { [slug]: (messagesFor(locale) as any).guides[slug] },
+};
+---
+
+<Page locale={locale} page={`guide:${slug}`} path={path} footerClass="print:hidden">
+  <GuideIsland
+    client:load
+    locale={locale}
+    path={localePath(locale, path)}
+    slug={slug}
+    messages={messages}
+  />
+</Page>

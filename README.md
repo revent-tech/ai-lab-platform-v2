@@ -1,6 +1,6 @@
 # AI Lab Platform v2
 
-A [Turborepo](https://turborepo.dev/) monorepo using [Bun](https://bun.sh/) workspaces. Web apps are built with [Vite](https://vite.dev/) and React.
+A [Turborepo](https://turborepo.dev/) monorepo using [Bun](https://bun.sh/) workspaces. The landing is built with [Astro](https://astro.build/) and React; the product app will use [Vite](https://vite.dev/) and React.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ bun install
 
 | Path                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `apps/landing`               | Vite + React + TypeScript landing page (Revent AI Lab)              |
+| `apps/landing`               | Astro + React + TypeScript landing page (Revent AI Lab)             |
 | `packages/ui`                | Shared shadcn-style components, brand tokens and theme (`@repo/ui`) |
 | `packages/typescript-config` | Shared `tsconfig` presets: `base`, `react-library`, `vite-react`    |
 
@@ -24,7 +24,8 @@ New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScri
 ## Tooling
 
 - [Turborepo](https://turborepo.dev/) for task orchestration and caching
-- [Vite](https://vite.dev/) for web app dev server and builds
+- [Astro](https://astro.build/) for the landing's dev server and builds
+- [Vite](https://vite.dev/) for the product app (planned)
 - [TypeScript](https://www.typescriptlang.org/) for type checking
 - [Tailwind CSS v4](https://tailwindcss.com/) for styling, with [shadcn](https://ui.shadcn.com/)-style components built on Radix
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
@@ -36,7 +37,7 @@ Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/too
 
 ## Styling and brand
 
-Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/index.css`).
+Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/styles/global.css`).
 
 - **Reusable primitives** (button, badge, dialog, accordion) live in `packages/ui/src/components`. Page-specific components stay in `apps/landing`.
 - **Brand tokens** come from the Revent brand kit and are vendored in `packages/ui/src/styles/brand-tokens.css` (a copy of the kit's `tokens.css`). Do not edit it by hand: re-copy it from the kit when the kit version changes. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values.
@@ -69,7 +70,7 @@ bunx turbo build --filter=landing
 
 ## Adding a web app
 
-1. Scaffold a Vite React TS app in `apps/<name>` (`bun create vite`).
+1. Scaffold a Vite React TS app in `apps/<name>` (`bun create vite`). Astro is only for the landing.
 2. Extend `@repo/typescript-config/vite-react.json` in its `tsconfig.app.json`.
 3. Give it `dev`, `build` (output to `dist/`) and `check-types` scripts. Do not add per-app lint or format scripts.
 4. Run `bun install` from the root.

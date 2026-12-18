@@ -15,15 +15,16 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 
 ## Layout
 
-- `apps/landing`: Vite + React + TypeScript web app.
+- `apps/landing`: Astro + React + TypeScript marketing site (static pages with React islands). The product app will be a separate Vite app.
 - `packages/ui`: shared shadcn-style components, brand tokens and theme (`@repo/ui`).
 - `packages/typescript-config`: shared tsconfig presets (`base`, `react-library`, `vite-react`).
 
 ## Conventions
 
-- **Web apps use Vite, not Next.js.** Build output goes to `dist/` (matches `turbo.json`).
+- **Astro is for the landing only; the product app will use Vite. Neither uses Next.js.** Build output goes to `dist/` (matches `turbo.json`). The landing's pages are static HTML; only interactive parts are React islands (`client:load`, `client:visible`, `client:idle`), and each island receives only the messages it reads. `astro check` does not support TypeScript 7, so `.astro` files are not type-checked; keep logic in `.ts` and `.tsx` files.
+- **CSP comes from Astro.** `security.csp` in `astro.config.mjs` writes a hashed policy into each page, so the nginx header only sets `frame-ancestors`. Do not add `script-src` or `style-src` to the nginx header, and avoid inline scripts (the one blocking script is `public/theme-init.js`).
 - **Lint and format are root-level only**, via oxlint (`.oxlintrc.json`) and oxfmt (`.oxfmtrc.json`) as turbo root tasks (`//#lint`, `//#format`). Do not add ESLint, Prettier, or per-package lint/format scripts.
-- Apps extend `@repo/typescript-config/vite-react.json`. Each app defines `dev`, `build` and `check-types` scripts.
+- The landing extends `astro/tsconfigs/strict`; Vite apps extend `@repo/typescript-config/vite-react.json`. Each app defines `dev`, `build` and `check-types` scripts.
 - Use `bun` (not npm/yarn/pnpm). Add dependencies with `bun add` in the target workspace.
 
 ## Styling and brand

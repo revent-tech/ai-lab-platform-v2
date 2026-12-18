@@ -1,0 +1,18 @@
+---
+import Page from "../components/Page.astro";
+import PricingIsland from "../components/islands/PricingIsland.tsx";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Page locale={locale} page="pricing" path="/pricing" footerClass="border-t border-border">
+  <PricingIsland
+    client:load
+    locale={locale}
+    path={localePath(locale, "/pricing")}
+    messages={pick(locale, "pricing", "agents", "common")}
+  />
+</Page>

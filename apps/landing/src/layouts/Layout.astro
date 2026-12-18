@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+import {
+  LOCALES,
+  PAGES,
+  PRELOADED_FONTS,
+  SITE_URL,
+  localePath,
+  pageMeta,
+  structuredData,
+  type Locale,
+} from "../lib/site.ts";
+
+interface Props {
+  locale: Locale;
+  /** A key of PAGES, or "notFound" for the 404 page (no canonical, noindex). */
+  page: string;
+}
+const { locale, page } = Astro.props;
+const notFound = page === "notFound";
+const { title, description } = notFound
+  ? (await import("../lib/site.ts")).messagesFor(locale).meta.notFound
+  : pageMeta(page, locale);
+const path = notFound ? "/" : PAGES[page]!;
+const data = notFound ? [] : structuredData(page, locale, path, description ?? "");
+// "<" is escaped so a message can never close the script element.
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(
+  /</g,
+  "\\u003c",
+);
+---
+
+<!doctype html>
+<html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline src="/theme-init.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {PRELOADED_FONTS[locale].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="" />
+    ))}
+    {notFound && <meta name="robots" content="noindex" />}
+    {!notFound && (
+      <>
+        <link rel="canonical" href={SITE_URL + localePath(locale, path)} />
+        {LOCALES.map((l) => (
+          <link rel="alternate" hreflang={l} href={SITE_URL + localePath(l, path)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={SITE_URL + path} />
+      </>
+    )}
+    {data.length > 0 && <script type="application/ld+json" set:html={jsonLd} is:inline />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

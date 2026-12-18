@@ -20,6 +20,9 @@ type Locale = (typeof LOCALES)[number];
 const PAGES: Record<string, string> = {
   home: "/",
   pricing: "/pricing",
+  privacy: "/privacy",
+  terms: "/terms",
+  security: "/security",
   ...Object.fromEntries(guides.map((slug) => [`guide:${slug}`, `/agents/${slug}`])),
 };
 

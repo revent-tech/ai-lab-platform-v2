@@ -37,7 +37,7 @@ const resources = [
   { href: "#brief", icon: "pages", key: "briefs" },
   { href: "#updates", icon: "growth", key: "updates" },
   { href: "#faq", icon: "support", key: "faqs" },
-  { href: `${APP_URL}/security`, icon: "shield", key: "security" },
+  { href: "/security", icon: "shield", key: "security" },
   { href: `${APP_URL}/changelog`, icon: "history", key: "changelog" },
   { href: FOUNDER_CALL_URL, icon: "hr", key: "founder" },
 ] as const satisfies readonly { href: string; icon: IconName; key: string }[];
@@ -267,7 +267,13 @@ export function Header() {
             {resources.map((r) => (
               <a
                 key={r.key}
-                href={r.href.startsWith("#") ? home + r.href : r.href}
+                href={
+                  r.href.startsWith("#")
+                    ? home + r.href
+                    : r.href.startsWith("/")
+                      ? localePath(locale, r.href)
+                      : r.href
+                }
                 className="flex items-center gap-2.5 rounded-[13px] px-2.5 py-3 text-sm hover:bg-muted hover:text-brand max-[960px]:gap-[7px] max-[960px]:p-2 max-[960px]:whitespace-normal"
               >
                 <Icon

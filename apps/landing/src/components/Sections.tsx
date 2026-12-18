@@ -218,6 +218,7 @@ const trustCards = [
 
 export function Trust() {
   const t = useTranslations("trust");
+  const locale = useLocale();
   return (
     <section className="bg-night text-white">
       <div className={cn(wrap, block)}>
@@ -240,7 +241,7 @@ export function Trust() {
             </article>
           ))}
         </div>
-        <a className={cn(textLink, "hover:text-sky")} href={`${APP_URL}/security`}>
+        <a className={cn(textLink, "hover:text-sky")} href={localePath(locale, "/security")}>
           {t("link")} <Icon name="up" />
         </a>
       </div>
@@ -439,7 +440,7 @@ export function Founders() {
 const faqs = [
   { key: "connect" },
   { key: "approve" },
-  { key: "access", href: `${APP_URL}/security` },
+  { key: "access", href: "/security" },
   { key: "free", href: "/pricing" },
   { key: "discuss", href: FOUNDER_CALL_URL },
 ] as const satisfies readonly { key: string; href?: string }[];
@@ -517,6 +518,9 @@ const footerLinks = [
   "partners",
 ] as const;
 
+/** Footer pages the landing serves itself; the rest are still the app's. */
+const onLanding: string[] = ["pricing", "privacy", "terms", "security"];
+
 export function Directory() {
   const t = useTranslations("directory");
   const tAgents = useTranslations("agents");
@@ -574,7 +578,7 @@ export function Footer({ className }: { className?: string }) {
       {footerLinks.map((path) => (
         <a
           key={path}
-          href={path === "pricing" ? localePath(locale, "/pricing") : `${APP_URL}/${path}`}
+          href={onLanding.includes(path) ? localePath(locale, `/${path}`) : `${APP_URL}/${path}`}
         >
           {t(`links.${path}`)}
         </a>

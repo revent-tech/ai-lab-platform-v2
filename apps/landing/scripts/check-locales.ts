@@ -1,5 +1,5 @@
 /**
- * Arabic is mandatory: every message in locales/en.json must exist in locales/ar.json, and
+ * Arabic is mandatory: every message in src/locales/en.json must exist in src/locales/ar.json, and
  * the other way round, with the same placeholders ({name}) and tags (<link>). Runs before
  * type checks and builds, so an incomplete translation cannot ship.
  */
@@ -8,7 +8,9 @@ import { readFileSync } from "node:fs";
 type Tree = { [key: string]: string | Tree };
 
 const load = (locale: string) =>
-  JSON.parse(readFileSync(new URL(`../locales/${locale}.json`, import.meta.url), "utf8")) as Tree;
+  JSON.parse(
+    readFileSync(new URL(`../src/locales/${locale}.json`, import.meta.url), "utf8"),
+  ) as Tree;
 
 function flatten(tree: Tree, prefix = ""): Map<string, string> {
   const out = new Map<string, string>();

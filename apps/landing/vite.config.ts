@@ -32,7 +32,7 @@ type Messages = {
 /** A page's title and description in a locale. */
 function pageMeta(page: string, locale: Locale) {
   const { meta, agents, guides } = JSON.parse(
-    readFileSync(file(`./locales/${locale}.json`), "utf8"),
+    readFileSync(file(`./src/locales/${locale}.json`), "utf8"),
   ) as Messages;
   const slug = page.match(/^guide:(.+)$/)?.[1];
   if (!slug) return { title: meta[page]!.title, description: meta[page]!.description ?? "" };
@@ -57,7 +57,7 @@ const localePath = (locale: Locale, path: string) =>
   locale === "en" ? path : path === "/" ? `/${locale}/` : `/${locale}${path}`;
 
 /** The HTML file behind a URL path, such as ar/pricing/index.html for /ar/pricing. */
-const htmlFile = (path: string) => `.${path.replace(/\/?$/, "/")}index.html`;
+const htmlFile = (path: string) => `./src${path.replace(/\/?$/, "/")}index.html`;
 
 /**
  * Fills in each page's head from its `<html lang>` and path: the localized title and
@@ -123,7 +123,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), pageHead()],
   // A multi-page site: each page and language is its own HTML file, and unknown paths 404.
   appType: "mpa",
+  // The pages' HTML files live in src/, so URLs mirror their paths under it.
+  root: file("./src"),
+  publicDir: file("./public"),
   build: {
+    outDir: file("./dist"),
+    emptyOutDir: true,
     rollupOptions: {
       input: Object.fromEntries(
         LOCALES.flatMap((l) =>

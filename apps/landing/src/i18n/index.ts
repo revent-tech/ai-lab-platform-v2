@@ -1,4 +1,4 @@
-import type en from "../../locales/en.json";
+import type en from "../locales/en.json";
 
 /**
  * The page's language comes from its path: English at /, Arabic at /ar/. Each path is its own
@@ -13,7 +13,7 @@ export type Messages = typeof en;
 /** Load just the requested language, including its agent walkthroughs. */
 export async function loadMessages(locale: Locale): Promise<Messages> {
   const bundle =
-    locale === "ar" ? await import("../../locales/ar.json") : await import("../../locales/en.json");
+    locale === "ar" ? await import("../locales/ar.json") : await import("../locales/en.json");
   return bundle.default;
 }
 

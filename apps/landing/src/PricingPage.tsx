@@ -13,6 +13,7 @@ import { Header } from "./components/Header";
 import { Icon } from "./components/Icon";
 import { Footer } from "./components/Sections";
 import { agents, APP_URL, FOUNDER_CALL_URL, type AgentSlug } from "./data";
+import { guideHref } from "./lib/guides";
 import { block, gradientText, wrap } from "./lib/layout";
 import {
   compareRows,
@@ -324,6 +325,7 @@ function Compare() {
   const t = useTranslations("pricing");
   const tValues = useTranslations("pricing.compare.values");
   const { sorted } = useAgentNames();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const cell = (c: Cell) =>
     typeof c === "boolean" ? <Mark included={c} /> : tValues(c[0], { value: String(c[1]) });
@@ -384,7 +386,7 @@ function Compare() {
           {sorted.map((a) => (
             <tr key={a.slug} className={rowHover}>
               <th scope="row" className={cellBase}>
-                <a href={`${APP_URL}/agents/${a.slug}`}>
+                <a href={guideHref(locale, a.slug)}>
                   {a.name} <Icon name="up" className="w-[.95em]" />
                 </a>
               </th>

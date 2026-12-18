@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Connect, type HtmlTagDescriptor, type Plugin } from "vite";
+import { guides } from "./src/data.ts";
 
 /** Public origin of the site, for canonical and hreflang links. */
 const SITE_URL = "https://ailab.revent.store";
@@ -12,10 +13,34 @@ type Locale = (typeof LOCALES)[number];
 
 /**
  * The site's pages and their paths. Each exists once per locale, as `<path>/index.html` for
- * English and `ar/<path>/index.html` for Arabic, with its title under `meta.<page>`.
+ * English and `ar/<path>/index.html` for Arabic. A page's title is under `meta.<page>`; an
+ * agent guide's comes from `meta.guide` with the agent's name, and its description from
+ * `guides.<slug>.description`.
  */
-const PAGES = { home: "/", pricing: "/pricing" } as const;
-type Page = keyof typeof PAGES;
+const PAGES: Record<string, string> = {
+  home: "/",
+  pricing: "/pricing",
+  ...Object.fromEntries(guides.map((slug) => [`guide:${slug}`, `/agents/${slug}`])),
+};
+
+type Messages = {
+  meta: Record<string, { title: string; description?: string }>;
+  agents: Record<string, { name: string }>;
+  guides: Record<string, { description: string }>;
+};
+
+/** A page's title and description in a locale. */
+function pageMeta(page: string, locale: Locale) {
+  const { meta, agents, guides } = JSON.parse(
+    readFileSync(file(`./locales/${locale}.json`), "utf8"),
+  ) as Messages;
+  const slug = page.match(/^guide:(.+)$/)?.[1];
+  if (!slug) return { title: meta[page]!.title, description: meta[page]!.description ?? "" };
+  return {
+    title: meta.guide!.title.replace("{name}", agents[slug]!.name),
+    description: guides[slug]!.description,
+  };
+}
 
 /** The font files each language's first paint needs, preloaded so text does not wait on the CSS. */
 const PRELOADED_FONTS: Record<Locale, string[]> = {
@@ -64,11 +89,9 @@ function pageHead(): Plugin {
           .replace(/index\.html$/, "")
           .replace(/^\/ar\//, "/")
           .replace(/(.)\/$/, "$1") || "/";
-      const page = (Object.keys(PAGES) as Page[]).find((p) => PAGES[p] === path);
+      const page = Object.keys(PAGES).find((p) => PAGES[p] === path);
       if (!page) throw new Error(`${ctx.path}: add the page to PAGES in vite.config.ts`);
-      const { meta } = JSON.parse(readFileSync(file(`./locales/${locale}.json`), "utf8")) as {
-        meta: Record<Page, { title: string; description: string }>;
-      };
+      const { title, description } = pageMeta(page, locale);
       const link = (attrs: Record<string, string>): HtmlTagDescriptor => ({
         tag: "link",
         attrs,
@@ -76,10 +99,10 @@ function pageHead(): Plugin {
       });
       return [
         { tag: "script", children: themeScript, injectTo: "head-prepend" },
-        { tag: "title", children: meta[page].title, injectTo: "head" },
+        { tag: "title", children: title, injectTo: "head" },
         {
           tag: "meta",
-          attrs: { name: "description", content: meta[page].description },
+          attrs: { name: "description", content: description },
           injectTo: "head",
         },
         ...PRELOADED_FONTS[locale].map((href) =>
@@ -104,9 +127,9 @@ export default defineConfig({
     rollupOptions: {
       input: Object.fromEntries(
         LOCALES.flatMap((l) =>
-          (Object.keys(PAGES) as Page[]).map((p) => [
-            `${l}-${p}`,
-            file(htmlFile(localePath(l, PAGES[p]))),
+          Object.entries(PAGES).map(([page, path]) => [
+            `${l}-${page.replace(":", "-")}`,
+            file(htmlFile(localePath(l, path))),
           ]),
         ),
       ),

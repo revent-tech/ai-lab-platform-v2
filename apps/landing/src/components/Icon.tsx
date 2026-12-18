@@ -25,6 +25,9 @@ const paths: Record<IconName, string> = {
   sun: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
   moon: "M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z",
   monitor: "M3 4h18v12H3zM8 20h8M12 16v4",
+  clock: "M22 12a10 10 0 11-20 0 10 10 0 0120 0M12 6v6l4 2",
+  calendar: "M3 5h18v16H3zM3 10h18M7 3v4m10-4v4",
+  printer: "M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1",
 };
 
 const filled = new Set<IconName>(["play", "pause"]);

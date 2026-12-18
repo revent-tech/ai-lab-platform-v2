@@ -2,9 +2,10 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@repo/ui/
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
 import { cn } from "@repo/ui/lib/utils";
-import { APP_URL, agents, steps, tones } from "../data";
+import { agents, steps, tones } from "../data";
+import { guideHref } from "../lib/guides";
 import { buttonRow } from "../lib/layout";
 import { Svg } from "./Icon";
 import { Preview } from "./Preview";
@@ -35,6 +36,7 @@ export function AppDialog({ content, onChange }: Props) {
 }
 
 function AgentDetails({ index }: { index: number }) {
+  const locale = useLocale();
   const t = useTranslations("dialog");
   const tAgents = useTranslations("agents");
   const tDepartments = useTranslations("departments");
@@ -63,7 +65,7 @@ function AgentDetails({ index }: { index: number }) {
         {tAgents(`${a.slug}.description`)}
       </DialogDescription>
       <Button asChild>
-        <a href={`${APP_URL}/agents/${a.slug}`}>
+        <a href={guideHref(locale, a.slug)}>
           {t("explore", { name: tAgents(`${a.slug}.name`) })} <Svg name="up" />
         </a>
       </Button>

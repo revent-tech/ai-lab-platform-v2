@@ -10,6 +10,7 @@ import { cn } from "@repo/ui/lib/utils";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { APP_URL, FOUNDER_CALL_URL, agents, type IconName } from "../data";
+import { guideHref } from "../lib/guides";
 import { formatDate, localePath } from "../i18n";
 import { anchor, block, buttonRow, textLink, wrap } from "../lib/layout";
 import { Icon } from "./Icon";
@@ -528,7 +529,7 @@ export function Directory() {
       <h3>{t("title")}</h3>
       <div className="mt-6 grid grid-cols-4 gap-3.5 text-[15px] text-muted-foreground max-[950px]:grid-cols-3 max-[780px]:grid-cols-2 max-[520px]:text-sm">
         {guides.map((a) => (
-          <a key={a.slug} href={`${APP_URL}/agents/${a.slug}`}>
+          <a key={a.slug} href={guideHref(locale, a.slug)}>
             {a.name}
           </a>
         ))}

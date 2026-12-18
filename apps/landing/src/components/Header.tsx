@@ -57,6 +57,8 @@ export function Header() {
   // Section links go to the home page, so they also work from other pages.
   const home = localePath(locale);
   const pricing = localePath(locale, "/pricing");
+  // An agent's guide sits under Agents.
+  const onGuide = /\/agents\//.test(location.pathname);
   const { preference, next, cycle } = useTheme();
   // Just before the language link is followed: refresh the section it keeps, and save the
   // choice for the app's pages, such as /login and /app.
@@ -168,7 +170,7 @@ export function Header() {
     <header
       ref={headerRef}
       className={cn(
-        "pointer-events-none sticky top-0 z-10 h-[92px] pt-[18px] transition-[padding] duration-250 max-[960px]:h-[76px] max-[960px]:pt-3 max-[560px]:h-[72px]",
+        "pointer-events-none sticky top-0 z-10 h-[92px] print:hidden pt-[18px] transition-[padding] duration-250 max-[960px]:h-[76px] max-[960px]:pt-3 max-[560px]:h-[72px]",
         pinned && "pt-2.5",
       )}
     >
@@ -212,7 +214,11 @@ export function Header() {
             <Icon name="grid" className="size-4 text-(--color-brand-purple) max-[960px]:order-1" />
             {t("product")}
           </a>
-          <a href={`${home}#agents`} className={navItem} aria-current={current("agents")}>
+          <a
+            href={`${home}#agents`}
+            className={navItem}
+            aria-current={onGuide ? "page" : current("agents")}
+          >
             {t("agents")}
           </a>
           <a href={`${home}#how`} className={navItem} aria-current={current("how")}>

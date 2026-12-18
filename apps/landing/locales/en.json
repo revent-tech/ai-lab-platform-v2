@@ -7,6 +7,9 @@
     "pricing": {
       "title": "Pricing — Revent AI Lab",
       "description": "Compare Free, Pro, Max and Enterprise Ultimate plans for Revent AI Lab. Choose monthly or yearly billing for your workspace."
+    },
+    "guide": {
+      "title": "{name} — Revent AI Lab"
     }
   },
   "common": {
@@ -491,6 +494,243 @@
       "seats": {
         "question": "What if we need more than {seats} paid seats?",
         "answer": "Enterprise Ultimate offers custom seat limits. <link>Book a call</link> to discuss your team’s needs."
+      }
+    }
+  },
+  "guide": {
+    "breadcrumb": "Breadcrumb",
+    "agents": "Agents",
+    "start": "Get started free",
+    "seeHow": "See how it works",
+    "noCard": "No credit card",
+    "illustration": "{name} illustration with sample activity",
+    "sample": "Sample activity",
+    "sectionsLabel": "Guide sections",
+    "nav": {
+      "workflow": "How it works",
+      "audience": "Who it’s for",
+      "connections": "Integrations",
+      "plans": "Plans",
+      "faq": "FAQs"
+    },
+    "print": "Print or save PDF",
+    "stepsLabel": "Campaign steps",
+    "comparePrices": "Compare prices"
+  },
+  "guides": {
+    "growth-officer": {
+      "summary": "Plan campaigns for the Gulf, write in English and Arabic, and see what’s working every Monday.",
+      "description": "Build a brand kit, plan campaigns for the GCC, write in English and Arabic, and review your marketing performance with Growth Officer.",
+      "setup": "10 min setup",
+      "hero": {
+        "clicks": "Organic clicks",
+        "clicksValue": "1,240",
+        "clicksChange": "24%",
+        "drafted": "Post drafted",
+        "draftedLanguages": "English · العربية",
+        "calendar": "Content calendar",
+        "days": ["Su", "Mo", "Tu", "We", "Th"]
+      },
+      "workflow": {
+        "eyebrow": "How it works",
+        "title": "One campaign, start to finish.",
+        "body": "Follow a sample launch for Dune Coffee, a fictional Riyadh roaster.",
+        "steps": [
+          {
+            "tab": "Brand Kit",
+            "title": "Build your Brand Kit",
+            "body": "Start with a few notes or upload brand documents. Growth Officer identifies your audience, positioning and selling points, then sets tone rules in both languages. Rebuild the kit whenever your business changes.",
+            "mock": {
+              "label": "Brand Kit · Dune Coffee",
+              "title": "Fresh from Riyadh",
+              "text": "We roast in small batches and deliver fresh beans to local homes.",
+              "rows": [
+                {
+                  "term": "Audience",
+                  "detail": "Home brewers in Riyadh"
+                },
+                {
+                  "term": "Voice",
+                  "detail": "Warm, familiar and specific"
+                },
+                {
+                  "term": "Use",
+                  "detail": "“Roasted this morning”"
+                },
+                {
+                  "term": "Avoid",
+                  "detail": "“The world’s best coffee”"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Content calendar",
+            "title": "Plan 30, 60 or 90 days",
+            "body": "Choose your goals, market and dates. Get a monthly calendar with English and Arabic hooks for each entry. It accounts for Ramadan, Eid, national days and local shopping events.",
+            "mock": {
+              "label": "Content calendar · September",
+              "title": "Subscription launch",
+              "rows": [
+                {
+                  "term": "Sun 6",
+                  "detail": "Introduce the roastery"
+                },
+                {
+                  "term": "Mon 7",
+                  "detail": "Share a home brewing tip"
+                },
+                {
+                  "term": "Tue 8",
+                  "detail": "Announce delivery in Riyadh"
+                },
+                {
+                  "term": "Wed 9",
+                  "detail": "Answer subscription questions"
+                },
+                {
+                  "term": "Thu 10",
+                  "detail": "Show the first bags going out"
+                }
+              ]
+            }
+          },
+          {
+            "tab": "Content Studio",
+            "title": "Draft in Content Studio",
+            "body": "Choose from seven formats, including social posts, ads, email and scripts. Each draft follows the channel’s limits. Copy or download the text and share the image brief with your designer.",
+            "mock": {
+              "label": "Instagram · Draft for review",
+              "title": "Delivery day",
+              "post": {
+                "en": "Freshly roasted in Riyadh, delivered to your door. Choose your beans and get a fresh bag every month.",
+                "ar": "نحمّص قهوتك في الرياض ونوصلها لباب بيتك. اختر البن اللي تحبّه، ويصلك كيس طازج كل شهر."
+              },
+              "next": {
+                "label": "Image brief",
+                "text": "Show a bag of beans on a sunlit doorstep, with the roast date in focus."
+              }
+            }
+          },
+          {
+            "tab": "Marketing Brief",
+            "title": "Read your Monday brief",
+            "body": "Connect Google Analytics 4 and Search Console with read-only access. The weekly report flags organic wins and risks, then ranks your next actions using the numbers from your accounts.",
+            "mock": {
+              "label": "Marketing Brief · Sample figures",
+              "title": "Organic clicks rose 24%",
+              "stats": [
+                {
+                  "label": "Last week",
+                  "value": "1,000"
+                },
+                {
+                  "label": "This week",
+                  "value": "1,240"
+                }
+              ],
+              "text": "Search traffic grew after the brewing guide went live. Few visitors continued to the subscription page.",
+              "next": {
+                "label": "Next action",
+                "text": "Add a subscription link below the recipe."
+              }
+            }
+          },
+          {
+            "tab": "Approvals",
+            "title": "Approve posts and spend",
+            "body": "On Pro, connect your social and advertising accounts. You approve every post and ad action. Higher-risk actions also need manager or owner approval and must stay within the budget limits you set.",
+            "mock": {
+              "label": "Approvals · Example only",
+              "title": "Riyadh delivery campaign",
+              "rows": [
+                {
+                  "term": "Channel",
+                  "detail": "Instagram"
+                },
+                {
+                  "term": "Audience",
+                  "detail": "Riyadh home brewers"
+                },
+                {
+                  "term": "Budget cap",
+                  "detail": "SAR 500"
+                },
+                {
+                  "term": "Status",
+                  "detail": "Waiting for review"
+                }
+              ],
+              "note": "Nothing has been published or spent."
+            }
+          }
+        ]
+      },
+      "audience": {
+        "eyebrow": "Who it’s for",
+        "title": "Marketing for growing teams.",
+        "items": [
+          {
+            "title": "Founders",
+            "body": "Turn real customer questions and business notes into a plan you can run yourself."
+          },
+          {
+            "title": "Bilingual brands",
+            "body": "Write for GCC and MENA audiences with Arabic copy shaped by local language and seasonal events."
+          },
+          {
+            "title": "Small marketing teams",
+            "body": "Make the Monday brief a weekly habit. Pick the highest-priority action and check its impact next week."
+          }
+        ]
+      },
+      "connections": {
+        "eyebrow": "Integrations",
+        "title": "Connect at your pace.",
+        "body": "You can start with just your brand notes. Authorize each connection separately and disconnect it at any time.",
+        "items": [
+          {
+            "title": "Google Analytics 4 & Search Console",
+            "body": "Read-only access for weekly organic reporting on Free."
+          },
+          {
+            "title": "Social and ad accounts",
+            "body": "Connect on Pro for publishing, ad management and live spending insights."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "title": "Start with free planning.",
+        "free": "Build a Brand Kit, plan your calendar, export drafts and get organic reports. Includes three AI campaign plans each month.",
+        "pro": "Remove the campaign plan limit and add publishing, ad management and spend reporting with your approval.",
+        "max": "Add long-term memory across campaigns and Budget Mix to guide how you allocate spending."
+      },
+      "faq": {
+        "title": "Good to know",
+        "items": [
+          {
+            "question": "Can it publish or spend without me?",
+            "answer": "No. Every plan requires your approval before publishing or spending. Review AI drafts for accuracy and tone before sending them out."
+          },
+          {
+            "question": "Does it create images?",
+            "answer": "It writes visual briefs for your designer. Image generation is outside the scope of this agent."
+          },
+          {
+            "question": "What if I haven’t connected an ad account?",
+            "answer": "The brief uses only data it can read. Without ad data, it leaves out spend, cost per click and return on ad spend."
+          },
+          {
+            "question": "Are Islamic calendar dates exact?",
+            "answer": "Growth Officer flags approximate dates. Confirm local dates before scheduling a campaign."
+          }
+        ]
+      },
+      "end": {
+        "title": "Build your first Brand Kit.",
+        "body": "Create a free workspace and install Growth Officer in one click.",
+        "cta": "Create your workspace"
       }
     }
   }

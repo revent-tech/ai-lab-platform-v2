@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun run check-locales && tsc -b && vite build",
+    "build": "bun run check-locales && tsc -b && vite build && vite build --ssr entry-server.tsx --outDir ../node_modules/.ssr --emptyOutDir && bun scripts/prerender.ts",
     "preview": "vite preview",
     "check-types": "bun run check-locales && tsc -b",
     "check-locales": "bun scripts/check-locales.ts"

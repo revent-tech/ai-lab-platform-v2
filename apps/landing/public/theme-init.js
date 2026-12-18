@@ -1,4 +1,5 @@
-// Runs inline in each page's <head>, before first paint, so the theme never flashes.
+// Loaded as a blocking script in each page's <head>, before first paint, so the theme never
+// flashes. Served from this origin so the Content-Security-Policy needs no inline scripts.
 // Reads the Revent AI Lab app's own `revent.theme` key: "light" or "dark" is a saved
 // choice; "system", or nothing saved, follows the OS setting. See theme.ts.
 try {

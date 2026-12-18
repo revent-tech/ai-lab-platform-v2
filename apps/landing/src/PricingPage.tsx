@@ -7,7 +7,7 @@ import {
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icon";
@@ -33,6 +33,8 @@ function readInterval(): Interval {
   const billing = new URLSearchParams(location.search).get("billing");
   return billing === "monthly" ? "month" : billing === "yearly" ? "year" : defaultInterval;
 }
+
+const subscribeNothing = () => () => {};
 
 /** Agent names in the page's language, in its alphabetical order. */
 function useAgentNames() {
@@ -63,12 +65,16 @@ const tick = "mt-0.5 flex-none text-primary";
 
 export function PricingPage() {
   const t = useTranslations("pricing");
-  const [interval, setInterval] = useState(readInterval);
+  // The pre-rendered page shows the default view; a `?billing=` link switches it on load, and
+  // the visitor's own choice wins from then on.
+  const fromUrl = useSyncExternalStore(subscribeNothing, readInterval, () => defaultInterval);
+  const [chosen, setChosen] = useState<Interval | null>(null);
+  const interval = chosen ?? fromUrl;
   const [status, setStatus] = useState("");
   const bestSaving = Math.max(...paidPlans.map((p) => yearlyDeal(p).percent));
 
   function choose(next: Interval) {
-    setInterval(next);
+    setChosen(next);
     // Screen readers hear the new prices, since the cards change in place.
     setStatus(
       [

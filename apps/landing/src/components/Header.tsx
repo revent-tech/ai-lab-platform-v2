@@ -10,6 +10,7 @@ import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
 import { localePath, saveLocaleCookie, switchPath } from "../i18n";
+import { usePath } from "../lib/path";
 import { scrollToTop } from "../lib/scroll";
 import { useTheme } from "../lib/theme";
 import { Icon } from "./Icon";
@@ -58,7 +59,10 @@ export function Header() {
   const home = localePath(locale);
   const pricing = localePath(locale, "/pricing");
   // An agent's guide sits under Agents.
-  const onGuide = /\/agents\//.test(location.pathname);
+  const path = usePath();
+  const onGuide = /\/agents\//.test(path);
+  // The section is added when the link is followed (see switchLanguage).
+  const otherLocaleHref = switchPath(otherLocale, path, "");
   const { preference, next, cycle } = useTheme();
   // Just before the language link is followed: refresh the section it keeps, and save the
   // choice for the app's pages, such as /login and /app.
@@ -232,7 +236,7 @@ export function Header() {
           <a
             href={pricing}
             className={navItem}
-            aria-current={location.pathname === pricing ? "page" : undefined}
+            aria-current={path.replace(/\/$/, "") === pricing ? "page" : undefined}
           >
             {t("pricing")}
           </a>
@@ -292,7 +296,7 @@ export function Header() {
           </a>
           <a
             className={cn(navItem, "hidden max-[560px]:flex")}
-            href={switchPath(otherLocale)}
+            href={otherLocaleHref}
             onClick={switchLanguage}
             hrefLang={otherLocale}
             lang={otherLocale}
@@ -302,7 +306,7 @@ export function Header() {
         </nav>
         <div className="flex items-center justify-center gap-[22px] whitespace-nowrap max-[1100px]:gap-[13px] max-[560px]:gap-[7px]">
           <a
-            href={switchPath(otherLocale)}
+            href={otherLocaleHref}
             onClick={switchLanguage}
             hrefLang={otherLocale}
             lang={otherLocale}

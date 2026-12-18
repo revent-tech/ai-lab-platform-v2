@@ -25,7 +25,8 @@ declare module "use-intl" {
 }
 
 /** The locale of the page being shown, read from `<html lang>`. */
-export const pageLocale: Locale = document.documentElement.lang === "ar" ? "ar" : "en";
+export const pageLocale: Locale =
+  typeof document !== "undefined" && document.documentElement.lang === "ar" ? "ar" : "en";
 
 export const direction = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
 
@@ -34,9 +35,13 @@ export const localePath = (locale: Locale, path = "/") =>
   locale === "en" ? path : `/${locale}${path}`;
 
 /** The same page in another locale, keeping the section hash. */
-export function switchPath(to: Locale) {
-  const path = location.pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
-  return localePath(to, path) + location.hash;
+export function switchPath(
+  to: Locale,
+  pathname = location.pathname,
+  hash = typeof location === "undefined" ? "" : location.hash,
+) {
+  const path = pathname.replace(/^\/ar(?=\/|$)/, "").replace(/(.)\/$/, "$1") || "/";
+  return localePath(to, path) + hash;
 }
 
 /**

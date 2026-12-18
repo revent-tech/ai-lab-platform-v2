@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Catalog } from "./components/Catalog";
 import { AppDialog, type DialogState } from "./components/Dialog";
 import { Header } from "./components/Header";
@@ -19,11 +19,24 @@ import {
   Updates,
 } from "./components/Sections";
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (onChange: () => void) => {
+  const query = matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 function App() {
   const [dialog, setDialog] = useState<DialogState>(null);
-  const [paused, setPaused] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  // The visitor's own choice, once made; until then the reduced-motion setting decides. The
+  // server and the first client render both see "not reduced", so hydration matches.
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => matchMedia(REDUCED_MOTION).matches,
+    () => false,
   );
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const paused = chosen ?? reducedMotion;
 
   // The stylesheet pauses every animation under `body.paused`.
   useEffect(() => {
@@ -40,7 +53,7 @@ function App() {
     <div id="top">
       <Header />
       <main>
-        <Hero paused={paused} onTogglePaused={() => setPaused((p) => !p)} />
+        <Hero paused={paused} onTogglePaused={() => setChosen(!paused)} />
         <Overview onStartTour={() => setDialog({ kind: "tour", step: 0 })} />
         <Catalog />
         <Tour />

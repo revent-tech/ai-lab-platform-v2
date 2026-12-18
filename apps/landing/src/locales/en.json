@@ -22,6 +22,10 @@
     "security": {
       "title": "Security — Revent AI Lab",
       "description": "How Revent AI Lab protects your data: encryption, workspace isolation, least-privilege access, sub-processors and what is still being built."
+    },
+    "notFound": {
+      "title": "Page not found — Revent AI Lab",
+      "description": "This page does not exist. Head back to the home page or meet the agents."
     }
   },
   "common": {
@@ -3627,5 +3631,14 @@
       "text": "Security questions, a review request, or a vulnerability report — write to us and a person will answer.",
       "email": "security@revent.store"
     }
+  },
+  "notFound": {
+    "code": "404",
+    "eyebrow": "Page not found",
+    "title": "This page took the day off.",
+    "body": "The link may be old, or the address mistyped. Our agents are still at their desks, so start from one of these.",
+    "home": "Back to home",
+    "agents": "Meet the agents",
+    "pricing": "See pricing"
   }
 }

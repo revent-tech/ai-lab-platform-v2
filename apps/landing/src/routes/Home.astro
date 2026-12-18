@@ -54,6 +54,11 @@ const s = (name: string) => ({ name, locale, path }) as never;
   />
 </Page>
 <script>
+  import { syncTourTheme } from "../lib/tour-video";
+
+  const tour = document.querySelector<HTMLVideoElement>("#tour video");
+  if (tour) syncTourTheme(tour);
+
   // Arriving with a section hash (such as /#agents): the browser looked for the section
   // before the islands drew, so go there once everything is in place.
   addEventListener("load", () => {

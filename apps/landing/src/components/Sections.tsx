@@ -139,6 +139,10 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
 
 export function Tour() {
   const t = useTranslations("tour");
+  const locale = useLocale();
+  const tour = `/media/tour/${locale}`;
+  // Media is cached for a month. Keep both themes and their captions on the same narration.
+  const revision = locale === "en" ? "?v=take-a" : "";
   return (
     <section id="tour" className={cn(wrap, block, anchor, "pb-16 text-center max-[780px]:pb-5")}>
       <Badge variant="eyebrow" className="justify-center">
@@ -151,9 +155,17 @@ export function Tour() {
         playsInline
         preload="none"
         aria-label={t("label")}
-        poster="/media/revent-ai-lab-intro-poster.jpg"
-        src="/media/revent-ai-lab-intro.mp4"
+        poster={`${tour}-light.jpg`}
+        src={`${tour}-light.mp4${revision}`}
+        data-dark-poster={`${tour}-dark.jpg`}
+        data-dark-src={`${tour}-dark.mp4${revision}`}
       >
+        <track
+          kind="captions"
+          src={`${tour}.vtt${revision}`}
+          srcLang={locale}
+          label={locale === "ar" ? "العربية" : "English"}
+        />
         {t("fallback")}
       </video>
     </section>

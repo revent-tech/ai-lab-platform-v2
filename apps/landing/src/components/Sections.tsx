@@ -514,7 +514,6 @@ const footerLinks = [
   "privacy",
   "terms",
   "custom-agents",
-  "request-access",
   "partners",
 ] as const;
 

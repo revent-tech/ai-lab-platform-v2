@@ -162,6 +162,7 @@ export function Tour() {
 
 export function Language() {
   const t = useTranslations("language");
+  const locale = useLocale();
   const tAgents = useTranslations("agents");
   return (
     <section
@@ -198,7 +199,7 @@ export function Language() {
         <Badge variant="eyebrow">{t("eyebrow")}</Badge>
         <h2>{t.rich("title", { br })}</h2>
         <p>{t("body")}</p>
-        <a className={textLink} href={`${APP_URL}/explore`}>
+        <a className={textLink} href={`${localePath(locale, "/")}#agents`}>
           {t("link")} <Icon name="right" />
         </a>
       </div>

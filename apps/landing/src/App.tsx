@@ -36,15 +36,13 @@ function App() {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
 
-  const openAgent = (index: number) => setDialog({ kind: "agent", index });
-
   return (
     <div id="top">
       <Header />
       <main>
-        <Hero paused={paused} onTogglePaused={() => setPaused((p) => !p)} onOpenAgent={openAgent} />
+        <Hero paused={paused} onTogglePaused={() => setPaused((p) => !p)} />
         <Overview onStartTour={() => setDialog({ kind: "tour", step: 0 })} />
-        <Catalog onOpenAgent={openAgent} />
+        <Catalog />
         <Tour />
         <How />
         <Language />

@@ -1,16 +1,15 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@repo/ui/components/dialog";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useLocale, useTranslations } from "use-intl";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import { cn } from "@repo/ui/lib/utils";
-import { agents, steps, tones } from "../data";
-import { guideHref } from "../lib/guides";
+import { steps } from "../data";
 import { buttonRow } from "../lib/layout";
 import { Svg } from "./Icon";
 import { Preview } from "./Preview";
 
-export type DialogState = { kind: "agent"; index: number } | { kind: "tour"; step: number } | null;
+export type DialogState = { kind: "tour"; step: number } | null;
 
 type Props = {
   content: DialogState;
@@ -26,50 +25,9 @@ export function AppDialog({ content, onChange }: Props) {
   return (
     <Dialog open={content !== null} onOpenChange={(open) => !open && onChange(null)}>
       <DialogContent closeLabel={tCommon("close")}>
-        <div>
-          {shown?.kind === "agent" && <AgentDetails index={shown.index} />}
-          {shown?.kind === "tour" && <TourStep step={shown.step} onChange={onChange} />}
-        </div>
+        <div>{shown?.kind === "tour" && <TourStep step={shown.step} onChange={onChange} />}</div>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function AgentDetails({ index }: { index: number }) {
-  const locale = useLocale();
-  const t = useTranslations("dialog");
-  const tAgents = useTranslations("agents");
-  const tDepartments = useTranslations("departments");
-  const a = agents[index];
-  if (!a) return null;
-  return (
-    <>
-      <div
-        className="relative mb-5 grid place-items-center rounded-[30px] border border-transparent p-5 bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))]"
-        style={{ "--tone": tones[a.art] } as CSSProperties}
-      >
-        <img
-          className="w-[175px]"
-          draggable="false"
-          alt=""
-          width="320"
-          height="320"
-          src={`/media/${a.art}-320.webp`}
-        />
-      </div>
-      <Badge variant="eyebrow">{tDepartments(a.department)}</Badge>
-      <DialogTitle asChild>
-        <h3>{tAgents(`${a.slug}.name`)}</h3>
-      </DialogTitle>
-      <DialogDescription className="mt-3.5 mb-[22px]">
-        {tAgents(`${a.slug}.description`)}
-      </DialogDescription>
-      <Button asChild>
-        <a href={guideHref(locale, a.slug)}>
-          {t("explore", { name: tAgents(`${a.slug}.name`) })} <Svg name="up" />
-        </a>
-      </Button>
-    </>
   );
 }
 

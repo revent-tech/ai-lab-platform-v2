@@ -153,8 +153,11 @@
   "catalog": {
     "eyebrow": "Agent marketplace",
     "title": "Meet your team.",
-    "body": "Choose a department to see what each agent does. Open a card for details and a link to its guide.",
-    "browse": "Browse marketplace",
+    "body": "Choose a department to see what each agent does. Open a card to read how the agent works.",
+    "plan": {
+      "free": "Free",
+      "pro": "Pro"
+    },
     "compare": "Compare plans"
   },
   "overview": {
@@ -247,7 +250,6 @@
     "approved": "✓ Sample approved · Nothing published"
   },
   "dialog": {
-    "explore": "Explore {name}",
     "tourStep": "Product tour · {step} of {total}",
     "back": "Back",
     "exit": "Exit tour",
@@ -258,7 +260,7 @@
     "eyebrow": "Built for the GCC",
     "title": "Two languages.<br></br>One workspace.",
     "body": "Draft a response in Arabic, review a proposal in English, or switch the whole workspace to a right-to-left layout. Your team can work in the language each customer prefers.",
-    "link": "Explore the marketplace",
+    "link": "See all agents",
     "ready": "Draft ready for review"
   },
   "trust": {

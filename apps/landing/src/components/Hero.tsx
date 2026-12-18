@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { APP_URL, agents, featuredAgents, tones } from "../data";
+import { guideHref } from "../lib/guides";
 import { buttonRow, gradientText } from "../lib/layout";
 import { Icon, Svg } from "./Icon";
 
@@ -15,21 +16,21 @@ const positions = (current: number) =>
 type Props = {
   paused: boolean;
   onTogglePaused: () => void;
-  onOpenAgent: (index: number) => void;
 };
 
-export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
+export function Hero({ paused, onTogglePaused }: Props) {
   const t = useTranslations("hero");
   const tAgents = useTranslations("agents");
   const tDepartments = useTranslations("departments");
   // In right-to-left pages the deck runs the other way: the next card sits to the left.
-  const forward = useLocale() === "ar" ? -1 : 1;
+  const locale = useLocale();
+  const forward = locale === "ar" ? -1 : 1;
   const [deck, setDeck] = useState(() => ({
     current: 0,
     pos: positions(0),
     jump: featuredAgents.map(() => false),
   }));
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const swipeStart = useRef<number | null>(null);
   const swallowClick = useRef(false);
 
@@ -101,18 +102,22 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
         onClickCapture={(e) => {
           if (!swallowClick.current) return;
           swallowClick.current = false;
+          // The cards are links: a swipe must not follow one.
+          e.preventDefault();
           e.stopPropagation();
         }}
       >
         {featuredAgents.map((a, i) => {
           const pos = deck.pos[i] ?? 0;
           return (
-            <button
+            <a
               key={a.slug}
+              href={guideHref(locale, a.slug)}
+              draggable="false"
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="absolute top-0 left-1/2 flex h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))] dark:hover:border-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [--dir:1] rtl:[--dir:-1] [transform:translate(-50%)_translate(calc(var(--pos)*var(--dir)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*var(--dir)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
+              className="absolute top-0 left-1/2 flex text-inherit hover:text-inherit h-[calc(var(--w)*1.255)] w-(--w) flex-col items-stretch justify-between rounded-[calc(var(--w)*.105)] border border-[rgb(22_24_55/.04)] bg-[color-mix(in_srgb,var(--tone)_24%,white)] dark:border-[color-mix(in_srgb,var(--tone)_36%,var(--background))] dark:bg-[radial-gradient(ellipse_at_50%_58%,color-mix(in_srgb,var(--tone)_27%,var(--background)),color-mix(in_srgb,var(--tone)_10%,var(--background)))] dark:hover:border-(--tone) p-[calc(var(--w)*.075)] shadow-[0_5px_8px_rgb(22_24_55/.02)] select-none [--dir:1] rtl:[--dir:-1] [transform:translate(-50%)_translate(calc(var(--pos)*var(--dir)*108%),calc(var(--sq)*-3.6%))_rotate(calc(var(--pos)*var(--dir)*-5deg))] [transition:translate_.24s,transform_.65s_cubic-bezier(.22,.75,.22,1),opacity_.45s,box-shadow_.3s] hover:shadow-[0_16px_32px_rgb(22_24_55/.07)] hover:[translate:0_-10px] focus-visible:shadow-[0_16px_32px_rgb(22_24_55/.07)] focus-visible:[translate:0_-10px]"
               tabIndex={pos === 0 ? 0 : -1}
               style={
                 {
@@ -123,7 +128,6 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
                   transition: deck.jump[i] ? "none" : undefined,
                 } as CSSProperties
               }
-              onClick={() => onOpenAgent(i)}
             >
               <span className="flex items-center gap-1.5 text-[clamp(13px,1vw,17px)] font-medium max-[950px]:gap-1 max-[950px]:text-xs max-[560px]:text-[11px] max-[365px]:text-[10px]">
                 <Icon name={a.icon} />
@@ -143,7 +147,7 @@ export function Hero({ paused, onTogglePaused, onOpenAgent }: Props) {
               <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-medium tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">
                 {tAgents(`${a.slug}.name`)}
               </strong>
-            </button>
+            </a>
           );
         })}
       </div>

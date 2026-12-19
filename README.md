@@ -81,7 +81,7 @@ The landing is deployed on [Dokploy](https://dokploy.com/) as the **Landing** ap
 
 - **Source:** GitHub `revent-tech/ai-lab-platform-v2`, branch `main`.
 - **Build:** Dockerfile `apps/landing/Dockerfile`, build context `/` (the repo root). It builds the static site with Bun and serves `dist/` with nginx on port 80. Nginx only sets `frame-ancestors`; the rest of the CSP comes from Astro.
-- **Auto deploy:** on. Pushing to `main` builds and deploys the app, so merge to `main` only when it is ready to ship.
+- **Auto deploy:** off. Pushing to `main` does not deploy; deploy by hand (see below).
 - **Live site:** <https://ailab.revent.store>
 
 To build and run the image locally:
@@ -91,7 +91,7 @@ docker build -f apps/landing/Dockerfile -t ai-lab-landing .
 docker run --rm -p 8080:80 ai-lab-landing
 ```
 
-To deploy without a push (for example to retry a failed build), use **Deploy** on the application in the Dokploy dashboard, or call the API with a key from a git-ignored `.env`:
+To deploy, use **Deploy** on the application in the Dokploy dashboard, or call the API with a key from a git-ignored `.env`:
 
 ```sh
 set -a && . ./.env && set +a   # defines DOKPLOY_API_KEY

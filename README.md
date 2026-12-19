@@ -75,6 +75,32 @@ bunx turbo build --filter=landing
 3. Give it `dev`, `build` (output to `dist/`) and `check-types` scripts. Do not add per-app lint or format scripts.
 4. Run `bun install` from the root.
 
+## Deployment
+
+The landing is deployed on [Dokploy](https://dokploy.com/) as the **Landing** application in the **AI Platform** project.
+
+- **Source:** GitHub `revent-tech/ai-lab-platform-v2`, branch `main`.
+- **Build:** Dockerfile `apps/landing/Dockerfile`, build context `/` (the repo root). It builds the static site with Bun and serves `dist/` with nginx on port 80. Nginx only sets `frame-ancestors`; the rest of the CSP comes from Astro.
+- **Auto deploy:** on. Pushing to `main` builds and deploys the app, so merge to `main` only when it is ready to ship.
+- **Live site:** <https://ailab.revent.store>
+
+To build and run the image locally:
+
+```sh
+docker build -f apps/landing/Dockerfile -t ai-lab-landing .
+docker run --rm -p 8080:80 ai-lab-landing
+```
+
+To deploy without a push (for example to retry a failed build), use **Deploy** on the application in the Dokploy dashboard, or call the API with a key from a git-ignored `.env`:
+
+```sh
+set -a && . ./.env && set +a   # defines DOKPLOY_API_KEY
+curl -X POST -H "x-api-key: $DOKPLOY_API_KEY" -H "content-type: application/json" \
+  -d '{"applicationId":"<application id>"}' "$DOKPLOY_URL/api/application.deploy"
+```
+
+`DOKPLOY_URL` is the Dokploy panel address and the application id is in the application's URL in the dashboard. Never commit the API key; `.env` is git-ignored.
+
 ## Useful links
 
 - [Turborepo tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)

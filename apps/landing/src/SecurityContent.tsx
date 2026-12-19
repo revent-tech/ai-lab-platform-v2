@@ -1,4 +1,12 @@
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@repo/ui/components/table";
+import {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -156,36 +164,26 @@ export function SecurityContent() {
             <h2>{doc.subs.title}</h2>
             <p className="mt-3">{doc.subs.intro}</p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-start text-sm">
-              <thead>
-                <tr>
-                  {doc.subs.heads.map((h) => (
-                    <th key={h} className="border-b border-border py-3 pe-4 text-start font-medium">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {doc.subs.rows.map((row, i) => (
-                  <tr key={i} className="align-top">
-                    {row.map((_, j) => (
-                      <td
-                        key={j}
-                        className={cn(
-                          "border-b border-border py-3 pe-4",
-                          j === 0 && "font-medium whitespace-nowrap",
-                        )}
-                      >
-                        {rich(`subs.rows.${i}.${j}`)}
-                      </td>
-                    ))}
-                  </tr>
+          <Table className="min-w-[720px]">
+            <TableHeader>
+              <TableRow>
+                {doc.subs.heads.map((h) => (
+                  <TableHead key={h}>{h}</TableHead>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {doc.subs.rows.map((row, i) => (
+                <TableRow key={i}>
+                  {row.map((_, j) => (
+                    <TableCell key={j} className={cn(j === 0 && "font-medium whitespace-nowrap")}>
+                      {rich(`subs.rows.${i}.${j}`)}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </section>
 
         <section className={cn(wrap, block, anchor, "border-t border-border")}>

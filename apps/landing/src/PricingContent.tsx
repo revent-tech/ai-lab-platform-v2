@@ -1,3 +1,4 @@
+import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 import {
   Accordion,
   AccordionContent,
@@ -114,28 +115,24 @@ export function PricingContent() {
           <p className="text-[clamp(17px,1.35vw,21px)] max-[540px]:mx-auto max-[540px]:max-w-[350px] max-[540px]:text-base">
             {t("subtitle")}
           </p>
-          <div
-            role="group"
+          <ToggleGroup
+            variant="segmented"
+            className="mt-[31px]"
             aria-label={t("interval.label")}
-            className="mt-[31px] inline-flex items-center rounded-[40px] border border-(--border-default) bg-(--surface-card) p-[5px] dark:bg-(--color-navy-850)"
+            value={interval}
+            onValueChange={(v) => v && choose(v as typeof interval)}
           >
             {(["month", "year"] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={interval === value}
-                onClick={() => choose(value)}
-                className="flex h-[42px] items-center justify-center gap-2.5 rounded-[30px] px-[19px] text-[15px] font-medium text-muted-foreground transition-colors first:px-[26px] hover:text-foreground aria-pressed:bg-(--surface-elevated) aria-pressed:text-foreground aria-pressed:shadow-[0_1px_6px_color-mix(in_srgb,var(--color-navy-850)_14%,transparent)] dark:aria-pressed:bg-(--surface-card) max-[540px]:gap-1.5 max-[540px]:px-3 max-[540px]:text-sm max-[540px]:first:px-3"
-              >
+              <ToggleGroupItem key={value} value={value}>
                 {t(value === "month" ? "interval.monthly" : "interval.yearly")}
                 {value === "year" && (
                   <span className={cn(dealPill, "max-[540px]:px-[7px] max-[540px]:text-[11px]")}>
                     {t("interval.saveUpTo", { percent: String(bestSaving) })}
                   </span>
                 )}
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
           <div className="sr-only" role="status">
             {status}
           </div>

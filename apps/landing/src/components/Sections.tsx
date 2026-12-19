@@ -530,7 +530,14 @@ const footerLinks = [
 ] as const;
 
 /** Footer pages the landing serves itself; the rest are still the app's. */
-const onLanding: string[] = ["pricing", "privacy", "terms", "security"];
+const onLanding: string[] = [
+  "pricing",
+  "privacy",
+  "terms",
+  "security",
+  "partners",
+  "custom-agents",
+];
 
 export function Directory() {
   const t = useTranslations("directory");

@@ -1,3 +1,4 @@
+import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
@@ -23,18 +24,18 @@ export function Catalog() {
         <Badge variant="eyebrow">{t("eyebrow")}</Badge>
         <h2>{t("title")}</h2>
         <p>{t("body")}</p>
-        <div className="mt-6 mb-[34px] flex flex-wrap items-center justify-start gap-2">
+        <ToggleGroup
+          className="mt-6 mb-[34px] justify-start"
+          aria-label={t("eyebrow")}
+          value={group}
+          onValueChange={(v) => v && setGroup(v as typeof group)}
+        >
           {departments.map((d) => (
-            <button
-              key={d}
-              className="rounded-[30px] border border-input px-[17px] py-2 text-[15px] hover:bg-primary hover:text-primary-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground max-[560px]:px-3 max-[560px]:py-[7px] max-[560px]:text-sm"
-              aria-pressed={d === group}
-              onClick={() => setGroup(d)}
-            >
+            <ToggleGroupItem key={d} value={d}>
               {tDepartments(d)}
-            </button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
         <div className="grid grid-cols-3 gap-3.5 max-[950px]:grid-cols-2 max-[560px]:grid-cols-1">
           {agents.map((a) =>
             group === "all" || group === a.department ? (

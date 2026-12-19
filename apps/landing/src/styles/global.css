@@ -67,6 +67,64 @@
   --animate-float-slow: float 6s ease-in-out infinite alternate;
   --animate-rise: rise 0.42s ease-out;
   --animate-pop: rise 0.22s ease-out;
+  /* Partners page. */
+  --animate-drift: drift 6s ease-in-out infinite alternate;
+  --animate-drift-fast: drift 4s -3s ease-in-out infinite alternate;
+  --animate-trace: trace 18s linear infinite;
+  --animate-cursor: cursor 6s -1s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 3s ease-in-out infinite alternate;
+  --animate-bars: bars 0.65s both;
+  --animate-lift: lift 0.65s ease-out both;
+  --animate-award: award 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+  @keyframes drift {
+    from {
+      transform: translateY(-3%);
+    }
+    to {
+      transform: translateY(3%);
+    }
+  }
+  @keyframes trace {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+  @keyframes cursor {
+    from {
+      translate: -4px 4px;
+    }
+    to {
+      translate: 8px -7px;
+    }
+  }
+  @keyframes twinkle {
+    from {
+      scale: 0.8;
+      rotate: -10deg;
+    }
+    to {
+      scale: 1.15;
+      rotate: 16deg;
+    }
+  }
+  @keyframes lift {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes bars {
+    from {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes award {
+    from {
+      translate: 0 18%;
+      rotate: -20deg;
+    }
+  }
 
   @keyframes float {
     from {

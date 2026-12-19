@@ -1,0 +1,35 @@
+---
+import Page from "../components/Page.astro";
+import CustomAgentsBuildIsland from "../components/islands/CustomAgentsBuildIsland.tsx";
+import CustomAgentsEndIsland from "../components/islands/CustomAgentsEndIsland.tsx";
+import CustomAgentsTopIsland from "../components/islands/CustomAgentsTopIsland.tsx";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const path = localePath(locale, "/custom-agents");
+---
+
+<Page locale={locale} page="customAgents" path="/custom-agents">
+  <main>
+    <CustomAgentsTopIsland
+      client:load
+      locale={locale}
+      path={path}
+      messages={pick(locale, "customAgents", "customAgentsQuiz", "common")}
+    />
+    <CustomAgentsBuildIsland
+      client:visible
+      locale={locale}
+      path={path}
+      messages={pick(locale, "customAgentsBuild", "customAgentsQuiz")}
+    />
+    <CustomAgentsEndIsland
+      client:visible
+      locale={locale}
+      path={path}
+      messages={pick(locale, "customAgentsEnd")}
+    />
+  </main>
+</Page>

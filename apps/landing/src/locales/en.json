@@ -26,6 +26,14 @@
     "notFound": {
       "title": "Page not found — Revent AI Lab",
       "description": "This page does not exist. Head back to the home page or meet the agents."
+    },
+    "partners": {
+      "title": "Partner program — Revent AI Lab",
+      "description": "Refer businesses to Revent AI Lab and earn commission on ready-made and bespoke AI agents. We build and deliver; you keep the client relationship."
+    },
+    "customAgents": {
+      "title": "Custom agents — Revent AI Lab",
+      "description": "Explore custom AI agents designed around your team’s workflows. Run a 30-second check or browse 17 proposals across 10 industries."
     }
   },
   "common": {
@@ -3639,5 +3647,499 @@
     "home": "Back to home",
     "agents": "Meet the agents",
     "pricing": "See pricing"
+  },
+  "partners": {
+    "eyebrow": "Partner program",
+    "titleA": "Grow with",
+    "titleB": "Revent AI Lab.",
+    "lead": "Bring AI agents to your clients. We build and deliver them, and you earn a commission on every closed deal.",
+    "become": "Become a partner",
+    "watch": "Watch overview",
+    "you": "You",
+    "brand": "Revent",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "how": {
+      "caption": "How it works",
+      "title": "From referral to payout.",
+      "steps": [
+        {
+          "title": "Introduce a client",
+          "text": "Connect us with a business you know. We’ll start with a free AI readiness audit for their team."
+        },
+        {
+          "title": "We build and deliver",
+          "text": "We find the right fit, then set up a ready-made agent or build a custom one around your client’s tools."
+        },
+        {
+          "title": "Earn commission",
+          "text": "Earn on every closed deal, with recurring income from retainers and ready-made agent subscriptions."
+        }
+      ],
+      "referral": "New referral",
+      "company": "Dune Coffee",
+      "sent": "Sent",
+      "sales": "Sales Officer",
+      "custom": "Custom agent",
+      "growth": "Growth Officer",
+      "earnings": "Partner earnings",
+      "paid": "Paid"
+    },
+    "benefits": {
+      "caption": "Partner benefits",
+      "title": "Higher rates at every tier.",
+      "lead": "Start at Bronze and move up to Silver and Gold as you close more deals.",
+      "items": [
+        {
+          "title": "Multiple ways to earn",
+          "text": "Earn on builds and retainers, plus a recurring share of ready-made agent subscriptions."
+        },
+        {
+          "title": "Milestone payouts",
+          "text": "Your commission follows the client’s billing schedule. We pay you shortly after each client payment clears."
+        },
+        {
+          "title": "Non-exclusive partnership",
+          "text": "Keep working with your existing partners. You can end the referral partnership under the agreement."
+        }
+      ],
+      "agreement": "Agreement details",
+      "agreementNote": "This referral partnership does not create a commercial agency, distributorship or franchise.",
+      "legal": "Your exact commission rates, payment terms, clawback, confidentiality, IP, tax treatment and governing law are shared once you apply and are approved, in the Partner Program Agreement you sign. The basic terms you accept today are on this page, right before you agree to them.",
+      "tiersLabel": "Bronze, Silver and Gold partner tiers",
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "film": {
+      "caption": "Product tour",
+      "title": "See what your clients get.",
+      "text": "Share this short overview with a client. It shows how AI agents take on manual work using the tools their team already has.",
+      "book": "Book a free audit call",
+      "watch": "Watch overview",
+      "duration": "1:28",
+      "dialogTitle": "Revent AI Lab overview",
+      "dialogText": "A short video on how Revent AI Lab agents take on manual work."
+    }
+  },
+  "partnersApply": {
+    "caption": "Application",
+    "title": "Become a partner.",
+    "text": "Tell us about your business and clients. Review your details at the end, then send them to our partnerships team by email. They will follow up with the full terms.",
+    "specialist": "Talk to a specialist first",
+    "steps": ["Profile", "Referrals", "Terms", "Review"],
+    "whoTitle": "Who’s applying?",
+    "reachTitle": "How will you reach clients?",
+    "reviewTitle": "Review your application",
+    "reviewNote": "Nothing has been sent yet. Choose how to send your details to the partnerships team.",
+    "back": "Back",
+    "next": "Continue",
+    "toReview": "Review",
+    "send": "Send by email",
+    "copy": "Copy details",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the details and copy them yourself.",
+    "emailSubject": "Partner program application",
+    "privacyLink": "Privacy policy",
+    "stepOf": "Step {step} of {total}",
+    "form": {
+      "phoneCountryLabel": "Country dial code",
+      "optional": "optional",
+      "applyingAs": "Applying as",
+      "kindIndividual": "Individual",
+      "kindCompany": "Company",
+      "fullName": "Full name",
+      "companyName": "Company name",
+      "registrationNumber": "Trade licence / registration number",
+      "country": "Country of operation",
+      "website": "Company website",
+      "contactPerson": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "interestedIn": "Interested in",
+      "interestReadyMade": "Ready-made agents",
+      "interestBespoke": "Bespoke agents",
+      "interestBoth": "Both",
+      "plan": "How do you plan to bring us clients?",
+      "planPlaceholder": "E.g. your existing client base, industry, distribution channel",
+      "readTerms": "Read the basic terms",
+      "agree": "I have read and agree to the Revent AI Lab Partner Program terms and conditions.",
+      "privacy": "What you send here is emailed to the partnerships team and used only to assess your application and talk to you about it. Ask us to delete it at any time.",
+      "countryEmpty": "Select a country"
+    },
+    "terms": [
+      "Signing up makes you a non-exclusive, terminable referral partner of Revent AI Lab — not a commercial agency, distributorship or franchise. You will represent Revent's offerings accurately, and will not make commitments on Revent's behalf without written authorisation.",
+      "Signing up does not by itself create a binding commercial agreement. One of our partnerships team will contact you with the commercials and the full Partner Program Agreement — your commission rates, payment terms, clawback, confidentiality, IP, tax treatment and governing law — to be signed electronically. That signed document is what is legally binding.",
+      "Once it is signed, your commission structure and the full terms stay available to you, and will appear in the Partner Portal when we launch it.",
+      "Revent processes the details you send here to assess your application, contact you about it and administer the partnership, under the Revent AI Lab privacy policy."
+    ]
+  },
+  "partnersEnd": {
+    "faq": {
+      "caption": "FAQs",
+      "title": "Before you apply.",
+      "items": [
+        {
+          "q": "Who can become a Revent AI Lab partner?",
+          "a": "Consultants, agencies and distributors already working with businesses that could benefit from AI agents. You don't need to have sold AI products before."
+        },
+        {
+          "q": "How and when do I get paid?",
+          "a": "Commission is paid on the same milestone schedule as the client's own billing, a short delay after Revent receives payment. Your exact rates and timing come with the Partner Program Agreement, which one of our team sends you after you sign up."
+        },
+        {
+          "q": "Do I need technical expertise to be a partner?",
+          "a": "No. Revent handles discovery, build and delivery. Your role is the relationship — we take it from there."
+        },
+        {
+          "q": "Can I partner on both ready-made and bespoke agents?",
+          "a": "Yes. Many partners refer clients into ready-made agents first, then move into bespoke builds as the relationship grows."
+        },
+        {
+          "q": "How long does it take to close a deal after I refer a client?",
+          "a": "It varies by client, but most referrals move from first call to signed agreement within a few weeks, starting with a free AI readiness audit."
+        }
+      ]
+    },
+    "talk": {
+      "caption": "Contact us",
+      "title": "Talk to a partner specialist.",
+      "text": "Have questions? Talk to our team before you fill out a form.",
+      "book": "Book a call",
+      "name": "Divya Monga",
+      "initials": "DM",
+      "role": "Partner Program Lead",
+      "whatsapp": "Chat on WhatsApp"
+    }
+  },
+  "customAgents": {
+    "eyebrow": "Custom agents",
+    "titleA": "AI agents for",
+    "titleB": "your workflow.",
+    "lead": "We build agents that connect your tools and handle repetitive work, with your team in control.",
+    "start": "Start 30-sec check",
+    "watch": "Watch overview",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "logos": {
+      "title": "Partners and customers",
+      "viewAll": "View all partners and customers",
+      "partners": "Partners",
+      "customers": "Customers"
+    },
+    "agent": {
+      "caption": "30-second check",
+      "title": "What could an agent take off your plate?",
+      "text": "Pick a task your team repeats each week. Six quick questions help you estimate the time it takes and choose a place to start.",
+      "book": "Book a call with Divya"
+    },
+    "previews": {
+      "caption": "17 proposals across 10 industries",
+      "title": "Explore your industry.",
+      "text": "Choose an industry to see a proposal we prepared for a real business, from the work its team does today to the agents we’d build.",
+      "industries": "Industries",
+      "choose": "Choose an industry",
+      "open": "Open proposal",
+      "openFor": "Open proposal for {company}",
+      "prev": "Previous proposal",
+      "next": "Next proposal",
+      "cta": "Get a preview for your business",
+      "list": [
+        {
+          "name": "Logistics and freight",
+          "items": [
+            "Two agents for a self-service freight platform: proactive shipment-event updates, and revival of abandoned quotes.",
+            "A two-person operations team: an extraction agent for customs documents, plus quoting and client-update agents.",
+            "Three new Saudi branches and a seven-person ops team: quote intake and status automation inside Outlook.",
+            "A 16-person, round-the-clock forwarder running its TMS, CRM and DMS on Google Sheets: three agents, in sequence."
+          ]
+        },
+        {
+          "name": "Interior design and fit-out",
+          "items": [
+            "A three-person ops team holding every fit-out together by hand: an AI coordination layer, with no ERP.",
+            "Leads slipping through a configured Zoho CRM: qualification, follow-ups and reporting inside the existing stack."
+          ]
+        },
+        {
+          "name": "Engineering and contracting",
+          "items": [
+            "Project managers as the manual integration layer: automated weekly progress reporting and three agents, with no migration.",
+            "A thousand leads a month and no salespeople: an AI qualification layer between the lead form and HubSpot."
+          ]
+        },
+        {
+          "name": "Exhibitions and events",
+          "items": [
+            "A 26-person events team expanding into Central Asia on WhatsApp and spreadsheets: scaling without adding headcount.",
+            "One of the GCC's highest-volume exhibition fit-out operations, without a single automated workflow."
+          ]
+        },
+        {
+          "name": "HR and recruitment",
+          "items": [
+            "Recruitment consultants who search more than they place: an AI match ranker and a client-update generator.",
+            "An agency that markets AI-based recruitment: candidate pipeline, communications and client reporting on a light AI layer."
+          ]
+        },
+        {
+          "name": "Automotive",
+          "items": [
+            "A vehicle-import pipeline with five manual handoffs: three agents for coordination, customer queries and documents."
+          ]
+        },
+        {
+          "name": "Travel and visa services",
+          "items": [
+            "Visa services, freight and corporate travel across a 36-person ops and accounting team: a live visa tracker and three agents."
+          ]
+        },
+        {
+          "name": "Distribution and trading",
+          "items": [
+            "Channel reporting assembled by hand from ERP exports: reports that build themselves."
+          ]
+        },
+        {
+          "name": "Mining and commodities",
+          "items": [
+            "Cross-border commodity deals coordinated on WhatsApp and memory: LC deadlines, shipping documents and financing in one system."
+          ]
+        },
+        {
+          "name": "Business services",
+          "items": [
+            "Twenty-two countries and one ops person: brief intake, weekly status digests and three automation modules on Microsoft 365."
+          ]
+        }
+      ]
+    },
+    "impact": {
+      "caption": "Results",
+      "title": "What changed after launch?",
+      "stats": [
+        {
+          "value": "3.4×",
+          "label": "Productivity gain"
+        },
+        {
+          "value": "60%",
+          "label": "Lower cost per transaction"
+        },
+        {
+          "value": "35–40%",
+          "label": "Revenue growth"
+        }
+      ],
+      "note": "Reported by businesses using Revent custom agents. Your results will depend on the workflow.",
+      "hours": "About 7.6 hours saved each week"
+    },
+    "film": {
+      "caption": "Product tour",
+      "title": "Connect the steps between your tools.",
+      "text": "See how a custom agent handles the manual steps between your spreadsheets, inbox and business systems in under 90 seconds.",
+      "book": "Book a free audit call",
+      "watch": "Watch overview",
+      "duration": "1:28",
+      "dialogTitle": "Revent AI Lab overview",
+      "dialogText": "A short video on how a custom agent takes on manual work."
+    }
+  },
+  "customAgentsQuiz": {
+    "q": {
+      "size": "What best describes your company?",
+      "areas": "Where would you most like to use AI?",
+      "areasHint": "Pick as many as apply.",
+      "pain": "What repetitive task is eating up the most time right now?",
+      "painPlaceholder": "e.g. Our sales team manually updates the CRM after every call.",
+      "hours": "Roughly how much time does your team spend on repetitive tasks every week?",
+      "intent": "What would you like to do next?",
+      "notes": "Anything else you'd like to describe or share, to give us better clarity?",
+      "notesPlaceholder": "The tools you use, a deadline, what “done” would look like — anything."
+    },
+    "options": {
+      "size": {
+        "startup": "Startup",
+        "smb": "SMB",
+        "midMarket": "Mid-market",
+        "enterprise": "Enterprise"
+      },
+      "areas": {
+        "sales": "Sales",
+        "marketing": "Marketing",
+        "operations": "Operations",
+        "finance": "Finance",
+        "hr": "HR",
+        "support": "Support",
+        "other": "Other"
+      },
+      "hours": {
+        "under5": "Under 5 hours",
+        "h5to20": "5–20 hours",
+        "h20to50": "20–50 hours",
+        "h50plus": "50+ hours"
+      },
+      "intent": {
+        "seePossible": "See what's possible",
+        "tryAgent": "Try an AI agent",
+        "buildCustom": "Build a custom agent",
+        "asap": "I want to automate this ASAP"
+      }
+    },
+    "progress": "Question {step} of {total}",
+    "restart": "Start over",
+    "skip": "Skip",
+    "continue": "Continue",
+    "suggestions": {
+      "sales": "Turn call notes into draft CRM updates for a salesperson to approve.",
+      "marketing": "Draft a weekly performance report from campaign exports and flag changes for review.",
+      "operations": "Read incoming requests and prepare a task list with owners and due dates.",
+      "finance": "Match invoice details with purchase orders and flag discrepancies for review.",
+      "hr": "Prepare a personalized onboarding checklist from the role and start date.",
+      "support": "Group incoming questions and draft replies for your support team.",
+      "other": "Start with one repeatable handoff. Identify its inputs, the expected output and who approves it."
+    },
+    "estimates": {
+      "under5": "Under 20",
+      "h5to20": "20–80",
+      "h20to50": "80–200",
+      "h50plus": "200+"
+    },
+    "agentName": "Revent agent",
+    "complete": "Check complete",
+    "startOver": "Start over",
+    "back": "Back",
+    "resultTitle": "A starting point for your team",
+    "hoursUnit": "{range} hours / 4 weeks",
+    "timeNote": "Your team’s estimated time on repetitive work. Only some of it may be suitable for automation.",
+    "idea": "One idea to explore",
+    "more": "More ideas for your team",
+    "yourTask": "Your task: ",
+    "prepare": "Prepare my brief",
+    "explore": "Explore proposals instead"
+  },
+  "customAgentsBuild": {
+    "caption": "Talk to us",
+    "title": "Let’s build your first agent.",
+    "text": "Tell us which task you’d like to automate. Here’s what happens when you get in touch.",
+    "steps": [
+      "We review your notes and the workflow you described.",
+      "On a 30-minute call, we map the steps and agree on what a good result looks like.",
+      "You get a proposal covering what we’d build first, the timeline and the cost."
+    ],
+    "direct": "Contact Divya directly",
+    "formTitle": "Your details",
+    "quizNote": "Workflow answers included",
+    "edit": "Edit",
+    "editDetails": "Edit details",
+    "review": "Review brief",
+    "send": "Send by email",
+    "copy": "Copy brief",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the details and copy them yourself.",
+    "reviewNote": "Nothing has been sent yet. Choose how to send your brief to the team.",
+    "emailSubject": "Custom agent brief",
+    "privacyLink": "Privacy policy",
+    "form": {
+      "name": "Your name",
+      "phone": "Phone",
+      "email": "Work email",
+      "company": "Company",
+      "website": "Website",
+      "optional": "optional",
+      "phoneCountryLabel": "Country dial code",
+      "privacy": "What you send is emailed to the custom agents team so we can discuss your project. Ask us to delete it at any time."
+    }
+  },
+  "customAgentsEnd": {
+    "trust": {
+      "caption": "Recognition",
+      "title": "Programs, awards and press.",
+      "press": "In the press",
+      "awards": [
+        {
+          "name": "Future100 company",
+          "text": "Named on the UAE's Future100 list (2024 cohort)"
+        },
+        {
+          "name": "Techstars portfolio company",
+          "text": "Backed through the Techstars accelerator"
+        },
+        {
+          "name": "Emerging Brand Award",
+          "text": "Winner — etisalat by e& Hello Business Pitch"
+        },
+        {
+          "name": "Majra Platinum seal",
+          "text": "Impact seal holder, Saudi Arabia"
+        },
+        {
+          "name": "Misk",
+          "text": "Misk Foundation, Saudi Arabia"
+        },
+        {
+          "name": "MBRIF",
+          "text": "Mohammed Bin Rashid Innovation Fund, UAE"
+        },
+        {
+          "name": "EGA",
+          "text": "Emirates Global Aluminium, UAE"
+        },
+        {
+          "name": "Dubai Holding",
+          "text": "Diversified holding company, Dubai"
+        },
+        {
+          "name": "Dubai Economy and Tourism",
+          "text": "Dubai Department of Economy and Tourism"
+        }
+      ]
+    },
+    "faq": {
+      "caption": "FAQs",
+      "title": "Before we build.",
+      "security": "Security and privacy",
+      "items": [
+        {
+          "q": "How does a custom agent actually work?",
+          "a": "We map a workflow your team runs today, design an agent around it, connect it to the data and tools it needs, and deploy it with your team reviewing its work. It runs on the latest AI models, balanced for cost and quality per task."
+        },
+        {
+          "q": "Is my data used to train AI models?",
+          "a": "We train no model of our own on your data, and one customer's data never informs another's results. For the providers we send content to, we only claim what their terms say: Anthropic, who provide the reasoning, are contractually prohibited from training on the data they process for us, and Voyage, who generate the embeddings behind search, are configured so your content is not used for training. We do not yet make the same promise for our speech-to-text and Arabic-language providers. Our security page has the full answer."
+        },
+        {
+          "q": "What does a custom agent cost, and how long does it take?",
+          "a": "Both depend on the workflow, so we scope them on the first call rather than publish a number for work we haven't seen. You'll have a clear scope before anything is built."
+        },
+        {
+          "q": "Will it integrate with the tools my team already uses?",
+          "a": "That's the point. Custom agents are built on top of the systems you already run — email, spreadsheets, your CRM or ERP — rather than replacing them."
+        },
+        {
+          "q": "Do agents take actions automatically, or do I approve them first?",
+          "a": "Your team stays in control. A custom agent is deployed with your team reviewing its work, and you'll have a clear scope before anything is built."
+        },
+        {
+          "q": "How secure is my data with Revent?",
+          "a": "Our platform is built with security and privacy in mind: encryption and isolation per workspace, and Google access split into separate connection purposes, each with its own set of permissions. The details are on our security page, or ask us on a call."
+        }
+      ]
+    },
+    "ready": {
+      "title": "Prefer a ready-made agent?",
+      "text": "Explore 14 agents you can install in one click. The first cohort gets a free month on Max.",
+      "cta": "Explore agents"
+    },
+    "talk": {
+      "caption": "Contact us",
+      "title": "Talk to a solutions expert.",
+      "text": "Have questions? Talk to our team before you fill out a form.",
+      "book": "Book a call",
+      "name": "Divya Monga",
+      "initials": "DM",
+      "role": "Solutions expert",
+      "whatsapp": "Chat on WhatsApp"
+    }
   }
 }

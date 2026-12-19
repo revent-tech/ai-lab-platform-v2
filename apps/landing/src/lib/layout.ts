@@ -18,3 +18,7 @@ export const textLink = "mt-[25px] flex items-center justify-start gap-2 font-me
 /** Brand-gradient text for the `<em>` words in headings. */
 export const gradientText =
   "bg-(image:--gradient-brand) bg-clip-text px-[.06em] text-transparent not-italic dark:brightness-[1.28] dark:saturate-[.86] forced-colors:text-[CanvasText]";
+
+/** Two columns that stack on tablets: copy on one side, a card or picture on the other. */
+export const split =
+  "grid grid-cols-[1fr_1.12fr] items-center gap-[8%] max-[940px]:mx-auto max-[940px]:w-[min(88%,670px)] max-[940px]:grid-cols-1 max-[940px]:gap-9 max-[1120px]:gap-[5%] [&>*]:min-w-0";

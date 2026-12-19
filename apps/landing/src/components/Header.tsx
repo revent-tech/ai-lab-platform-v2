@@ -327,19 +327,23 @@ export function Header() {
               {t("getStarted")} <Icon name="up" />
             </a>
           </Button>
-          <button
+          <Button
             type="button"
-            className="grid size-[42px] place-content-center rounded-full bg-secondary text-lg hover:text-brand dark:hover:bg-(--color-navy-700) dark:hover:text-foreground max-[560px]:size-[39px]"
+            variant="secondary"
+            size="icon-lg"
+            className="text-lg"
             aria-label={`${t(`theme.${preference}.label`)}. ${t(`theme.${next}.switchTo`)}`}
             title={`${t(`theme.${preference}.label`)}. ${t(`theme.${next}.switchTo`)}`}
             onClick={cycle}
           >
             <Icon name={themeIcons[preference]} />
-          </button>
-          <button
+          </Button>
+          <Button
             ref={menuRef}
             id="menu"
-            className="group hidden size-[42px] place-content-center gap-[5px] rounded-full bg-secondary max-[960px]:grid max-[560px]:size-[39px]"
+            variant="secondary"
+            size="icon-lg"
+            className="group hidden flex-col gap-[5px] max-[960px]:flex"
             aria-label={t("toggleNav")}
             aria-controls="navigation"
             aria-expanded={navOpen}
@@ -350,7 +354,7 @@ export function Header() {
           >
             <span className="h-0.5 w-[17px] rounded-sm bg-foreground transition-transform duration-[230ms] group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45"></span>
             <span className="h-0.5 w-[17px] rounded-sm bg-foreground transition-transform duration-[230ms] group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45"></span>
-          </button>
+          </Button>
         </div>
       </div>
     </header>

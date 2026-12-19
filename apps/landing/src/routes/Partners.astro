@@ -1,0 +1,35 @@
+---
+import Page from "../components/Page.astro";
+import PartnersApplyIsland from "../components/islands/PartnersApplyIsland.tsx";
+import PartnersEndIsland from "../components/islands/PartnersEndIsland.tsx";
+import PartnersTopIsland from "../components/islands/PartnersTopIsland.tsx";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const path = localePath(locale, "/partners");
+---
+
+<Page locale={locale} page="partners" path="/partners">
+  <main>
+    <PartnersTopIsland
+      client:load
+      locale={locale}
+      path={path}
+      messages={pick(locale, "partners", "common")}
+    />
+    <PartnersApplyIsland
+      client:visible
+      locale={locale}
+      path={path}
+      messages={pick(locale, "partnersApply")}
+    />
+    <PartnersEndIsland
+      client:visible
+      locale={locale}
+      path={path}
+      messages={pick(locale, "partnersEnd")}
+    />
+  </main>
+</Page>

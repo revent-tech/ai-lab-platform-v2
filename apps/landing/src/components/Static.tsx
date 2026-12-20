@@ -14,7 +14,6 @@ type Static =
   | "Updates"
   | "Founders"
   | "End"
-  | "Directory"
   | "Footer"
   | "NotFound"
   | "Legal";

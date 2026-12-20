@@ -402,20 +402,36 @@
     "getStarted": "Get started",
     "talk": "Talk to a founder"
   },
-  "directory": {
-    "title": "Agent guides"
-  },
   "footer": {
     "copyright": "© 2026 Revent AI Lab",
+    "tagline": "AI agents for your team, in English and Arabic.",
+    "follow": "Follow Revent",
+    "groups": {
+      "product": "Product",
+      "company": "Company",
+      "resources": "Resources"
+    },
+    "social": {
+      "x": "Revent on X",
+      "linkedin": "Revent on LinkedIn",
+      "instagram": "Revent on Instagram"
+    },
     "links": {
       "pricing": "Pricing",
       "changelog": "Changelog",
       "security": "Security",
-      "privacy": "Privacy",
-      "terms": "Terms",
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
       "custom-agents": "Custom agents",
-      "partners": "Partners"
-    }
+      "partners": "Partners",
+      "agents": "Ready-made agents",
+      "talk": "Talk to a founder",
+      "tour": "Video tour",
+      "briefs": "Product briefs",
+      "faq": "FAQs"
+    },
+    "otherLanguage": "العربية",
+    "backToTop": "Back to top"
   },
   "pricing": {
     "title": "Start free. <em>Grow together.</em>",

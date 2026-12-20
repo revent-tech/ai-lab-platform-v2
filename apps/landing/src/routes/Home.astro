@@ -46,7 +46,6 @@ const s = (name: string) => ({ name, locale, path }) as never;
     <FaqIsland client:visible {...common} messages={pick(locale, "faq")} />
     <Static {...s("End")} />
   </main>
-  <Static {...s("Directory")} />
   <TourDialogIsland
     client:idle
     {...common}

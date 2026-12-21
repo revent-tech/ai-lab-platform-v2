@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import { useLocale, useTranslations } from "use-intl";
 import { FormField, invalidProps } from "@/components/FormField.tsx";
 import { PIcon } from "@/components/marketing/icons.tsx";
+import { SubmitSuccess } from "@/components/SubmitSuccess.tsx";
 import { Turnstile } from "@/components/Turnstile.tsx";
 import { CONTACT_EMAIL } from "@/contact.ts";
 import { localePath } from "@/i18n/index.ts";
@@ -62,8 +63,6 @@ export function Build() {
   });
   // The values the visitor reviewed: trimmed, the email lowercased, the phone as digits.
   const [d, setD] = useState<BriefData | null>(null);
-  const [reviewing, setReviewing] = useState(false);
-  const [status, setStatus] = useState("");
   const [sending, setSending] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<FormError | "">("");
   const [token, setToken] = useState<string | null>(null);
@@ -100,14 +99,9 @@ export function Build() {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("emailSubject"))}&body=${encodeURIComponent(text)}`;
 
-  const submit = handleSubmit((data) => {
-    setD(data);
-    setStatus("");
-    setError("");
-    setReviewing(true);
-  });
-  const send = async () => {
-    if (!d) return;
+  // Valid details go straight to the team: there is no separate page to review them.
+  const submit = handleSubmit(async (d) => {
+    setD(d);
     setSending("sending");
     setError("");
     const result = await postForm("bespoke-leads", {
@@ -140,16 +134,7 @@ export function Build() {
     setError(result.error);
     // A Turnstile token works once, so the next attempt needs a new one.
     setAttempts((n) => n + 1);
-  };
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus(t("copied"));
-    } catch {
-      setStatus(t("copyFailed"));
-    }
-  };
-
+  });
   return (
     <div id="build" className={cn(anchor, "border-y border-border bg-card")}>
       <div className={cn(wrap, block, split, "items-start")}>
@@ -183,8 +168,8 @@ export function Build() {
             method="dialog"
             className="scroll-mt-2.5 p-[clamp(24px,3.1vw,42px)] max-[740px]:p-[22px]"
           >
-            <h3 className="mb-5">{t("formTitle")}</h3>
-            {withQuiz && (
+            {sending !== "sent" && <h3 className="mb-5">{t("formTitle")}</h3>}
+            {withQuiz && sending !== "sent" && (
               <div className="mb-5 flex items-center gap-2.5 rounded-xl bg-secondary px-3.5 py-2.5 text-sm font-medium">
                 <PIcon name="check" className="text-(--status-success)" />
                 <span>{t("quizNote")}</span>
@@ -197,8 +182,10 @@ export function Build() {
                 </a>
               </div>
             )}
-            {!reviewing ? (
-              <div className="grid gap-[17px]">
+            {sending === "sent" && d ? (
+              <SubmitSuccess name={d.name} email={d.email} text={t("sentText")} />
+            ) : (
+              <div className="relative grid gap-[17px]">
                 <FormField id="brief-name" text={f("name")} error={errors.name?.message}>
                   <Input
                     dir="auto"
@@ -262,30 +249,6 @@ export function Build() {
                     {...invalidProps("brief-website", errors.website?.message)}
                   />
                 </FormField>
-                <Button type="submit" className="mt-1.5">
-                  {t("review")}
-                  <PIcon name="right" />
-                </Button>
-              </div>
-            ) : sending === "sent" ? (
-              <div role="status" className="py-2">
-                <PIcon name="check" className="text-(--status-success)" />
-                <p className="mt-3 text-xl font-medium">{t("sentTitle")}</p>
-                <p className="mt-2 text-[15px] leading-[1.6]">{t("sentText")}</p>
-              </div>
-            ) : (
-              <div className="relative">
-                <dl className="[overflow-wrap:anywhere]">
-                  {rows.map(([k, v]) => (
-                    <div key={k} className="mt-2.5">
-                      <dt className="text-[13px] text-muted-foreground">{k}</dt>
-                      <dd dir="auto" className="font-medium whitespace-pre-line text-foreground">
-                        {v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-5 text-[15px] leading-[1.6]">{t("reviewNote")}</p>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
@@ -304,61 +267,34 @@ export function Build() {
                 </div>
                 <Turnstile language={locale} onToken={setToken} resetKey={attempts} />
                 {error && (
-                  <p role="alert" className="mt-4 text-sm font-medium text-error">
-                    {tf(`errors.${error}` as never)}
+                  <p role="alert" className="text-sm font-medium text-error">
+                    {tf(`errors.${error}` as never)}{" "}
+                    <a className="underline underline-offset-[3px]" href={mailto}>
+                      {t("send")}
+                    </a>
                   </p>
                 )}
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <Button
-                    type="button"
-                    size="sm"
-                    onClick={send}
-                    disabled={sending === "sending" || (!!TURNSTILE_SITE_KEY && !token)}
-                  >
-                    {sending === "sending" ? tf("sending") : t("sendNow")}
-                    <PIcon name="right" />
-                  </Button>
-                  <Button asChild size="sm" variant="outline">
-                    <a href={mailto}>
-                      {t("send")}
-                      <PIcon name="mail" />
-                    </a>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="link"
-                    className="gap-2 font-semibold"
-                    onClick={copy}
-                  >
-                    <PIcon name="copy" />
-                    {t("copy")}
-                  </Button>
-                  <span role="status" className="text-sm">
-                    {status}
-                  </span>
-                </div>
                 <Button
-                  type="button"
-                  variant="link"
-                  className="mt-3 font-semibold"
-                  onClick={() => {
-                    setError("");
-                    setReviewing(false);
-                  }}
+                  type="submit"
+                  className="mt-1.5"
+                  disabled={sending === "sending" || (!!TURNSTILE_SITE_KEY && !token)}
                 >
-                  {t("editDetails")}
+                  {sending === "sending" ? tf("sending") : t("sendNow")}
+                  <PIcon name="right" />
                 </Button>
               </div>
             )}
-            <p className="mt-6 text-sm leading-[1.6]">
-              {f("privacy")}{" "}
-              <a
-                className="text-brand underline underline-offset-[3px]"
-                href={localePath(locale, "/privacy")}
-              >
-                {t("privacyLink")}
-              </a>
-            </p>
+            {sending !== "sent" && (
+              <p className="mt-6 text-sm leading-[1.6]">
+                {f("privacy")}{" "}
+                <a
+                  className="text-brand underline underline-offset-[3px]"
+                  href={localePath(locale, "/privacy")}
+                >
+                  {t("privacyLink")}
+                </a>
+              </p>
+            )}
           </form>
         </Card>
       </div>

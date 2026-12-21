@@ -3727,20 +3727,14 @@
   "partnersApply": {
     "caption": "Application",
     "title": "Become a partner.",
-    "text": "Tell us about your business and clients. Review your details at the end, then send them to our partnerships team. They will follow up with the full terms.",
+    "text": "Tell us about your business and clients, then send it to our partnerships team. They will follow up with the full terms.",
     "specialist": "Talk to a specialist first",
-    "steps": ["Profile", "Referrals", "Terms", "Review"],
+    "steps": ["Profile", "Referrals", "Terms"],
     "whoTitle": "Who’s applying?",
     "reachTitle": "How will you reach clients?",
-    "reviewTitle": "Review your application",
-    "reviewNote": "Nothing has been sent yet. Send your application to the partnerships team now, or choose another way.",
     "back": "Back",
     "next": "Continue",
-    "toReview": "Review",
     "send": "Send by email",
-    "copy": "Copy details",
-    "copied": "Copied",
-    "copyFailed": "Could not copy. Select the details and copy them yourself.",
     "emailSubject": "Partner program application",
     "privacyLink": "Privacy policy",
     "stepOf": "Step {step} of {total}",
@@ -3770,11 +3764,11 @@
       "countryEmpty": "Select a country"
     },
     "sendNow": "Send application",
-    "sentTitle": "Thanks, we’ve got your application.",
-    "sentText": "Our partnerships team will email you with the full terms and the next steps.",
+    "sentText": "We are sending a copy of the terms you accepted to your inbox. One of our partnerships team will be in touch with the commercials and the Partner Program Agreement, or start the conversation now.",
     "termsLoading": "Loading the terms…",
     "termsFailed": "We couldn’t load the terms. Check your connection and try again.",
-    "termsRetry": "Try again"
+    "termsRetry": "Try again",
+    "sentTitle": "Welcome aboard, {name}."
   },
   "partnersEnd": {
     "faq": {
@@ -4033,13 +4027,7 @@
     "formTitle": "Your details",
     "quizNote": "Workflow answers included",
     "edit": "Edit",
-    "editDetails": "Edit details",
-    "review": "Review brief",
     "send": "Send by email",
-    "copy": "Copy brief",
-    "copied": "Copied",
-    "copyFailed": "Could not copy. Select the details and copy them yourself.",
-    "reviewNote": "Nothing has been sent yet. Send your brief to the team now, or choose another way.",
     "emailSubject": "Custom agent brief",
     "privacyLink": "Privacy policy",
     "form": {
@@ -4053,8 +4041,7 @@
       "privacy": "What you send is emailed to the custom agents team so we can discuss your project. Ask us to delete it at any time."
     },
     "sendNow": "Send brief",
-    "sentTitle": "Thanks, we’ve got your brief.",
-    "sentText": "The custom agents team will email you soon to arrange the call."
+    "sentText": "The next step is yours: pick a slot in the calendar, or say hello on WhatsApp."
   },
   "customAgentsEnd": {
     "trust": {
@@ -4183,6 +4170,12 @@
       "tooLong": "Use {max} characters or fewer.",
       "country": "Select a country.",
       "terms": "Accept the terms to continue."
+    },
+    "success": {
+      "title": "Thanks, {name}. The team has it.",
+      "replyTo": "We’ll reply to",
+      "book": "Book a slot with Divya",
+      "whatsapp": "WhatsApp Divya"
     }
   }
 }

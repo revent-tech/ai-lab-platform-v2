@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useLocale, useTranslations } from "use-intl";
 import { FormField, invalidProps } from "@/components/FormField.tsx";
+import { SubmitSuccess } from "@/components/SubmitSuccess.tsx";
 import { Turnstile } from "@/components/Turnstile.tsx";
 import { localePath } from "@/i18n/index.ts";
 import { TURNSTILE_SITE_KEY } from "@/lib/env.ts";
@@ -63,7 +64,7 @@ const interestKey = {
   both: "interestBoth",
 } as const;
 
-/** The application: three short steps, then a review that goes out by email. */
+/** The application: three short steps, the last of which sends it. */
 export function ApplyContent() {
   const t = useTranslations("partnersApply");
   const locale = useLocale();
@@ -90,7 +91,6 @@ export function ApplyContent() {
   // The values the visitor reviewed: trimmed, the email lowercased, the phone as digits.
   const [r, setR] = useState<PartnerData | null>(null);
   const [step, setStep] = useState(0);
-  const [status, setStatus] = useState("");
   // The terms come from the app, which records consent against their version. `undefined` while
   // loading, `null` when they could not be read.
   const [terms, setTerms] = useState<PartnerTerms | null | undefined>(undefined);
@@ -152,37 +152,31 @@ export function ApplyContent() {
 
   const advance = () => {
     moved.current = true;
-    setStatus("");
     setError("");
     setStep((n) => n + 1);
   };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (step === 0 && !company && !getValues("contact")) setValue("contact", getValues("name"));
-    if (step === 2 && !terms) return;
     if (step < 2) {
       // Only this step's fields have to be right before the next one opens.
       if (await trigger([...stepFields[step]!])) advance();
       return;
     }
-    if (step === 2)
-      await handleSubmit(
-        (data) => {
-          setR(data);
-          advance();
-        },
-        (problems) => {
-          // Something on an earlier step is wrong: go back to the first step that has a problem.
-          const first = stepFields.findIndex((names) => names.some((name) => name in problems));
-          if (first >= 0 && first < step) {
-            moved.current = true;
-            setStep(first);
-          }
-        },
-      )();
+    if (!terms) return;
+    // The last step sends the application: there is no separate page to review it.
+    await handleSubmit(send, (problems) => {
+      // Something on an earlier step is wrong: go back to the first step that has a problem.
+      const first = stepFields.findIndex((names) => names.some((name) => name in problems));
+      if (first >= 0 && first < step) {
+        moved.current = true;
+        setStep(first);
+      }
+    })();
   };
-  const send = async () => {
-    if (!terms || !r) return;
+  const send = async (r: PartnerData) => {
+    if (!terms) return;
+    setR(r);
     setSending("sending");
     setError("");
     const result = await postForm("partner-applications", {
@@ -214,22 +208,12 @@ export function ApplyContent() {
     if (result.error === "terms-stale") {
       // The wording changed since this page loaded: show the new one and ask again.
       setValue("agree", false);
-      setR(null);
       loadTerms();
       moved.current = true;
       setStep(2);
     }
   };
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus(t("copied"));
-    } catch {
-      setStatus(t("copyFailed"));
-    }
-  };
-
-  const legends = [t("whoTitle"), t("reachTitle"), f("readTerms"), t("reviewTitle")];
+  const legends = [t("whoTitle"), t("reachTitle"), f("readTerms")];
 
   return (
     <div id="apply" className={cn(anchor, "border-y border-border bg-card")}>
@@ -283,7 +267,7 @@ export function ApplyContent() {
                 tabIndex={-1}
                 className={cn(
                   "mb-5 text-[25px] leading-[1.24] font-medium outline-none",
-                  step === 3 && sending === "sent" && "sr-only",
+                  sending === "sent" && "sr-only",
                 )}
               >
                 {legends[step]}
@@ -433,7 +417,7 @@ export function ApplyContent() {
                   </FormField>
                 </div>
               )}
-              {step === 2 && (
+              {step === 2 && sending !== "sent" && (
                 <>
                   {terms ? (
                     <ol className="ps-5 [&>li]:mb-3 [&>li]:list-decimal [&>li]:text-[15px] [&>li]:leading-[1.6] [&>li]:text-muted-foreground">
@@ -487,28 +471,6 @@ export function ApplyContent() {
                       {t("privacyLink")}
                     </a>
                   </p>
-                </>
-              )}
-              {step === 3 && sending === "sent" && (
-                <div role="status" className="py-2">
-                  <PIcon name="check" className="text-(--status-success)" />
-                  <p className="mt-3 text-xl font-medium">{t("sentTitle")}</p>
-                  <p className="mt-2 text-[15px] leading-[1.6]">{t("sentText")}</p>
-                </div>
-              )}
-              {step === 3 && sending !== "sent" && (
-                <>
-                  <dl className="[overflow-wrap:anywhere]">
-                    {rows.map(([k, v]) => (
-                      <div key={k} className="mt-2.5">
-                        <dt className="text-[13px] text-muted-foreground">{k}</dt>
-                        <dd dir="auto" className="font-medium whitespace-pre-line text-foreground">
-                          {v}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-5 text-[15px] leading-[1.6]">{t("reviewNote")}</p>
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
@@ -528,39 +490,21 @@ export function ApplyContent() {
                   <Turnstile language={lang} onToken={setToken} resetKey={attempts} />
                   {error && error !== "terms-stale" && (
                     <p role="alert" className="mt-4 text-sm font-medium text-error">
-                      {tf(`errors.${error}` as never)}
+                      {tf(`errors.${error}` as never)}{" "}
+                      <a className="underline underline-offset-[3px]" href={mailto}>
+                        {t("send")}
+                      </a>
                     </p>
                   )}
-                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={send}
-                      disabled={sending === "sending" || !terms || (!!TURNSTILE_SITE_KEY && !token)}
-                    >
-                      {sending === "sending" ? tf("sending") : t("sendNow")}
-                      <PIcon name="right" />
-                    </Button>
-                    <Button asChild size="sm" variant="outline">
-                      <a href={mailto}>
-                        {t("send")}
-                        <PIcon name="mail" />
-                      </a>
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="link"
-                      className="gap-2 font-semibold"
-                      onClick={copy}
-                    >
-                      <PIcon name="copy" />
-                      {t("copy")}
-                    </Button>
-                    <span role="status" className="text-sm">
-                      {status}
-                    </span>
-                  </div>
                 </>
+              )}
+              {sending === "sent" && r && (
+                <SubmitSuccess
+                  name={r.name}
+                  email={r.email}
+                  title={t("sentTitle", { name: r.name })}
+                  text={t("sentText")}
+                />
               )}
             </fieldset>
             <div className="mt-[26px] flex items-center justify-between gap-3.5">
@@ -579,9 +523,16 @@ export function ApplyContent() {
               ) : (
                 <span />
               )}
-              {step < 3 && (
-                <Button type="submit" size="sm" disabled={step === 2 && !terms}>
-                  {step === 2 ? t("toReview") : t("next")}
+              {sending !== "sent" && (
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={
+                    step === 2 &&
+                    (sending === "sending" || !terms || (!!TURNSTILE_SITE_KEY && !token))
+                  }
+                >
+                  {step < 2 ? t("next") : sending === "sending" ? tf("sending") : t("sendNow")}
                   <PIcon name="right" />
                 </Button>
               )}

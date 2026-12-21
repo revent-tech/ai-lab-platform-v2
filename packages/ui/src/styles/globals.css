@@ -28,6 +28,9 @@
   --radius: 1.5rem;
   --primary-hover: var(--brand-fill-hover);
   --link: var(--brand);
+  /* Kit form states: focus ring/border and error text. */
+  --focus: var(--color-brand-indigo);
+  --error: var(--status-danger-hover);
   /* Kit type: DM Sans for body and UI, Manrope for headlines. These replace the old Roboto,
      Inter and Aeonik stacks that brand-tokens.css still carries. */
   --font-brand: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -45,6 +48,8 @@
   --secondary: var(--color-navy-800);
   --border: var(--border-default);
   --link: color-mix(in srgb, var(--color-brand-purple) 60%, white);
+  --focus: var(--color-accent-sky);
+  --error: color-mix(in srgb, var(--color-red-500) 45%, white);
 }
 
 @theme inline {
@@ -66,6 +71,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
   /* Brand colour for text and icons; --primary is the fill behind white text. */
   --color-brand: var(--link);
   --radius-sm: calc(var(--radius) - 8px);

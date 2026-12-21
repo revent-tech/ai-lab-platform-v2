@@ -1,6 +1,6 @@
 import { Input } from "@repo/ui/components/input";
 import { NativeSelect } from "@repo/ui/components/native-select";
-import { useWatch } from "react-hook-form";
+import { useController, useWatch } from "react-hook-form";
 import { FormField } from "@/components/form/FormField.tsx";
 import type { PartnerControl } from "./apply-data.ts";
 import { KindPicker } from "./KindPicker.tsx";
@@ -18,9 +18,16 @@ export function ProfileStep({
   countries: readonly (readonly [string, string])[];
 }) {
   const company = useWatch({ control, name: "kind" }) === "company";
+  const registration = useController({ control, name: "registration" }).field;
   return (
     <>
-      <KindPicker control={control} label={label} f={f} />
+      <KindPicker
+        control={control}
+        label={label}
+        f={f}
+        // The registration number is only asked of companies, so it does not outlive the choice.
+        onKindChange={(kind) => kind !== "company" && registration.onChange("")}
+      />
       <div className="grid gap-[17px]">
         <FormField
           control={control}

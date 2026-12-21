@@ -8,10 +8,12 @@ export function KindPicker({
   control,
   label,
   f,
+  onKindChange,
 }: {
   control: PartnerControl;
   label: string;
   f: (key: string) => string;
+  onKindChange?: (kind: Kind) => void;
 }) {
   const { field } = useController({ control, name: "kind" });
   return (
@@ -19,7 +21,10 @@ export function KindPicker({
       className="mb-[22px]"
       aria-label={label}
       value={field.value}
-      onValueChange={(v) => field.onChange(v as Kind)}
+      onValueChange={(v) => {
+        field.onChange(v as Kind);
+        onKindChange?.(v as Kind);
+      }}
     >
       {(
         [

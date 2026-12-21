@@ -50,6 +50,9 @@ export function useApplyForm() {
   const form = useRef<HTMLFormElement>(null);
   const legend = useRef<HTMLLegendElement>(null);
   const moved = useRef(false);
+  // The name last copied into the contact person, so later edits to the name carry over until the
+  // visitor changes the contact themselves.
+  const copiedContact = useRef("");
   const goTo = (to: number) => {
     moved.current = true;
     setStep(to);
@@ -74,8 +77,12 @@ export function useApplyForm() {
   };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (step === 0 && values.kind !== "company" && !getValues("contact")) {
-      setValue("contact", getValues("name"));
+    if (step === 0 && values.kind !== "company") {
+      const contact = getValues("contact");
+      if (!contact || contact === copiedContact.current) {
+        copiedContact.current = getValues("name");
+        setValue("contact", copiedContact.current);
+      }
     }
     if (step < LAST_STEP) {
       // Only this step's fields have to be right before the next one opens.

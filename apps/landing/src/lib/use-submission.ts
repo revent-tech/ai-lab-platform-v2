@@ -15,6 +15,8 @@ export function useSubmission(endpoint: "bespoke-leads" | "partner-applications"
   // A Turnstile token works once, so each failed attempt needs a fresh widget.
   const [attempts, setAttempts] = useState(0);
   const [fax, setFax] = useState("");
+  // The Turnstile script could not load, so no token will come: let the visitor try anyway.
+  const [captchaUnavailable, setCaptchaUnavailable] = useState(false);
 
   const send = async (body: object): Promise<FormResult> => {
     setStatus("sending");
@@ -39,9 +41,10 @@ export function useSubmission(endpoint: "bespoke-leads" | "partner-applications"
     attempts,
     fax,
     setFax,
+    markCaptchaUnavailable: () => setCaptchaUnavailable(true),
     send,
     /** Not while a send is out, and not before Turnstile has answered, when it is in use. */
-    canSend: status !== "sending" && (!TURNSTILE_SITE_KEY || !!token),
+    canSend: status !== "sending" && (!TURNSTILE_SITE_KEY || !!token || captchaUnavailable),
   };
 }
 

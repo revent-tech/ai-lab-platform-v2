@@ -40,7 +40,12 @@ export function TermsStep({
       <AgreeField control={control} text={f("agree")} />
       <PrivacyNote className="text-[15px]" text={f("privacy")} linkText={t("privacyLink")} />
       <Honeypot value={submission.fax} onChange={submission.setFax} />
-      <Turnstile language={locale} onToken={submission.setToken} resetKey={submission.attempts} />
+      <Turnstile
+        language={locale}
+        onToken={submission.setToken}
+        onUnavailable={submission.markCaptchaUnavailable}
+        resetKey={submission.attempts}
+      />
       <SubmitError
         className="mt-4"
         error={stale ? "" : submission.error}

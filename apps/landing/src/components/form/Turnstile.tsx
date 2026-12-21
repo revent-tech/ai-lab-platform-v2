@@ -28,23 +28,28 @@ const load = () =>
 
 /**
  * The Cloudflare Turnstile widget. It renders nothing without a site key. `onToken` gets the
- * token, or null when it expires or fails. A token works once, so change `resetKey` after every
- * submit attempt to ask for a new one.
+ * token, or null when it expires or fails. `onUnavailable` is called when the widget's script cannot
+ * load (an ad blocker, say), so the form can still be sent and show the app's answer. A token works
+ * once, so change `resetKey` after every submit attempt to ask for a new one.
  */
 export function Turnstile({
   onToken,
+  onUnavailable,
   language,
   resetKey,
 }: {
   onToken: (token: string | null) => void;
+  onUnavailable?: () => void;
   language: "en" | "ar";
   resetKey?: number;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | undefined>(undefined);
   const callback = useRef(onToken);
+  const unavailable = useRef(onUnavailable);
   useEffect(() => {
     callback.current = onToken;
+    unavailable.current = onUnavailable;
   });
 
   useEffect(() => {
@@ -61,7 +66,10 @@ export function Turnstile({
           "error-callback": () => callback.current(null),
         });
       })
-      .catch(() => callback.current(null));
+      .catch(() => {
+        callback.current(null);
+        unavailable.current?.();
+      });
     return () => {
       cancelled = true;
       if (widget.current) window.turnstile?.remove(widget.current);

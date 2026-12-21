@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { AppDialog, type DialogState } from "@/components/Dialog.tsx";
+import { AppDialog } from "@/components/dialog/AppDialog.tsx";
+import type { DialogState } from "@/components/dialog/types.ts";
 import { OPEN_TOUR, wrap, type Base } from "./wrap.tsx";
 
 export default function TourDialogIsland(p: Base) {

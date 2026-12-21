@@ -1,4 +1,4 @@
-import { GuideContent } from "@/GuideContent.tsx";
+import { GuideContent } from "@/guide/GuideContent.tsx";
 import type { GuideSlug } from "@/data.ts";
 import { wrap, type Base } from "./wrap.tsx";
 

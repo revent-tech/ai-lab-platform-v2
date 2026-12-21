@@ -1,4 +1,4 @@
-import { Overview } from "@/components/Sections.tsx";
+import { Overview } from "@/components/sections/Overview.tsx";
 import { OPEN_TOUR, wrap, type Base } from "./wrap.tsx";
 
 export default function OverviewIsland(p: Base) {

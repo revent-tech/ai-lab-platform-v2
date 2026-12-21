@@ -33,3 +33,13 @@ export function nationalNumberFor(
   const digits = strip(value).replace(/^0+/, "");
   return /^\d{4,14}$/.test(digits) ? { ok: true, digits } : { ok: false, reason: "digits" };
 }
+
+/** The dial code shown for a country in the code list, like "+971", or "" when it is unknown. */
+export function dialCode(codes: readonly (readonly [string, string])[], country?: string) {
+  return (
+    codes
+      .find(([id]) => id === country)?.[1]
+      .match(/\(\+\d+\)/)?.[0]
+      .slice(1, -1) ?? ""
+  );
+}

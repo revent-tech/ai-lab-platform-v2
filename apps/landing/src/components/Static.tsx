@@ -1,5 +1,12 @@
-import { Footer } from "@/components/Sections.tsx";
-import * as S from "@/components/Sections.tsx";
+import { Brief } from "@/components/sections/Brief.tsx";
+import { End } from "@/components/sections/End.tsx";
+import { Footer } from "@/components/sections/Footer.tsx";
+import { Founders } from "@/components/sections/Founders.tsx";
+import { Integrations } from "@/components/sections/Integrations.tsx";
+import { Language } from "@/components/sections/Language.tsx";
+import { Tour } from "@/components/sections/Tour.tsx";
+import { Trust } from "@/components/sections/Trust.tsx";
+import { Updates } from "@/components/sections/Updates.tsx";
 import { NotFoundContent } from "@/NotFoundContent.tsx";
 import { LegalContent } from "@/LegalContent.tsx";
 import type { TeaserRelease } from "../lib/changelog.ts";
@@ -19,7 +26,10 @@ type Static =
   | "NotFound"
   | "Legal";
 
-const sections = { ...S } as unknown as Record<string, () => React.ReactNode>;
+const sections = { Tour, Language, Trust, Integrations, Brief, Founders, End } as unknown as Record<
+  string,
+  () => React.ReactNode
+>;
 
 /** Markup that is drawn at build time and never hydrated. */
 export function Static({
@@ -47,7 +57,7 @@ export function Static({
       ) : name === "Legal" ? (
         <LegalContent slug={slug!} />
       ) : name === "Updates" ? (
-        <S.Updates releases={releases ?? []} />
+        <Updates releases={releases ?? []} />
       ) : (
         <Section />
       )}

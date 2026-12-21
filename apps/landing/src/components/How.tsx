@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "use-intl";
 import { steps } from "../data";
 import { block, wrap } from "../lib/layout";
-import { Preview } from "./Preview";
+import { Preview } from "./preview/Preview.tsx";
 
 export function How() {
   const t = useTranslations("how");

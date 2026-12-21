@@ -7,11 +7,11 @@ import { Overview } from "@/components/marketing/Overview.tsx";
 import { CONTACT_CALL_URL } from "@/contact.ts";
 import { anchor, block, split, wrap } from "@/lib/layout.ts";
 import { cn } from "@repo/ui/lib/utils";
-import { Hero } from "./Hero.tsx";
+import { Hero } from "./hero/Hero.tsx";
 import { Impact } from "./Impact.tsx";
 import { Logos } from "./Logos.tsx";
 import { Previews } from "./Previews.tsx";
-import { Quiz } from "./Quiz.tsx";
+import { Quiz } from "./quiz/Quiz.tsx";
 
 /** Hero, logos, quick check, industry proposals, results and the film. */
 export function TopContent() {

@@ -10,7 +10,10 @@ import { Textarea } from "@repo/ui/components/textarea";
 import { cn } from "@repo/ui/lib/utils";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
+import { Turnstile } from "@/components/Turnstile.tsx";
 import { localePath } from "@/i18n/index.ts";
+import { TURNSTILE_SITE_KEY } from "@/lib/env.ts";
+import { fetchPartnerTerms, postForm, type FormError, type PartnerTerms } from "@/lib/forms-api.ts";
 import { anchor, block, wrap } from "@/lib/layout.ts";
 import { CONTACT_EMAIL } from "@/contact.ts";
 import { partnerLists } from "@/partners-data.ts";
@@ -34,6 +37,9 @@ const empty = {
   agree: false,
 };
 type Draft = typeof empty;
+
+/** The app's value for each interest the form offers. */
+const interestValue = { ready: "ready-made", custom: "bespoke", both: "both" } as const;
 
 const interestKey = {
   ready: "interestReadyMade",
@@ -73,6 +79,15 @@ export function ApplyContent() {
   const [d, setD] = useState<Draft>(empty);
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState("");
+  // The terms come from the app, which records consent against their version. `undefined` while
+  // loading, `null` when they could not be read.
+  const [terms, setTerms] = useState<PartnerTerms | null | undefined>(undefined);
+  const [sending, setSending] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState<FormError | "">("");
+  const [token, setToken] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  // A honeypot: people never see this field, so a value in it means a script filled the form.
+  const [fax, setFax] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const legend = useRef<HTMLLegendElement>(null);
   const moved = useRef(false);
@@ -80,6 +95,20 @@ export function ApplyContent() {
     setD((p) => ({ ...p, [key]: value }));
   const company = d.kind === "company";
   const f = (key: string) => t(`form.${key}` as never) as string;
+  const tf = useTranslations("formsApi");
+  const lang = locale === "ar" ? "ar" : "en";
+
+  const loadTerms = () => {
+    setTerms(undefined);
+    void fetchPartnerTerms(lang).then(setTerms);
+  };
+  useEffect(() => {
+    let current = true;
+    void fetchPartnerTerms(lang).then((value) => current && setTerms(value));
+    return () => {
+      current = false;
+    };
+  }, [lang]);
 
   useEffect(() => {
     if (!moved.current) return;
@@ -112,10 +141,50 @@ export function ApplyContent() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (step === 0 && !company && !d.contact) set("contact", d.name);
+    if (step === 2 && !terms) return;
     if (step < 3) {
       moved.current = true;
       setStatus("");
+      setError("");
       setStep(step + 1);
+    }
+  };
+  const send = async () => {
+    if (!terms) return;
+    setSending("sending");
+    setError("");
+    const result = await postForm("partner-applications", {
+      applicantKind: d.kind,
+      legalName: d.name.trim(),
+      registrationNumber: company ? d.registration.trim() || undefined : undefined,
+      country: d.country,
+      website: d.website.trim() || undefined,
+      contactPerson: d.contact.trim(),
+      email: d.email.trim(),
+      phoneCountry: d.code,
+      phoneNational: d.phone.trim(),
+      interestedIn: interestValue[d.interest],
+      plan: d.plan.trim(),
+      termsAccepted: d.agree,
+      termsVersion: terms.version,
+      locale,
+      fax,
+      captchaToken: token ?? undefined,
+    });
+    if (result.ok) {
+      setSending("sent");
+      return;
+    }
+    setSending("idle");
+    setError(result.error);
+    // A Turnstile token works once, so the next attempt needs a new one.
+    setAttempts((n) => n + 1);
+    if (result.error === "terms-stale") {
+      // The wording changed since this page loaded: show the new one and ask again.
+      set("agree", false);
+      loadTerms();
+      moved.current = true;
+      setStep(2);
     }
   };
   const copy = async () => {
@@ -174,11 +243,14 @@ export function ApplyContent() {
                 </li>
               ))}
             </ol>
-            <fieldset className="min-w-0">
+            <fieldset className="relative min-w-0">
               <legend
                 ref={legend}
                 tabIndex={-1}
-                className="mb-5 text-[25px] leading-[1.24] font-medium outline-none"
+                className={cn(
+                  "mb-5 text-[25px] leading-[1.24] font-medium outline-none",
+                  step === 3 && sending === "sent" && "sr-only",
+                )}
               >
                 {legends[step]}
               </legend>
@@ -323,11 +395,34 @@ export function ApplyContent() {
               )}
               {step === 2 && (
                 <>
-                  <ol className="ps-5 [&>li]:mb-3 [&>li]:list-decimal [&>li]:text-[15px] [&>li]:leading-[1.6] [&>li]:text-muted-foreground">
-                    {(t.raw("terms") as string[]).map((term) => (
-                      <li key={term}>{term}</li>
-                    ))}
-                  </ol>
+                  {terms ? (
+                    <ol className="ps-5 [&>li]:mb-3 [&>li]:list-decimal [&>li]:text-[15px] [&>li]:leading-[1.6] [&>li]:text-muted-foreground">
+                      {terms.terms.map((term) => (
+                        <li key={term}>{term}</li>
+                      ))}
+                    </ol>
+                  ) : terms === undefined ? (
+                    <p role="status" className="text-[15px]">
+                      {t("termsLoading")}
+                    </p>
+                  ) : (
+                    <div role="alert" className="text-[15px]">
+                      <p className="font-medium text-error">{t("termsFailed")}</p>
+                      <Button
+                        type="button"
+                        variant="link"
+                        className="font-semibold"
+                        onClick={loadTerms}
+                      >
+                        {t("termsRetry")}
+                      </Button>
+                    </div>
+                  )}
+                  {error === "terms-stale" && (
+                    <p role="alert" className="mt-3 text-sm font-medium text-error">
+                      {tf("errors.terms-stale")}
+                    </p>
+                  )}
                   <Label className="my-5 flex gap-3">
                     <Checkbox
                       className="mt-[3px]"
@@ -348,7 +443,14 @@ export function ApplyContent() {
                   </p>
                 </>
               )}
-              {step === 3 && (
+              {step === 3 && sending === "sent" && (
+                <div role="status" className="py-2">
+                  <PIcon name="check" className="text-(--status-success)" />
+                  <p className="mt-3 text-xl font-medium">{t("sentTitle")}</p>
+                  <p className="mt-2 text-[15px] leading-[1.6]">{t("sentText")}</p>
+                </div>
+              )}
+              {step === 3 && sending !== "sent" && (
                 <>
                   <dl className="[overflow-wrap:anywhere]">
                     {rows.map(([k, v]) => (
@@ -361,8 +463,39 @@ export function ApplyContent() {
                     ))}
                   </dl>
                   <p className="mt-5 text-[15px] leading-[1.6]">{t("reviewNote")}</p>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
+                  >
+                    <label>
+                      Fax
+                      <input
+                        type="text"
+                        name="fax"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={fax}
+                        onChange={(e) => setFax(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <Turnstile language={lang} onToken={setToken} resetKey={attempts} />
+                  {error && error !== "terms-stale" && (
+                    <p role="alert" className="mt-4 text-sm font-medium text-error">
+                      {tf(`errors.${error}` as never)}
+                    </p>
+                  )}
                   <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <Button asChild size="sm">
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={send}
+                      disabled={sending === "sending" || !terms || (!!TURNSTILE_SITE_KEY && !token)}
+                    >
+                      {sending === "sending" ? tf("sending") : t("sendNow")}
+                      <PIcon name="right" />
+                    </Button>
+                    <Button asChild size="sm" variant="outline">
                       <a href={mailto}>
                         {t("send")}
                         <PIcon name="mail" />
@@ -385,7 +518,7 @@ export function ApplyContent() {
               )}
             </fieldset>
             <div className="mt-[26px] flex items-center justify-between gap-3.5">
-              {step > 0 ? (
+              {step > 0 && sending !== "sent" ? (
                 <Button
                   type="button"
                   variant="link"
@@ -401,7 +534,7 @@ export function ApplyContent() {
                 <span />
               )}
               {step < 3 && (
-                <Button type="submit" size="sm">
+                <Button type="submit" size="sm" disabled={step === 2 && !terms}>
                   {step === 2 ? t("toReview") : t("next")}
                   <PIcon name="right" />
                 </Button>

@@ -28,6 +28,17 @@ for (const [name, value] of Object.entries({ PUBLIC_SITE_URL, PUBLIC_CDN_HOST })
   if (!value)
     throw new Error(`Set ${name}. Locally, copy apps/landing/.env.example to apps/landing/.env.`);
 }
+// The forms post to the app (public/bespoke-leads, public/partner-applications) and read its
+// partner terms from the browser, so the page's connect-src allows the app's origin. Turnstile,
+// when its site key is set, loads a script and a frame from Cloudflare.
+const { PUBLIC_APP_URL, PUBLIC_TURNSTILE_SITE_KEY } = process.env;
+if (!PUBLIC_APP_URL)
+  throw new Error(
+    "Set PUBLIC_APP_URL. Locally, copy apps/landing/.env.example to apps/landing/.env.",
+  );
+const appOrigin = new URL(PUBLIC_APP_URL).origin;
+const turnstileOrigin = PUBLIC_TURNSTILE_SITE_KEY ? ["https://challenges.cloudflare.com"] : [];
+
 const apiHost = new URL(APP_API_URL);
 // IMAGE_ORIGINS is optional: comma-separated origins to allow as well. Locally, the API can link
 // its media on another port than its own, such as http://localhost:3000.
@@ -65,11 +76,13 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        "connect-src 'self'",
+        `connect-src 'self' ${[appOrigin, ...turnstileOrigin].join(" ")}`,
+        ...(turnstileOrigin.length ? [`frame-src ${turnstileOrigin.join(" ")}`] : []),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
+      scriptDirective: { resources: ["'self'", ...turnstileOrigin] },
       // Radix's scroll lock adds this one inline <style> when a dialog opens.
       styleDirective: {
         // React's style props become style attributes.

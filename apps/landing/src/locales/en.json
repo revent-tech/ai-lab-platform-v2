@@ -3727,13 +3727,13 @@
   "partnersApply": {
     "caption": "Application",
     "title": "Become a partner.",
-    "text": "Tell us about your business and clients. Review your details at the end, then send them to our partnerships team by email. They will follow up with the full terms.",
+    "text": "Tell us about your business and clients. Review your details at the end, then send them to our partnerships team. They will follow up with the full terms.",
     "specialist": "Talk to a specialist first",
     "steps": ["Profile", "Referrals", "Terms", "Review"],
     "whoTitle": "Who’s applying?",
     "reachTitle": "How will you reach clients?",
     "reviewTitle": "Review your application",
-    "reviewNote": "Nothing has been sent yet. Choose how to send your details to the partnerships team.",
+    "reviewNote": "Nothing has been sent yet. Send your application to the partnerships team now, or choose another way.",
     "back": "Back",
     "next": "Continue",
     "toReview": "Review",
@@ -3769,12 +3769,12 @@
       "privacy": "What you send here is emailed to the partnerships team and used only to assess your application and talk to you about it. Ask us to delete it at any time.",
       "countryEmpty": "Select a country"
     },
-    "terms": [
-      "Signing up makes you a non-exclusive, terminable referral partner of Revent AI Lab — not a commercial agency, distributorship or franchise. You will represent Revent's offerings accurately, and will not make commitments on Revent's behalf without written authorisation.",
-      "Signing up does not by itself create a binding commercial agreement. One of our partnerships team will contact you with the commercials and the full Partner Program Agreement — your commission rates, payment terms, clawback, confidentiality, IP, tax treatment and governing law — to be signed electronically. That signed document is what is legally binding.",
-      "Once it is signed, your commission structure and the full terms stay available to you, and will appear in the Partner Portal when we launch it.",
-      "Revent processes the details you send here to assess your application, contact you about it and administer the partnership, under the Revent AI Lab privacy policy."
-    ]
+    "sendNow": "Send application",
+    "sentTitle": "Thanks, we’ve got your application.",
+    "sentText": "Our partnerships team will email you with the full terms and the next steps.",
+    "termsLoading": "Loading the terms…",
+    "termsFailed": "We couldn’t load the terms. Check your connection and try again.",
+    "termsRetry": "Try again"
   },
   "partnersEnd": {
     "faq": {
@@ -4039,7 +4039,7 @@
     "copy": "Copy brief",
     "copied": "Copied",
     "copyFailed": "Could not copy. Select the details and copy them yourself.",
-    "reviewNote": "Nothing has been sent yet. Choose how to send your brief to the team.",
+    "reviewNote": "Nothing has been sent yet. Send your brief to the team now, or choose another way.",
     "emailSubject": "Custom agent brief",
     "privacyLink": "Privacy policy",
     "form": {
@@ -4051,7 +4051,10 @@
       "optional": "optional",
       "phoneCountryLabel": "Country dial code",
       "privacy": "What you send is emailed to the custom agents team so we can discuss your project. Ask us to delete it at any time."
-    }
+    },
+    "sendNow": "Send brief",
+    "sentTitle": "Thanks, we’ve got your brief.",
+    "sentText": "The custom agents team will email you soon to arrange the call."
   },
   "customAgentsEnd": {
     "trust": {
@@ -4159,6 +4162,17 @@
       "feature": "New",
       "improvement": "Improved",
       "fix": "Fixed"
+    }
+  },
+  "formsApi": {
+    "sending": "Sending…",
+    "errors": {
+      "invalid": "Some details look wrong. Go back, edit your details and check the email address and phone number.",
+      "captcha": "We couldn’t confirm you’re not a bot. Reload the page and try again.",
+      "rate-limited": "Too many attempts. Wait a few minutes and try again.",
+      "terms-stale": "The terms changed since you opened this page. Read the updated terms and accept them again.",
+      "error": "Something went wrong on our side and nothing was saved. Try again, or send it by email.",
+      "network": "We couldn’t reach the server. Check your connection and try again, or send it by email."
     }
   }
 }

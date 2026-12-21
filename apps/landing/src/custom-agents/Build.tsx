@@ -8,11 +8,29 @@ import { cn } from "@repo/ui/lib/utils";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { PIcon } from "@/components/marketing/icons.tsx";
+import { Turnstile } from "@/components/Turnstile.tsx";
 import { CONTACT_EMAIL } from "@/contact.ts";
 import { localePath } from "@/i18n/index.ts";
+import { TURNSTILE_SITE_KEY } from "@/lib/env.ts";
+import { postForm, type FormError } from "@/lib/forms-api.ts";
 import { anchor, block, split, wrap } from "@/lib/layout.ts";
 import { partnerLists } from "@/partners-data.ts";
 import { quizComplete, STEPS, updateQuiz, useQuiz } from "./store.ts";
+
+/** The quick check stores its option keys; the app's lead form wants these values. */
+const sizeValue: Record<string, string> = { midMarket: "mid-market" };
+const hoursValue: Record<string, string> = {
+  under5: "under-5",
+  h5to20: "5-20",
+  h20to50: "20-50",
+  h50plus: "50-plus",
+};
+const intentValue: Record<string, string> = {
+  seePossible: "see-possible",
+  tryAgent: "try-agent",
+  buildCustom: "build-custom",
+  asap: "asap",
+};
 
 const empty = { name: "", email: "", code: "AE", phone: "", company: "", website: "" };
 
@@ -44,12 +62,19 @@ function Field({
 export function Build() {
   const t = useTranslations("customAgentsBuild");
   const tq = useTranslations("customAgentsQuiz");
+  const tf = useTranslations("formsApi");
   const locale = useLocale() as "en" | "ar";
   const codes = partnerLists[locale].codes;
   const quiz = useQuiz();
   const [d, setD] = useState(empty);
   const [reviewing, setReviewing] = useState(false);
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState<FormError | "">("");
+  const [token, setToken] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  // A honeypot: people never see this field, so a value in it means a script filled the form.
+  const [fax, setFax] = useState("");
   const set = (key: keyof typeof empty, value: string) => setD((p) => ({ ...p, [key]: value }));
   const f = (key: string) => t(`form.${key}` as never) as string;
   const withQuiz = quizComplete(quiz);
@@ -84,7 +109,42 @@ export function Build() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setStatus("");
+    setError("");
     setReviewing(true);
+  };
+  const send = async () => {
+    setSending("sending");
+    setError("");
+    const result = await postForm("bespoke-leads", {
+      source: withQuiz ? "qualifier" : "form",
+      name: d.name.trim(),
+      email: d.email.trim(),
+      phoneCountry: d.code,
+      phoneNational: d.phone.trim(),
+      company: d.company.trim() || undefined,
+      website: d.website.trim() || undefined,
+      locale,
+      fax,
+      captchaToken: token ?? undefined,
+      answers: withQuiz
+        ? {
+            companySize: quiz.size ? (sizeValue[quiz.size] ?? quiz.size) : undefined,
+            areas: quiz.areas.length > 0 ? quiz.areas : undefined,
+            pain: quiz.pain.trim() || undefined,
+            weeklyHours: quiz.hours ? (hoursValue[quiz.hours] ?? quiz.hours) : undefined,
+            intent: quiz.intent ? (intentValue[quiz.intent] ?? quiz.intent) : undefined,
+            notes: quiz.notes.trim() || undefined,
+          }
+        : undefined,
+    });
+    if (result.ok) {
+      setSending("sent");
+      return;
+    }
+    setSending("idle");
+    setError(result.error);
+    // A Turnstile token works once, so the next attempt needs a new one.
+    setAttempts((n) => n + 1);
   };
   const copy = async () => {
     try {
@@ -210,8 +270,14 @@ export function Build() {
                   <PIcon name="right" />
                 </Button>
               </div>
+            ) : sending === "sent" ? (
+              <div role="status" className="py-2">
+                <PIcon name="check" className="text-(--status-success)" />
+                <p className="mt-3 text-xl font-medium">{t("sentTitle")}</p>
+                <p className="mt-2 text-[15px] leading-[1.6]">{t("sentText")}</p>
+              </div>
             ) : (
-              <div>
+              <div className="relative">
                 <dl className="[overflow-wrap:anywhere]">
                   {rows.map(([k, v]) => (
                     <div key={k} className="mt-2.5">
@@ -223,8 +289,39 @@ export function Build() {
                   ))}
                 </dl>
                 <p className="mt-5 text-[15px] leading-[1.6]">{t("reviewNote")}</p>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label>
+                    Fax
+                    <input
+                      type="text"
+                      name="fax"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={fax}
+                      onChange={(e) => setFax(e.target.value)}
+                    />
+                  </label>
+                </div>
+                <Turnstile language={locale} onToken={setToken} resetKey={attempts} />
+                {error && (
+                  <p role="alert" className="mt-4 text-sm font-medium text-error">
+                    {tf(`errors.${error}` as never)}
+                  </p>
+                )}
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <Button asChild size="sm">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={send}
+                    disabled={sending === "sending" || (!!TURNSTILE_SITE_KEY && !token)}
+                  >
+                    {sending === "sending" ? tf("sending") : t("sendNow")}
+                    <PIcon name="right" />
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
                     <a href={mailto}>
                       {t("send")}
                       <PIcon name="mail" />
@@ -247,7 +344,10 @@ export function Build() {
                   type="button"
                   variant="link"
                   className="mt-3 font-semibold"
-                  onClick={() => setReviewing(false)}
+                  onClick={() => {
+                    setError("");
+                    setReviewing(false);
+                  }}
                 >
                   {t("editDetails")}
                 </Button>

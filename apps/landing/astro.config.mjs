@@ -11,20 +11,23 @@ try {
   // No .env file: use the environment as it is.
 }
 
-// Hosts that content from the app API (src/content.config.ts) links images on: the API itself
-// and the app's media CDN. The build downloads and resizes those images.
+// The app API's base URL. The changelog (src/content.config.ts) is read from it, so the site
+// cannot be built or run without it.
 const { APP_API_URL } = process.env;
-const apiHost = APP_API_URL ? new URL(APP_API_URL) : undefined;
-const imageHosts = apiHost
-  ? [
-      {
-        protocol: apiHost.protocol.slice(0, -1),
-        hostname: apiHost.hostname,
-        port: apiHost.port,
-      },
-      { protocol: "https", hostname: "cdn.reventailab.com" },
-    ]
-  : [];
+if (!APP_API_URL) {
+  throw new Error(
+    "Set APP_API_URL to the app's API base URL, such as https://ailab.revent.store/api. " +
+      "Locally, copy apps/landing/.env.example to apps/landing/.env.",
+  );
+}
+
+// Hosts that the API's changelog links images on: the API itself and the app's media CDN. The
+// build downloads and resizes those images.
+const apiHost = new URL(APP_API_URL);
+const imageHosts = [
+  { protocol: apiHost.protocol.slice(0, -1), hostname: apiHost.hostname, port: apiHost.port },
+  { protocol: "https", hostname: "cdn.reventailab.com" },
+];
 
 export default defineConfig({
   site: "https://ailab.revent.store",
@@ -38,9 +41,6 @@ export default defineConfig({
   image: {
     remotePatterns: imageHosts,
   },
-  // Markdown is only the changelog entries, which have no code blocks. Shiki's inline styles
-  // would not work with the CSP below, so highlighting stays off.
-  markdown: { syntaxHighlight: false },
   // Astro hashes its own inline scripts and styles into a policy in each page's <meta>.
   security: {
     csp: {

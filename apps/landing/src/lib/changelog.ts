@@ -1,16 +1,15 @@
-import type { ImageMetadata } from "astro";
 import { agents, tones } from "../data.ts";
 import type { Locale } from "./site.ts";
 
 export type Category = "feature" | "improvement" | "fix";
 
-/** A local image from a Markdown file, or an image URL from the API. */
-export type Media = { src: ImageMetadata | string; alt: string };
+/** An image URL from the API, with its description. */
+export type Media = { src: string; alt: string };
 
 export type ReleaseItem = { title: string; summary: string; category?: Category; image?: Media };
 
-/** A release from either source, in one shape for the page and the teaser. */
-export type Release<E = unknown> = {
+/** A release, in one shape for the page and the teaser. */
+export type Release = {
   /** Release id such as 2026-W46; also the anchor on /changelog. */
   week: string;
   locale: string;
@@ -19,27 +18,11 @@ export type Release<E = unknown> = {
   summary: string;
   agents: readonly string[];
   cover?: Media;
-  /** Changes from the API. Markdown releases have their body in `entry` instead. */
-  items?: ReleaseItem[];
-  /** The Markdown entry, to render its body. */
-  entry?: E;
+  items: ReleaseItem[];
 };
 
-/** A Markdown file from the `changelog` collection. */
-type MarkdownEntry = {
-  id: string;
-  data: {
-    title: string;
-    summary: string;
-    date: string;
-    agents: readonly string[];
-    cover?: ImageMetadata;
-    coverAlt?: string;
-  };
-};
-
-/** A release from the `changelogApi` collection. */
-type ApiEntry = {
+/** A release from the `changelog` collection. */
+type Entry = {
   id: string;
   data: {
     week: string;
@@ -57,30 +40,12 @@ type ApiEntry = {
   };
 };
 
-/** Ids are `<locale>/<week>`; Astro lowercases the Markdown ones. */
-const parse = (id: string) => {
-  const [locale, week] = id.split("/");
-  return { locale: locale!, week: week!.toUpperCase() };
-};
-
-const fromMarkdown = <E extends MarkdownEntry>(entry: E): Release<E> => {
-  const { title, summary, date, agents, cover, coverAlt } = entry.data;
-  return {
-    ...parse(entry.id),
-    date,
-    title,
-    summary,
-    agents,
-    cover: cover && { src: cover, alt: coverAlt! },
-    entry,
-  };
-};
-
-const fromApi = <E>(entry: ApiEntry): Release<E> => {
-  const { publishedOn, title, summary, agents, cover, items } = entry.data;
+const toRelease = ({ id, data }: Entry): Release => {
+  const { week, publishedOn, title, summary, agents, cover, items } = data;
   const media = (m?: { url: string; alt: string }) => m && { src: m.url, alt: m.alt };
   return {
-    ...parse(entry.id),
+    week,
+    locale: id.split("/")[0]!,
     date: publishedOn,
     title,
     summary,
@@ -91,17 +56,11 @@ const fromApi = <E>(entry: ApiEntry): Release<E> => {
 };
 
 /**
- * The releases of one language, newest first: from the API when it is configured, otherwise from
- * the Markdown files. Fails the build when a release exists in only one language, so Arabic
- * cannot fall behind.
+ * The releases of one language, newest first. Fails the build when a release exists in only one
+ * language, so Arabic cannot fall behind.
  */
-export function releasesFor<E extends MarkdownEntry>(
-  sources: { api: ApiEntry[]; markdown: E[] },
-  locale: Locale,
-): Release<E>[] {
-  const all: Release<E>[] = sources.api.length
-    ? sources.api.map((e) => fromApi<E>(e))
-    : sources.markdown.map(fromMarkdown);
+export function releasesFor(entries: Entry[], locale: Locale): Release[] {
+  const all = entries.map(toRelease);
   const weeks = (l: Locale) => new Set(all.filter((r) => r.locale === l).map((r) => r.week));
   const en = weeks("en");
   const ar = weeks("ar");

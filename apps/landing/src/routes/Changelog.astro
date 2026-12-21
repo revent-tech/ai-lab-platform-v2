@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import { Badge } from "@repo/ui/components/badge";
 import { buttonVariants } from "@repo/ui/components/button";
@@ -19,26 +19,19 @@ const { locale } = Astro.props;
 const messages = messagesFor(locale);
 const t = messages.changelog;
 const agentNames = messages.agents as Record<string, { name: string }>;
-const releases = releasesFor(
-  { api: await getCollection("changelogApi"), markdown: await getCollection("changelog") },
-  locale,
-);
-const bodies = await Promise.all(releases.map((r) => (r.entry ? render(r.entry) : undefined)));
+const releases = releasesFor(await getCollection("changelog"), locale);
 const latest = releases[0];
 const path = localePath(locale, "/changelog");
 
-/** Remote images (from the API) are measured at build time; local ones know their size. */
-const imageProps = (src: unknown) => (typeof src === "string" ? { inferSize: true } : {});
 const categoryPill =
   "ms-1 shrink-0 translate-y-[-2px] rounded-full border border-border px-2 py-px text-xs font-medium text-muted-foreground";
 
-/** The changes: one ruled block per `###` heading, images as framed screenshots. */
+/** The changes: one ruled block per item, images as framed screenshots. */
 const prose = [
   "mt-10 border-t border-border",
   "[&_h3]:mt-7 [&_h3]:flex [&_h3]:items-baseline [&_h3]:gap-[11px] [&_h3]:border-t [&_h3]:border-border [&_h3]:pt-7 [&_h3]:text-[21px] [&_h3]:leading-[1.3] [&_h3:first-child]:mt-0 [&_h3:first-child]:border-0",
   "[&_h3]:before:size-[9px] [&_h3]:before:shrink-0 [&_h3]:before:translate-y-[-2px] [&_h3]:before:rounded-[3px] [&_h3]:before:bg-(--color-brand-purple) [&_h3]:before:content-['']",
-  "[&_p]:mt-2.5 [&_p]:ps-5 [&_p]:text-[17px] [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-10 [&_li]:mt-1.5 [&_li]:text-[17px] [&_li]:text-muted-foreground",
-  "[&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_strong]:font-medium [&_strong]:text-foreground",
+  "[&_p]:mt-2.5 [&_p]:ps-5 [&_p]:text-[17px]",
   "[&_img]:mt-5 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-[20px] [&_img]:border [&_img]:border-border [&_img]:bg-card [&_p:has(img)]:ps-0",
 ].join(" ");
 ---
@@ -104,7 +97,6 @@ const prose = [
     <section class={cn(wrap, block)} aria-label={t.eyebrow}>
       <ol>
         {releases.map((r, i) => {
-          const Content = bodies[i]?.Content;
           const { art, tone } = releaseArt(r);
           const cover = r.cover;
           return (
@@ -136,7 +128,7 @@ const prose = [
                   <Image
                     src={cover.src}
                     alt={cover.alt}
-                    {...imageProps(cover.src)}
+                    inferSize
                     widths={[640, 960, 1400]}
                     sizes="(max-width: 900px) 90vw, 900px"
                     class="aspect-[2/1] h-auto w-full rounded-[28px] border border-border bg-card object-cover max-[740px]:rounded-[20px]"
@@ -197,32 +189,28 @@ const prose = [
                 )}
 
                 <div class={prose}>
-                  {Content ? (
-                    <Content />
-                  ) : (
-                    r.items?.map((item) => (
-                      <>
-                        <h3>
-                          <span>{item.title}</span>
-                          {item.category && (
-                            <span class={categoryPill}>{t.category[item.category]}</span>
-                          )}
-                        </h3>
-                        <p>{item.summary}</p>
-                        {item.image && (
-                          <p>
-                            <Image
-                              src={item.image.src}
-                              alt={item.image.alt}
-                              {...imageProps(item.image.src)}
-                              widths={[640, 960, 1400]}
-                              sizes="(max-width: 900px) 90vw, 900px"
-                            />
-                          </p>
+                  {r.items.map((item) => (
+                    <>
+                      <h3>
+                        <span>{item.title}</span>
+                        {item.category && (
+                          <span class={categoryPill}>{t.category[item.category]}</span>
                         )}
-                      </>
-                    ))
-                  )}
+                      </h3>
+                      <p>{item.summary}</p>
+                      {item.image && (
+                        <p>
+                          <Image
+                            src={item.image.src}
+                            alt={item.image.alt}
+                            inferSize
+                            widths={[640, 960, 1400]}
+                            sizes="(max-width: 900px) 90vw, 900px"
+                          />
+                        </p>
+                      )}
+                    </>
+                  ))}
                 </div>
               </article>
             </li>

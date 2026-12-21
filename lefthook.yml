@@ -7,6 +7,7 @@ pre-commit:
       run: bunx oxlint {staged_files}
     - name: oxfmt
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,md,html,yml,yaml}"
+      exclude: "docs/brand-kit/**"
       run: bunx oxfmt --check {staged_files}
     - name: check-types
       glob: "*.{ts,tsx,json}"

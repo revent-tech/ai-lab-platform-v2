@@ -25,6 +25,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 - **CSP comes from Astro.** `security.csp` in `astro.config.mjs` writes a hashed policy into each page, so the nginx header only sets `frame-ancestors`. Do not add `script-src` or `style-src` to the nginx header, and avoid inline scripts (the one blocking script is `public/theme-init.js`).
 - **Lint and format are root-level only**, via oxlint (`.oxlintrc.json`) and oxfmt (`.oxfmtrc.json`) as turbo root tasks (`//#lint`, `//#format`). Do not add ESLint, Prettier, or per-package lint/format scripts.
 - The landing extends `astro/tsconfigs/strict`; Vite apps extend `@repo/typescript-config/vite-react.json`. Each app defines `dev`, `build` and `check-types` scripts.
+- **One component per file, one responsibility per file.** A component lives in its own PascalCase file named after it. State and side effects go in a `use-*.ts` hook, pure mapping (payloads, summaries, data tables) in plain `.ts` files, and a screen is a thin composition of those pieces. A feature with several parts gets a folder (`custom-agents/build/`, `partners/apply/`); pieces shared by several features live in `components/<area>/` (for example `components/form/`) or `lib/`. If a file grows past a screenful of JSX, split it.
 - Use `bun` (not npm/yarn/pnpm). Add dependencies with `bun add` in the target workspace.
 
 ## Styling and brand

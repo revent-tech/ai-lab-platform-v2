@@ -1,0 +1,27 @@
+import { cn } from "@repo/ui/lib/utils";
+import { useTranslations } from "use-intl";
+import type { FormError } from "@/lib/forms-api.ts";
+
+/** Why a send failed, with the visitor's mail app as the way round it. */
+export function SubmitError({
+  error,
+  mailto,
+  mailtoLabel,
+  className,
+}: {
+  error: FormError | "";
+  mailto: string;
+  mailtoLabel: string;
+  className?: string;
+}) {
+  const t = useTranslations("formsApi");
+  if (!error) return null;
+  return (
+    <p role="alert" className={cn("text-sm font-medium text-error", className)}>
+      {t(`errors.${error}` as never)}{" "}
+      <a className="underline underline-offset-[3px]" href={mailto}>
+        {mailtoLabel}
+      </a>
+    </p>
+  );
+}

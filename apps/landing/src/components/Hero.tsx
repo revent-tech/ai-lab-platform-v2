@@ -5,7 +5,8 @@ import { Button } from "@repo/ui/components/button";
 import { APP_URL, agentArt, agents, featuredAgents, tones } from "../data";
 import { guideHref } from "../lib/guides";
 import { buttonRow, gradientText } from "../lib/layout";
-import { Icon, Svg } from "./Icon";
+import { Icon } from "./Icon";
+import { Svg } from "./icon/Svg.tsx";
 
 const COUNT = featuredAgents.length;
 

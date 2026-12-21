@@ -3727,20 +3727,14 @@
   "partnersApply": {
     "caption": "Application",
     "title": "Become a partner.",
-    "text": "Tell us about your business and clients. Review your details at the end, then send them to our partnerships team by email. They will follow up with the full terms.",
+    "text": "Tell us about your business and clients, then send it to our partnerships team. They will follow up with the full terms.",
     "specialist": "Talk to a specialist first",
-    "steps": ["Profile", "Referrals", "Terms", "Review"],
+    "steps": ["Profile", "Referrals", "Terms"],
     "whoTitle": "Who’s applying?",
     "reachTitle": "How will you reach clients?",
-    "reviewTitle": "Review your application",
-    "reviewNote": "Nothing has been sent yet. Choose how to send your details to the partnerships team.",
     "back": "Back",
     "next": "Continue",
-    "toReview": "Review",
     "send": "Send by email",
-    "copy": "Copy details",
-    "copied": "Copied",
-    "copyFailed": "Could not copy. Select the details and copy them yourself.",
     "emailSubject": "Partner program application",
     "privacyLink": "Privacy policy",
     "stepOf": "Step {step} of {total}",
@@ -3769,12 +3763,12 @@
       "privacy": "What you send here is emailed to the partnerships team and used only to assess your application and talk to you about it. Ask us to delete it at any time.",
       "countryEmpty": "Select a country"
     },
-    "terms": [
-      "Signing up makes you a non-exclusive, terminable referral partner of Revent AI Lab — not a commercial agency, distributorship or franchise. You will represent Revent's offerings accurately, and will not make commitments on Revent's behalf without written authorisation.",
-      "Signing up does not by itself create a binding commercial agreement. One of our partnerships team will contact you with the commercials and the full Partner Program Agreement — your commission rates, payment terms, clawback, confidentiality, IP, tax treatment and governing law — to be signed electronically. That signed document is what is legally binding.",
-      "Once it is signed, your commission structure and the full terms stay available to you, and will appear in the Partner Portal when we launch it.",
-      "Revent processes the details you send here to assess your application, contact you about it and administer the partnership, under the Revent AI Lab privacy policy."
-    ]
+    "sendNow": "Send application",
+    "sentText": "We are sending a copy of the terms you accepted to your inbox. One of our partnerships team will be in touch with the commercials and the Partner Program Agreement, or start the conversation now.",
+    "termsLoading": "Loading the terms…",
+    "termsFailed": "We couldn’t load the terms. Check your connection and try again.",
+    "termsRetry": "Try again",
+    "sentTitle": "Welcome aboard, {name}."
   },
   "partnersEnd": {
     "faq": {
@@ -4033,13 +4027,7 @@
     "formTitle": "Your details",
     "quizNote": "Workflow answers included",
     "edit": "Edit",
-    "editDetails": "Edit details",
-    "review": "Review brief",
     "send": "Send by email",
-    "copy": "Copy brief",
-    "copied": "Copied",
-    "copyFailed": "Could not copy. Select the details and copy them yourself.",
-    "reviewNote": "Nothing has been sent yet. Choose how to send your brief to the team.",
     "emailSubject": "Custom agent brief",
     "privacyLink": "Privacy policy",
     "form": {
@@ -4051,7 +4039,9 @@
       "optional": "optional",
       "phoneCountryLabel": "Country dial code",
       "privacy": "What you send is emailed to the custom agents team so we can discuss your project. Ask us to delete it at any time."
-    }
+    },
+    "sendNow": "Send brief",
+    "sentText": "The next step is yours: pick a slot in the calendar, or say hello on WhatsApp."
   },
   "customAgentsEnd": {
     "trust": {
@@ -4159,6 +4149,33 @@
       "feature": "New",
       "improvement": "Improved",
       "fix": "Fixed"
+    }
+  },
+  "formsApi": {
+    "sending": "Sending…",
+    "errors": {
+      "invalid": "Some details look wrong. Go back, edit your details and check the email address and phone number.",
+      "captcha": "We couldn’t confirm you’re not a bot. Reload the page and try again.",
+      "rate-limited": "Too many attempts. Wait a few minutes and try again.",
+      "terms-stale": "The terms changed since you opened this page. Read the updated terms and accept them again.",
+      "error": "Something went wrong on our side and nothing was saved. Try again, or send it by email.",
+      "network": "We couldn’t reach the server. Check your connection and try again, or send it by email."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address, like name@company.com.",
+      "phoneDigits": "Enter a phone number of 4 to 14 digits, without the country code.",
+      "phoneCountry": "That number starts with a different country code. Pick that country, or remove the code.",
+      "url": "Enter a full web address, starting with https://",
+      "tooLong": "Use {max} characters or fewer.",
+      "country": "Select a country.",
+      "terms": "Accept the terms to continue."
+    },
+    "success": {
+      "title": "Thanks, {name}. The team has it.",
+      "replyTo": "We’ll reply to",
+      "book": "Book a slot with Divya",
+      "whatsapp": "WhatsApp Divya"
     }
   }
 }

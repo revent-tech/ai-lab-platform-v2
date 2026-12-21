@@ -1,5 +1,5 @@
 /* Revent form controls. Use on a container or on a form. */
-.rf{--ink:#161837;--paper:#fff;--muted:#494e6e;--edge:#7c819b;--soft:#eef0f7;--action:#263b8c;--on:white;--focus:#263b8c;--error:#b42318;--ok:#17662c;font:400 16px/1.5 "DM Sans",Arial,sans-serif;color:var(--ink);display:grid;gap:18px;min-width:0;width:100%;text-align:start}
+.rf{--ink:#161837;--paper:#fff;--muted:#494e6e;--edge:#7c819b;--soft:#eef0f7;--action:#263b8c;--on:white;--focus:#263b8c;--ring:var(--color-brand-blue,#5986d8);--error:#b42318;--ok:#17662c;font:400 16px/1.5 "DM Sans",Arial,sans-serif;color:var(--ink);display:grid;gap:18px;min-width:0;width:100%;text-align:start}
 .rf[data-theme=dark]{--ink:#f5f6fa;--paper:#101228;--soft:#1e2144;--muted:#b8bcd0;--action:#eef0f7;--on:#101228;--focus:#53bef6;--error:#ffaca6;--ok:#89e993;color-scheme:dark}
 .rf:lang(ar){font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.65}
 .rf,.rf *{box-sizing:border-box}
@@ -7,8 +7,7 @@
 .rf :is(input:not([type=radio],[type=checkbox]),select,textarea){display:block;width:100%;min-height:47px;padding:10px 13px;border:1px solid var(--edge);background:var(--paper);border-radius:11px;transition:box-shadow .16s,border-color .16s}
 .rf :is(input,textarea)::placeholder{color:var(--muted);opacity:.83}
 .rf :is(input,textarea,select):hover:enabled{border-color:var(--ink)}
-.rf :is(input,textarea,select,button):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.rf :is(input,textarea,select):focus{border-color:var(--focus);box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 13%,transparent)}
+.rf :is(input,textarea,select,button):focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 50%,transparent)}
 .rf label,.rf legend{font-weight:600;font-size:15px}
 .rf fieldset{margin:0;border:0;padding:0;min-width:0}
 .rf legend{padding:0;margin-bottom:8px}

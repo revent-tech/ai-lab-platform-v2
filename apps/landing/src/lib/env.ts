@@ -16,3 +16,11 @@ export const SITE_URL = required("PUBLIC_SITE_URL", import.meta.env.PUBLIC_SITE_
 
 /** Set `PUBLIC_NOINDEX=true` on staging: pages get a noindex tag and robots.txt disallows all. */
 export const NOINDEX = import.meta.env.PUBLIC_NOINDEX === "true";
+
+/**
+ * Cloudflare Turnstile site key, the same one the app uses (its NEXT_PUBLIC_TURNSTILE_SITE_KEY).
+ * Optional: unset, the forms render no widget and send no token, which only works against an app
+ * that has no Turnstile secret (local development).
+ */
+export const TURNSTILE_SITE_KEY: string | undefined =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined;

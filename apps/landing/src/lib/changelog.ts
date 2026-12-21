@@ -1,47 +1,123 @@
+import type { ImageMetadata } from "astro";
 import { agents, tones } from "../data.ts";
 import type { Locale } from "./site.ts";
 
-/** The shape of a changelog collection entry that this module reads. */
-export type ChangelogEntry = {
-  id: string;
-  data: { title: string; summary: string; date: string; agents: readonly string[] };
-};
+export type Category = "feature" | "improvement" | "fix";
 
-export type Release<E extends ChangelogEntry = ChangelogEntry> = E["data"] & {
+/** A local image from a Markdown file, or an image URL from the API. */
+export type Media = { src: ImageMetadata | string; alt: string };
+
+export type ReleaseItem = { title: string; summary: string; category?: Category; image?: Media };
+
+/** A release from either source, in one shape for the page and the teaser. */
+export type Release<E = unknown> = {
   /** Release id such as 2026-W46; also the anchor on /changelog. */
   week: string;
-  entry: E;
+  locale: string;
+  date: string;
+  title: string;
+  summary: string;
+  agents: readonly string[];
+  cover?: Media;
+  /** Changes from the API. Markdown releases have their body in `entry` instead. */
+  items?: ReleaseItem[];
+  /** The Markdown entry, to render its body. */
+  entry?: E;
 };
 
-/** What the home page teaser needs from a release. */
-export type TeaserRelease = { week: string; date: string; title: string; summary: string };
+/** A Markdown file from the `changelog` collection. */
+type MarkdownEntry = {
+  id: string;
+  data: {
+    title: string;
+    summary: string;
+    date: string;
+    agents: readonly string[];
+    cover?: ImageMetadata;
+    coverAlt?: string;
+  };
+};
 
-/** Entry ids look like `en/2026-w46`: Astro lowercases them. */
+/** A release from the `changelogApi` collection. */
+type ApiEntry = {
+  id: string;
+  data: {
+    week: string;
+    publishedOn: string;
+    title: string;
+    summary: string;
+    agents: readonly string[];
+    cover?: { url: string; alt: string };
+    items: {
+      title: string;
+      summary: string;
+      category?: Category;
+      image?: { url: string; alt: string };
+    }[];
+  };
+};
+
+/** Ids are `<locale>/<week>`; Astro lowercases the Markdown ones. */
 const parse = (id: string) => {
   const [locale, week] = id.split("/");
-  return { locale, week: week!.toUpperCase() };
+  return { locale: locale!, week: week!.toUpperCase() };
+};
+
+const fromMarkdown = <E extends MarkdownEntry>(entry: E): Release<E> => {
+  const { title, summary, date, agents, cover, coverAlt } = entry.data;
+  return {
+    ...parse(entry.id),
+    date,
+    title,
+    summary,
+    agents,
+    cover: cover && { src: cover, alt: coverAlt! },
+    entry,
+  };
+};
+
+const fromApi = <E>(entry: ApiEntry): Release<E> => {
+  const { publishedOn, title, summary, agents, cover, items } = entry.data;
+  const media = (m?: { url: string; alt: string }) => m && { src: m.url, alt: m.alt };
+  return {
+    ...parse(entry.id),
+    date: publishedOn,
+    title,
+    summary,
+    agents,
+    cover: media(cover),
+    items: items.map((i) => ({ ...i, image: media(i.image) })),
+  };
 };
 
 /**
- * The releases of one language, newest first. Fails the build when a release exists in only one
- * language, so Arabic cannot fall behind.
+ * The releases of one language, newest first: from the API when it is configured, otherwise from
+ * the Markdown files. Fails the build when a release exists in only one language, so Arabic
+ * cannot fall behind.
  */
-export function releasesFor<E extends ChangelogEntry>(entries: E[], locale: Locale): Release<E>[] {
-  const weeks = (l: Locale) =>
-    new Set(entries.filter((e) => parse(e.id).locale === l).map((e) => parse(e.id).week));
+export function releasesFor<E extends MarkdownEntry>(
+  sources: { api: ApiEntry[]; markdown: E[] },
+  locale: Locale,
+): Release<E>[] {
+  const all: Release<E>[] = sources.api.length
+    ? sources.api.map((e) => fromApi<E>(e))
+    : sources.markdown.map(fromMarkdown);
+  const weeks = (l: Locale) => new Set(all.filter((r) => r.locale === l).map((r) => r.week));
   const en = weeks("en");
   const ar = weeks("ar");
   const missing = [
-    ...[...en].filter((w) => !ar.has(w)).map((w) => `${w} has no Arabic file`),
-    ...[...ar].filter((w) => !en.has(w)).map((w) => `${w} has no English file`),
+    ...[...en].filter((w) => !ar.has(w)).map((w) => `${w} has no Arabic version`),
+    ...[...ar].filter((w) => !en.has(w)).map((w) => `${w} has no English version`),
   ];
-  if (missing.length) throw new Error(`Changelog files are out of step: ${missing.join("; ")}`);
+  if (missing.length) throw new Error(`Changelog languages are out of step: ${missing.join("; ")}`);
 
-  return entries
-    .filter((e) => parse(e.id).locale === locale)
-    .map((entry) => ({ ...entry.data, week: parse(entry.id).week, entry }))
+  return all
+    .filter((r) => r.locale === locale)
     .sort((a, b) => b.date.localeCompare(a.date) || b.week.localeCompare(a.week));
 }
+
+/** What the home page teaser needs from a release. */
+export type TeaserRelease = { week: string; date: string; title: string; summary: string };
 
 export const teaser = ({ week, date, title, summary }: Release): TeaserRelease => ({
   week,

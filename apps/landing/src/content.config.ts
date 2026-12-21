@@ -37,4 +37,63 @@ const changelog = defineCollection({
       }),
 });
 
-export const collections = { changelog };
+/**
+ * Base URL of the app's API, such as https://ailab.revent.store/api. Set it in the environment or
+ * in apps/landing/.env (astro.config.mjs loads that file). Unset, content from the API is empty.
+ */
+const { APP_API_URL } = process.env;
+
+/** URL of an app API endpoint, such as `public/changelog`, with its query parameters. */
+const appApi = (path: string, params: Record<string, string> = {}) => {
+  const url = new URL(path.replace(/^\//, ""), APP_API_URL!.replace(/\/?$/, "/"));
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  return url;
+};
+
+const media = z.object({ url: z.string().url(), alt: z.string().min(1) });
+
+/**
+ * Releases from the app's changelog API, fetched once per language at build time. Ids are
+ * `<locale>/<week>`, like the Markdown files. Empty when APP_API_URL is unset, and the
+ * pages then use the Markdown files instead. A failing API fails the build rather than ship an
+ * old list.
+ */
+const changelogApi = defineCollection({
+  loader: async () => {
+    if (!APP_API_URL) return [];
+    const fetchLocale = async (locale: "en" | "ar") => {
+      const url = appApi("public/changelog", { locale });
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
+      const { releases } = (await res.json()) as { releases: { week: string }[] };
+      return releases.map((r) => ({ ...r, id: `${locale}/${r.week}` }));
+    };
+    return (await Promise.all([fetchLocale("en"), fetchLocale("ar")])).flat();
+  },
+  schema: z.object({
+    week: z.string().regex(/^\d{4}-W\d{2}$/),
+    publishedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    title: z.string(),
+    summary: z.string(),
+    cover: media.optional(),
+    // Slugs the landing does not know are dropped rather than failing the build.
+    agents: z
+      .array(z.string())
+      .default([])
+      .transform((slugs) =>
+        slugs.filter((s): s is AgentSlug => agentSlugs.includes(s as AgentSlug)),
+      ),
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          summary: z.string(),
+          category: z.enum(["feature", "improvement", "fix"]).optional(),
+          image: media.optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { changelog, changelogApi };

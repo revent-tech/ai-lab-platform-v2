@@ -3,6 +3,19 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
 
+// Astro runs under Node, which does not read .env by itself. Values already in the environment
+// win, so a deploy's build arguments override the file.
+try {
+  process.loadEnvFile();
+} catch {
+  // No .env file: use the environment as it is.
+}
+
+// The app API's host. Content from the API (src/content.config.ts) links images there, which
+// the build downloads and resizes.
+const { APP_API_URL } = process.env;
+const apiHost = APP_API_URL ? new URL(APP_API_URL) : undefined;
+
 export default defineConfig({
   site: "https://ailab.revent.store",
   integrations: [react()],
@@ -12,6 +25,17 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: "never" },
+  image: {
+    remotePatterns: apiHost
+      ? [
+          {
+            protocol: apiHost.protocol.slice(0, -1),
+            hostname: apiHost.hostname,
+            port: apiHost.port,
+          },
+        ]
+      : [],
+  },
   // Markdown is only the changelog entries, which have no code blocks. Shiki's inline styles
   // would not work with the CSP below, so highlighting stays off.
   markdown: { syntaxHighlight: false },

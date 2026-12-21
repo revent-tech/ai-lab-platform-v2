@@ -17,7 +17,10 @@ interface Props {
 const { locale } = Astro.props;
 const path = localePath(locale, "/");
 const common = { locale, path };
-const latest = releasesFor(await getCollection("changelog"), locale)
+const latest = releasesFor(
+  { api: await getCollection("changelogApi"), markdown: await getCollection("changelog") },
+  locale,
+)
   .slice(0, 4)
   .map(teaser);
 const s = (name: string) => ({ name, locale, path }) as never;

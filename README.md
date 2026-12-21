@@ -82,6 +82,7 @@ The landing is deployed on [Dokploy](https://dokploy.com/) as the **Landing** ap
 - **Source:** GitHub `revent-tech/ai-lab-platform-v2`, branch `main`.
 - **Build:** Dockerfile `apps/landing/Dockerfile`, build context `/` (the repo root). It builds the static site with Bun and serves `dist/` with nginx on port 80. Nginx only sets `frame-ancestors`; the rest of the CSP comes from Astro.
 - **Auto deploy:** off. Pushing to `main` does not deploy; deploy by hand (see below).
+- **Changelog:** set the build argument `APP_API_URL` to the app's API base, `https://ailab.revent.store/api`, and the build reads `/changelog` and the home page's updates from its `public/changelog` endpoint, in English and Arabic, and copies their images into the site. Without it, the Markdown files in `apps/landing/src/content/changelog/` are used. The page changes only when the landing is rebuilt, so deploy after publishing a new edition. Locally, copy `apps/landing/.env.example` to `apps/landing/.env`.
 - **Live site:** <https://ailab.revent.store>
 
 To build and run the image locally:

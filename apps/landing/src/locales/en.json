@@ -4154,6 +4154,11 @@
     "updated": "Updated every week. Latest release {date}.",
     "week": "Week {n}",
     "newest": "Latest",
-    "inRelease": "Agents in this release"
+    "inRelease": "Agents in this release",
+    "category": {
+      "feature": "New",
+      "improvement": "Improved",
+      "fix": "Fixed"
+    }
   }
 }

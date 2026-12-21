@@ -52,11 +52,34 @@ const appApi = (path: string, params: Record<string, string> = {}) => {
 
 const media = z.object({ url: z.string().url(), alt: z.string().min(1) });
 
+type ApiMedia = { url: string; alt: string };
+type ApiRelease = { week: string; cover?: ApiMedia; items?: { image?: ApiMedia }[] };
+
+/** Whether a URL serves an image; checked once per URL. */
+const imageChecks = new Map<string, Promise<boolean>>();
+const isImage = (url: string) => {
+  let check = imageChecks.get(url);
+  if (!check) {
+    check = fetch(url, { method: "HEAD" })
+      .then((res) => res.ok && (res.headers.get("content-type") ?? "").startsWith("image/"))
+      .catch(() => false);
+    imageChecks.set(url, check);
+  }
+  return check;
+};
+
+/** The media if its image loads; otherwise undefined, with a build warning. */
+const keepIfLoads = async (m: ApiMedia | undefined) => {
+  if (!m || (await isImage(m.url))) return m;
+  console.warn(`Changelog API: skipping image that does not load: ${m.url}`);
+  return undefined;
+};
+
 /**
  * Releases from the app's changelog API, fetched once per language at build time. Ids are
  * `<locale>/<week>`, like the Markdown files. Empty when APP_API_URL is unset, and the
  * pages then use the Markdown files instead. A failing API fails the build rather than ship an
- * old list.
+ * old list, but an image that does not load is left out with a warning.
  */
 const changelogApi = defineCollection({
   loader: async () => {
@@ -65,8 +88,20 @@ const changelogApi = defineCollection({
       const url = appApi("public/changelog", { locale });
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
-      const { releases } = (await res.json()) as { releases: { week: string }[] };
-      return releases.map((r) => ({ ...r, id: `${locale}/${r.week}` }));
+      const { releases } = (await res.json()) as { releases: ApiRelease[] };
+      return Promise.all(
+        releases.map(async (r) => ({
+          ...r,
+          id: `${locale}/${r.week}`,
+          cover: await keepIfLoads(r.cover),
+          items: await Promise.all(
+            (r.items ?? []).map(async (item) => ({
+              ...item,
+              image: await keepIfLoads(item.image),
+            })),
+          ),
+        })),
+      );
     };
     return (await Promise.all([fetchLocale("en"), fetchLocale("ar")])).flat();
   },

@@ -125,7 +125,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
         {stats.map(([value, key]) => (
           <div
             key={key}
-            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-medium tracking-[-0.035em] not-first:border-s not-first:border-border max-[520px]:nth-3:border-0"
+            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-[650] tracking-[-0.035em] not-first:border-s not-first:border-border max-[520px]:nth-3:border-0"
           >
             {value}
             <small className={cn(caption, "pt-2.5 text-base max-[780px]:text-[13px]")}>

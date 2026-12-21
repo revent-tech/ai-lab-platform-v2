@@ -8,14 +8,14 @@ Do not edit files under `v2.2/`. For a new edition, add `v3.x/` beside it and up
 
 ## What the repo does differently (checked against v2.2)
 
-Same as the kit: all colour primitives, the dark and light semantic tokens, the brand gradient, radii, the 14 agents (slugs and department assignments), Roboto 400/500/700 and IBM Plex Sans Arabic 400/500/700 web fonts (byte-identical).
+Same as the kit: all colour primitives, the dark and light semantic tokens, the brand gradient, radii, the 14 agents (slugs and department assignments), the kit's variable Manrope and DM Sans (Latin) and IBM Plex Sans Arabic 400/500/600/700, all from the kit's font files.
 
 | Area | Kit v2.2 | Repo | Action |
 | --- | --- | --- | --- |
-| Logos (`revent-lab-logo*.svg`) | viewBox 1152.17 wide, ~1 KB smaller | viewBox 1119.89 wide | The wordmark was revised. Re-copy from `Identity/`. |
-| Favicon | `Identity/revent-mark.svg` | `public/favicon.svg` differs | Re-copy the mark. |
-| `brand-tokens.css` | Kit ships only `Source/palette.css` (primitives + gradient) and `Source/brand-tokens.json` (semantic tokens) | Vendored file comes from an older generator and adds fonts (Inter, Aeonik, Space Grotesk, Anton, Readex), `--gradient-brand`, semantic variables | Values match the JSON. The font stacks do not exist in the kit. Decide whether to regenerate from the JSON. |
-| Campaign type | Manrope (headlines), DM Sans (body), Inter (captions), Roboto (corporate) | Roboto everywhere | Kit scopes Manrope and DM Sans to campaign graphics. The landing's Roboto-only choice is consistent with "corporate materials". |
+| Logos (`revent-lab-logo*.svg`) | Only the word "lab" was redrawn (wider, lighter); the mark and "revent" are unchanged | Updated to v2.2 | Done. Videos, posters and PDFs with the old "lab" can stay. |
+| Favicon | `Identity/revent-mark.svg` | Updated; also used as the header mark below 560px | Done. |
+| `brand-tokens.css` | Kit ships only `Source/palette.css` (primitives + gradient) and `Source/brand-tokens.json` (semantic tokens) | Vendored file comes from an older generator and adds fonts (Inter, Aeonik, Space Grotesk, Anton, Readex), `--gradient-brand`, semantic variables | Values match the JSON. The extra font stacks do not exist in the kit and are unused. Update values from the JSON when the kit changes. |
+| Type | Manrope (headlines), DM Sans (body), Inter (captions), Roboto (corporate) | Manrope and DM Sans, as in the kit's own web components | Done. Roboto and Inter are not used. |
 | Component library | `Components/brand.css`, `UI/` (16 interactive examples), `Forms/` | Own shadcn-style components in `packages/ui` | Use as design reference for the product app. Not imported. |
 | Marketing copy | `Marketing/Copy bank.txt`, `Post planner.csv`, `Email template.html` | Landing copy lives in `src/locales/*.json` | Cross-check wording when editing copy. |
 | Logo lockups, avatars | `Identity/` PNG and SVG lockups, avatars | Only the two SVG logos and the favicon | Available when needed. |

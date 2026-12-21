@@ -144,7 +144,7 @@ export function Hero({ paused, onTogglePaused }: Props) {
                 srcSet={`${agentArt(a.slug, 320)} 320w, ${agentArt(a.slug)} 640w`}
                 sizes="(max-width: 950px) 40vw, 20vw"
               />
-              <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-medium tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">
+              <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-[650] tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">
                 {tAgents(`${a.slug}.name`)}
               </strong>
             </a>

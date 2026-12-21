@@ -27,7 +27,7 @@ export function How() {
           {steps.map((s, i) => (
             <button
               key={s}
-              className="group block w-full border-t border-border py-[21px] text-start text-[21px] font-medium tracking-[-0.01em]"
+              className="group block w-full border-t border-border py-[21px] text-start text-[21px] font-medium tracking-[-0.02em]"
               aria-pressed={i === step}
               onClick={() => setStep(i)}
             >
@@ -36,7 +36,7 @@ export function How() {
               </span>
               {t(`steps.${s}.title`)}
               <p
-                className="mt-[9px] ms-[35px] text-base font-normal tracking-[-0.01em]"
+                className="mt-[9px] ms-[35px] text-base font-normal tracking-[-0.02em]"
                 hidden={i !== step}
               >
                 {t(`steps.${s}.copy`)}

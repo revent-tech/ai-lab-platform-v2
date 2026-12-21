@@ -55,7 +55,7 @@ const art =
   "pointer-events-none absolute end-[7%] top-[23px] w-[23%] max-w-[94px] animate-float drop-shadow-[0_10px_8px_color-mix(in_srgb,var(--color-navy-850)_12%,transparent)] max-[1100px]:w-[21%] max-[900px]:w-[26%] max-[540px]:max-w-[82px]";
 const planName = "mt-[3px] mb-2 text-[31px] leading-[1.2] tracking-[-0.03em]";
 const dealPill =
-  "rounded-[30px] bg-secondary px-[9px] py-1 text-xs leading-[1.4] font-semibold tracking-[-0.01em] text-(--color-brand-indigo) dark:text-(--color-accent-sky)";
+  "rounded-[30px] bg-secondary px-[9px] py-1 text-xs leading-[1.4] font-semibold tracking-[-0.02em] text-(--color-brand-indigo) dark:text-(--color-accent-sky)";
 const planButton =
   "my-[25px] h-[49px] w-full text-base max-[1100px]:px-3 max-[560px]:h-[49px] max-[540px]:my-5";
 const features =

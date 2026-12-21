@@ -79,14 +79,14 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
               <div className="my-[15px] flex items-stretch gap-2.5">
                 <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,var(--color-brand-purple)_12%,var(--surface-base))] p-3">
                   <small className={caption}>{t("mock.attention")}</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.02em] max-[520px]:text-[15px]">
                     {t("mock.drafts")}
                   </strong>
                   <small className={caption}>{tAgents("growth-officer.name")}</small>
                 </div>
                 <div className="flex-1 rounded-xl bg-muted p-3">
                   <small className={caption}>{t("mock.installed")}</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.02em] max-[520px]:text-[15px]">
                     8
                   </strong>
                 </div>

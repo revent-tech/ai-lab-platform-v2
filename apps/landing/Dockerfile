@@ -23,6 +23,16 @@ COPY apps/landing apps/landing
 # read from it at build time.
 ARG APP_API_URL
 ENV APP_API_URL=$APP_API_URL
+# Per-environment URLs, all required and inlined at build time, so build once per environment:
+# PUBLIC_APP_URL: origin of the product app (https://ailab.revent.store, or the staging app).
+# PUBLIC_SITE_URL: origin of this site, for canonical links, the sitemap and robots.txt.
+# PUBLIC_CDN_HOST: hostname of the media CDN that the changelog's images are served from.
+ARG PUBLIC_APP_URL
+ARG PUBLIC_SITE_URL
+# PUBLIC_NOINDEX: optional, "true" on staging to block search engines.
+ARG PUBLIC_CDN_HOST
+ARG PUBLIC_NOINDEX
+ENV PUBLIC_APP_URL=$PUBLIC_APP_URL PUBLIC_SITE_URL=$PUBLIC_SITE_URL PUBLIC_CDN_HOST=$PUBLIC_CDN_HOST PUBLIC_NOINDEX=$PUBLIC_NOINDEX
 RUN bun run --cwd apps/landing build
 
 FROM nginx:1.27-alpine

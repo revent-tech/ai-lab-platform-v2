@@ -1,3 +1,5 @@
+import { APP_URL } from "@/lib/env.ts";
+
 /** Logos, press, recognition and proposal previews of the custom agents page. Their text is in the locale files. */
 export const FEATURED_BRANDS = [1, 3, 19, 5, 6, 8];
 
@@ -97,105 +99,105 @@ export const proposals: { company: string; img: string; link: string }[][] = [
     {
       company: "Shipa Freight",
       img: "/media/custom-agents/proposals/shipa.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/shipa",
+      link: `${APP_URL}/api/request-access/preview/shipa`,
     },
     {
       company: "Air & Sea Logistics",
       img: "/media/custom-agents/proposals/air-sea.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/air-sea",
+      link: `${APP_URL}/api/request-access/preview/air-sea`,
     },
     {
       company: "BGL Cargo Express",
       img: "/media/custom-agents/proposals/bgl-cargo.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/bgl-cargo",
+      link: `${APP_URL}/api/request-access/preview/bgl-cargo`,
     },
     {
       company: "HastenWay Shipping",
       img: "/media/custom-agents/proposals/hastenway.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/hastenway",
+      link: `${APP_URL}/api/request-access/preview/hastenway`,
     },
   ],
   [
     {
       company: "GDM Interiors",
       img: "/media/custom-agents/proposals/gdm-interiors.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/gdm-interiors",
+      link: `${APP_URL}/api/request-access/preview/gdm-interiors`,
     },
     {
       company: "Milestone Dubai",
       img: "/media/custom-agents/proposals/milestone.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/milestone",
+      link: `${APP_URL}/api/request-access/preview/milestone`,
     },
   ],
   [
     {
       company: "Telal Engineering",
       img: "/media/custom-agents/proposals/telal.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/telal",
+      link: `${APP_URL}/api/request-access/preview/telal`,
     },
     {
       company: "Contractors Direct",
       img: "/media/custom-agents/proposals/contractors-direct.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/contractors-direct",
+      link: `${APP_URL}/api/request-access/preview/contractors-direct`,
     },
   ],
   [
     {
       company: "Spectacular Exhibitions",
       img: "/media/custom-agents/proposals/spectacular.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/spectacular",
+      link: `${APP_URL}/api/request-access/preview/spectacular`,
     },
     {
       company: "Simple Solutions Exhibition",
       img: "/media/custom-agents/proposals/simple-solutions.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/simple-solutions",
+      link: `${APP_URL}/api/request-access/preview/simple-solutions`,
     },
   ],
   [
     {
       company: "Charterhouse Middle East",
       img: "/media/custom-agents/proposals/charterhouse.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/charterhouse",
+      link: `${APP_URL}/api/request-access/preview/charterhouse`,
     },
     {
       company: "Hire Rightt",
       img: "/media/custom-agents/proposals/hire-rightt.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/hire-rightt",
+      link: `${APP_URL}/api/request-access/preview/hire-rightt`,
     },
   ],
   [
     {
       company: "Nejoum Al Jazeera",
       img: "/media/custom-agents/proposals/nejoum.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/nejoum",
+      link: `${APP_URL}/api/request-access/preview/nejoum`,
     },
   ],
   [
     {
       company: "Al Rais Travel & Shipping",
       img: "/media/custom-agents/proposals/al-rais.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/al-rais",
+      link: `${APP_URL}/api/request-access/preview/al-rais`,
     },
   ],
   [
     {
       company: "Muller & Phipps Middle East",
       img: "/media/custom-agents/proposals/muller-phipps.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/muller-phipps",
+      link: `${APP_URL}/api/request-access/preview/muller-phipps`,
     },
   ],
   [
     {
       company: "Auremin",
       img: "/media/custom-agents/proposals/auremin.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/auremin",
+      link: `${APP_URL}/api/request-access/preview/auremin`,
     },
   ],
   [
     {
       company: "OP3 Global",
       img: "/media/custom-agents/proposals/op3.webp",
-      link: "https://ailab.revent.store/api/request-access/preview/op3",
+      link: `${APP_URL}/api/request-access/preview/op3`,
     },
   ],
 ];

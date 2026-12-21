@@ -2,7 +2,9 @@ import ar from "@/locales/ar.json";
 import en from "@/locales/en.json";
 import { guides } from "@/data.ts";
 
-export const SITE_URL = "https://ailab.revent.store";
+import { NOINDEX, SITE_URL } from "./env.ts";
+
+export { SITE_URL, NOINDEX };
 export const LOCALES = ["en", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
 

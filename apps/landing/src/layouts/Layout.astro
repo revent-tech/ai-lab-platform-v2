@@ -5,6 +5,7 @@ import {
   PAGES,
   PRELOADED_FONTS,
   SITE_URL,
+  NOINDEX,
   localePath,
   pageMeta,
   structuredData,
@@ -43,7 +44,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": data
     {PRELOADED_FONTS[locale].map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="" />
     ))}
-    {notFound && <meta name="robots" content="noindex" />}
+    {(notFound || NOINDEX) && <meta name="robots" content="noindex" />}
     {!notFound && (
       <>
         <link rel="canonical" href={SITE_URL + localePath(locale, path)} />

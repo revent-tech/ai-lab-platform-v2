@@ -83,6 +83,7 @@ The landing is deployed on [Dokploy](https://dokploy.com/) as the **Landing** ap
 - **Build:** Dockerfile `apps/landing/Dockerfile`, build context `/` (the repo root). It builds the static site with Bun and serves `dist/` with nginx on port 80. Nginx only sets `frame-ancestors`; the rest of the CSP comes from Astro.
 - **Auto deploy:** off. Pushing to `main` does not deploy; deploy by hand (see below).
 - **Changelog:** the build argument `APP_API_URL` is required: set it to the app's API base, `https://ailab.revent.store/api`. The build reads `/changelog` and the home page's updates from its `public/changelog` endpoint, in English and Arabic, and copies their images into the site; without it, the build stops. The page changes only when the landing is rebuilt, so deploy after publishing a new edition. Locally, copy `apps/landing/.env.example` to `apps/landing/.env` (`bun run dev` needs it too).
+- **Environment URLs:** build arguments `PUBLIC_APP_URL` (the app's origin), `PUBLIC_SITE_URL` (this site's origin, used for canonical links, sitemap and robots.txt) and `PUBLIC_CDN_HOST` (the media CDN's hostname) are required too. Staging and production differ only in these and `APP_API_URL`; values are inlined at build time, so each environment is its own build. Set the optional `PUBLIC_NOINDEX=true` on staging: pages get a `noindex` tag and `robots.txt` disallows everything. See `apps/landing/.env.example`.
 - **Live site:** <https://ailab.revent.store>
 
 To build and run the image locally:

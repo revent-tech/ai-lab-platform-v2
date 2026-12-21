@@ -23,14 +23,19 @@ if (!APP_API_URL) {
 
 // Hosts that the API's changelog links images on: the API itself and the app's media CDN. The
 // build downloads and resizes those images.
+const { PUBLIC_SITE_URL, PUBLIC_CDN_HOST } = process.env;
+for (const [name, value] of Object.entries({ PUBLIC_SITE_URL, PUBLIC_CDN_HOST })) {
+  if (!value)
+    throw new Error(`Set ${name}. Locally, copy apps/landing/.env.example to apps/landing/.env.`);
+}
 const apiHost = new URL(APP_API_URL);
 const imageHosts = [
   { protocol: apiHost.protocol.slice(0, -1), hostname: apiHost.hostname, port: apiHost.port },
-  { protocol: "https", hostname: "cdn.reventailab.com" },
+  { protocol: "https", hostname: PUBLIC_CDN_HOST },
 ];
 
 export default defineConfig({
-  site: "https://ailab.revent.store",
+  site: PUBLIC_SITE_URL,
   integrations: [react()],
   i18n: {
     locales: ["en", "ar"],

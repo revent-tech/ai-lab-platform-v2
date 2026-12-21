@@ -1,4 +1,4 @@
-export const APP_URL = "https://ailab.revent.store";
+export { APP_URL } from "./lib/env.ts";
 export const FOUNDER_CALL_URL = "https://calendly.com/dhananjay_revent/30-min-with-dhananjay";
 
 /** Brand colours behind each artwork; cards tint them per theme. */

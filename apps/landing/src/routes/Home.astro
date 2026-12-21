@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import Page from "../components/Page.astro";
 import { Static } from "../components/Static.tsx";
 import CatalogIsland from "../components/islands/CatalogIsland.tsx";
@@ -7,6 +8,7 @@ import HeroIsland from "../components/islands/HeroIsland.tsx";
 import HowIsland from "../components/islands/HowIsland.tsx";
 import OverviewIsland from "../components/islands/OverviewIsland.tsx";
 import TourDialogIsland from "../components/islands/TourDialogIsland.tsx";
+import { releasesFor, teaser } from "../lib/changelog.ts";
 import { localePath, pick, type Locale } from "../lib/site.ts";
 
 interface Props {
@@ -15,6 +17,9 @@ interface Props {
 const { locale } = Astro.props;
 const path = localePath(locale, "/");
 const common = { locale, path };
+const latest = releasesFor(await getCollection("changelog"), locale)
+  .slice(0, 4)
+  .map(teaser);
 const s = (name: string) => ({ name, locale, path }) as never;
 ---
 
@@ -41,7 +46,7 @@ const s = (name: string) => ({ name, locale, path }) as never;
     <Static {...s("Trust")} />
     <Static {...s("Integrations")} />
     <Static {...s("Brief")} />
-    <Static {...s("Updates")} />
+    <Static {...s("Updates")} releases={latest} />
     <Static {...s("Founders")} />
     <FaqIsland client:visible {...common} messages={pick(locale, "faq")} />
     <Static {...s("End")} />

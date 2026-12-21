@@ -19,6 +19,10 @@ RUN bun install --frozen-lockfile --ignore-scripts
 
 COPY packages packages
 COPY apps/landing apps/landing
+# Base URL of the app's API (such as https://ailab.revent.store/api). Required: the changelog is
+# read from it at build time.
+ARG APP_API_URL
+ENV APP_API_URL=$APP_API_URL
 RUN bun run --cwd apps/landing build
 
 FROM nginx:1.27-alpine

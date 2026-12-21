@@ -2,6 +2,7 @@ import { Footer } from "@/components/Sections.tsx";
 import * as S from "@/components/Sections.tsx";
 import { NotFoundContent } from "@/NotFoundContent.tsx";
 import { LegalContent } from "@/LegalContent.tsx";
+import type { TeaserRelease } from "../lib/changelog.ts";
 import { messagesFor, type Locale } from "../lib/site.ts";
 import { Providers } from "./Providers.tsx";
 
@@ -26,12 +27,14 @@ export function Static({
   locale,
   path,
   slug,
+  releases,
   className,
 }: {
   name: Static;
   locale: Locale;
   path: string;
   slug?: "privacy" | "terms";
+  releases?: TeaserRelease[];
   className?: string;
 }) {
   const Section = sections[name]!;
@@ -43,6 +46,8 @@ export function Static({
         <NotFoundContent />
       ) : name === "Legal" ? (
         <LegalContent slug={slug!} />
+      ) : name === "Updates" ? (
+        <S.Updates releases={releases ?? []} />
       ) : (
         <Section />
       )}

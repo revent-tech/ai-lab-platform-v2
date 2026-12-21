@@ -1,0 +1,224 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { Badge } from "@repo/ui/components/badge";
+import { buttonVariants } from "@repo/ui/components/button";
+import { cn } from "@repo/ui/lib/utils";
+import Page from "../components/Page.astro";
+import { Icon } from "../components/Icon.tsx";
+import { Static } from "../components/Static.tsx";
+import { APP_URL } from "../data.ts";
+import { formatDate } from "../i18n/index.ts";
+import { releaseAgents, releaseArt, releasesFor, weekNumber } from "../lib/changelog.ts";
+import { block, gradientText, wrap } from "../lib/layout.ts";
+import { messagesFor, localePath, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const messages = messagesFor(locale);
+const t = messages.changelog;
+const agentNames = messages.agents as Record<string, { name: string }>;
+const releases = releasesFor(await getCollection("changelog"), locale);
+const latest = releases[0];
+const path = localePath(locale, "/changelog");
+
+const categoryPill =
+  "ms-1 shrink-0 translate-y-[-2px] rounded-full border border-border px-2 py-px text-xs font-medium text-muted-foreground";
+
+/** The changes: one ruled block per item, images as framed screenshots. */
+const prose = [
+  "mt-10 border-t border-border",
+  "[&_h3]:mt-7 [&_h3]:flex [&_h3]:items-baseline [&_h3]:gap-[11px] [&_h3]:border-t [&_h3]:border-border [&_h3]:pt-7 [&_h3]:text-[21px] [&_h3]:leading-[1.3] [&_h3:first-child]:mt-0 [&_h3:first-child]:border-0",
+  "[&_h3]:before:size-[9px] [&_h3]:before:shrink-0 [&_h3]:before:translate-y-[-2px] [&_h3]:before:rounded-[3px] [&_h3]:before:bg-(--color-brand-purple) [&_h3]:before:content-['']",
+  "[&_p]:mt-2.5 [&_p]:ps-5 [&_p]:text-[17px]",
+  "[&_img]:mt-5 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-[20px] [&_img]:border [&_img]:border-border [&_img]:bg-card [&_p:has(img)]:ps-0",
+].join(" ");
+---
+
+<Page locale={locale} page="changelog" path="/changelog">
+  <main>
+    <section
+      aria-labelledby="changelog-title"
+      class="relative isolate overflow-hidden border-b border-border pt-[clamp(64px,5.4vw,92px)] pb-[clamp(72px,6.4vw,112px)] text-center max-[740px]:pt-12 max-[740px]:pb-16"
+    >
+      <div class="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_43%_88%_at_2%_86%,color-mix(in_srgb,var(--color-brand-purple)_15%,transparent),transparent),radial-gradient(ellipse_43%_82%_at_97%_76%,color-mix(in_srgb,var(--color-brand-teal)_13%,transparent),transparent),radial-gradient(ellipse_68%_34%_at_52%_107%,color-mix(in_srgb,var(--color-brand-blue)_11%,transparent),transparent)]"></div>
+      <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--text-muted)_.9px,transparent_1.1px)] [background-size:18px_18px] opacity-30 [mask-composite:intersect] [mask-image:linear-gradient(transparent_2%,black_56%,transparent_106%),linear-gradient(90deg,black_9%,transparent_39%,transparent_61%,black_91%)] max-[740px]:[mask-image:linear-gradient(transparent_15%,black)]"></div>
+      <img
+        class="absolute top-[18%] start-[4%] -z-10 w-[clamp(120px,15vw,230px)] animate-float-slow max-[940px]:hidden"
+        src="/media/2-320.webp"
+        width="320"
+        height="320"
+        alt=""
+      />
+      <img
+        class="absolute end-[4%] bottom-[10%] -z-10 w-[clamp(110px,13vw,200px)] animate-float-slow [animation-delay:-3s] max-[940px]:hidden"
+        src="/media/6-320.webp"
+        width="320"
+        height="320"
+        alt=""
+      />
+      <div class={wrap}>
+        <Badge className="mx-auto gap-2 bg-popover px-[15px] py-[7px] text-sm font-semibold before:hidden">
+          <Icon name="history" className="size-4 text-(--color-brand-purple)" />
+          {t.eyebrow}
+        </Badge>
+        <h1
+          id="changelog-title"
+          class="mx-auto my-6 max-w-[14ch] text-[clamp(52px,6.4vw,100px)] leading-[1.02] font-medium tracking-[-0.055em] text-balance max-[740px]:my-5"
+        >
+          {t.titleA}
+          <em dir="ltr" class={cn(gradientText, "inline-block pb-[.09em] -mb-[.09em]")}>
+            {t.titleB}
+          </em>
+        </h1>
+        <p class="mx-auto max-w-[560px] text-[clamp(18px,1.55vw,22px)] leading-[1.47] text-balance max-[740px]:text-[17px]">
+          {t.lead}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 max-[740px]:mt-6">
+          {latest && (
+            <a class={buttonVariants()} href={`#${latest.week}`}>
+              {t.latest}
+              <Icon name="down" />
+            </a>
+          )}
+          <a class={buttonVariants({ variant: "outline" })} href={`${APP_URL}/signup`}>
+            {t.start}
+          </a>
+        </div>
+        {latest && (
+          <p class="mt-6 text-[15px]">
+            {t.updated.replace("{date}", formatDate(locale, latest.date))}
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section class={cn(wrap, block)} aria-label={t.eyebrow}>
+      <ol>
+        {releases.map((r, i) => {
+          const { art, tone } = releaseArt(r);
+          const cover = r.cover;
+          return (
+            <li
+              id={r.week}
+              class="grid scroll-mt-[calc(-1*clamp(56px,6vw,88px))] grid-cols-[minmax(150px,210px)_minmax(0,1fr)] gap-[clamp(28px,6%,90px)] border-t border-border py-[clamp(56px,6vw,88px)] first:scroll-mt-0 first:border-0 first:pt-0 max-[900px]:grid-cols-1 max-[900px]:gap-6"
+            >
+              <div class="sticky top-[calc(var(--bar-bottom)+var(--anchor-gap))] self-start max-[900px]:static max-[900px]:flex max-[900px]:flex-wrap max-[900px]:items-center max-[900px]:gap-x-3 max-[900px]:gap-y-2">
+                <time
+                  class="block text-[19px] leading-[1.3] font-medium text-foreground"
+                  datetime={r.date}
+                >
+                  {formatDate(locale, r.date)}
+                </time>
+                <div class="mt-3 flex flex-wrap gap-1.5 max-[900px]:mt-0">
+                  <span class="rounded-full border border-border px-2.5 py-0.5 text-xs">
+                    {t.week.replace("{n}", String(weekNumber(r.week)))}
+                  </span>
+                  {i === 0 && (
+                    <span class="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-brand">
+                      {t.newest}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <article aria-labelledby={`${r.week}-title`} class="min-w-0">
+                {cover ? (
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    inferSize
+                    widths={[640, 960, 1400]}
+                    sizes="(max-width: 900px) 90vw, 900px"
+                    class="aspect-[2/1] h-auto w-full rounded-[28px] border border-border bg-card object-cover max-[740px]:rounded-[20px]"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    style={`--tone:${tone}`}
+                    class="relative isolate aspect-[2.3/1] overflow-hidden rounded-[28px] bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_srgb,var(--tone)_35%,transparent),transparent_70%),linear-gradient(135deg,color-mix(in_srgb,var(--color-brand-blue)_14%,transparent),color-mix(in_srgb,var(--tone)_17%,transparent)_58%,color-mix(in_srgb,var(--color-accent-magenta)_10%,transparent))] before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(var(--text-muted)_.85px,transparent_1px)] before:bg-size-[16px_16px] before:bg-center before:opacity-[.28] before:content-[''] max-[740px]:aspect-[1.7/1] max-[740px]:rounded-[20px]"
+                  >
+                    <img
+                      class="absolute top-1/2 left-1/2 w-[29%] -translate-x-1/2 -translate-y-1/2 animate-float drop-shadow-[0_18px_12px_rgb(22_24_55/.12)] max-[740px]:w-[40%]"
+                      src={`/media/${art}-320.webp`}
+                      width="320"
+                      height="320"
+                      alt=""
+                    />
+                    <span
+                      dir="ltr"
+                      class="absolute start-[4%] bottom-[7%] font-heading text-[clamp(15px,1.5vw,20px)] font-medium text-foreground/70"
+                    >
+                      {r.week.replace("-", " · ")}
+                    </span>
+                  </div>
+                )}
+
+                <h2
+                  id={`${r.week}-title`}
+                  class="mt-9 mb-0 text-[clamp(30px,3.1vw,46px)] leading-[1.12] tracking-[-0.03em] text-balance max-[740px]:mt-7"
+                >
+                  {r.title}
+                </h2>
+                <p class="mt-4 text-[clamp(17px,1.4vw,20px)]">{r.summary}</p>
+
+                {r.agents.length > 0 && (
+                  <div class="mt-6">
+                    <h3 class="sr-only">{t.inRelease}</h3>
+                    <ul class="flex flex-wrap gap-2">
+                      {releaseAgents(r.agents).map((a) => (
+                        <li>
+                          <a
+                            href={localePath(locale, `/agents/${a.slug}`)}
+                            class="flex items-center gap-2 rounded-full border border-border bg-popover py-1 ps-1 pe-3.5 text-sm font-medium text-foreground transition-colors hover:border-brand hover:text-brand"
+                          >
+                            <img
+                              class="size-7"
+                              src={`/media/${a.art}-160.webp`}
+                              width="160"
+                              height="160"
+                              alt=""
+                            />
+                            {agentNames[a.slug]!.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div class={prose}>
+                  {r.items.map((item) => (
+                    <>
+                      <h3>
+                        <span>{item.title}</span>
+                        {item.category && (
+                          <span class={categoryPill}>{t.category[item.category]}</span>
+                        )}
+                      </h3>
+                      <p>{item.summary}</p>
+                      {item.image && (
+                        <p>
+                          <Image
+                            src={item.image.src}
+                            alt={item.image.alt}
+                            inferSize
+                            widths={[640, 960, 1400]}
+                            sizes="(max-width: 900px) 90vw, 900px"
+                          />
+                        </p>
+                      )}
+                    </>
+                  ))}
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <Static name="End" locale={locale} path={path} />
+  </main>
+</Page>

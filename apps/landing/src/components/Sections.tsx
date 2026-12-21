@@ -12,6 +12,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
 import { formatDate, localePath, switchPath } from "../i18n";
 import { usePath } from "../lib/path";
+import type { TeaserRelease } from "../lib/changelog";
 import { anchor, block, buttonRow, textLink, wrap } from "../lib/layout";
 import { Icon } from "./Icon";
 import { scrollToTop } from "../lib/scroll";
@@ -363,14 +364,8 @@ export function Brief() {
   );
 }
 
-const releases = [
-  { week: "2026-W46", date: "2026-11-25" },
-  { week: "2026-W45", date: "2026-11-16" },
-  { week: "2026-W44", date: "2026-11-05" },
-  { week: "2026-W43", date: "2026-10-28" },
-] as const;
-
-export function Updates() {
+/** The newest releases on the home page; the full list is on /changelog. */
+export function Updates({ releases }: { releases: TeaserRelease[] }) {
   const t = useTranslations("updates");
   const locale = useLocale();
   return (
@@ -381,14 +376,14 @@ export function Updates() {
         <a
           className="flex items-center gap-[5%] border-t border-border py-8 transition-colors duration-[250ms] hover:bg-muted max-[780px]:relative max-[780px]:flex-col max-[780px]:items-start max-[780px]:gap-3 max-[780px]:px-0 max-[780px]:py-[25px]"
           key={r.week}
-          href={`${APP_URL}/changelog#${r.week}`}
+          href={`${localePath(locale, "/changelog")}#${r.week}`}
         >
           <time className="min-w-[120px] text-muted-foreground" dateTime={r.date}>
             {formatDate(locale, r.date)}
           </time>
           <div className="max-w-[780px]">
-            <h3>{t(`releases.${r.week}.title`)}</h3>
-            <p className="mt-2 text-base">{t(`releases.${r.week}.text`)}</p>
+            <h3>{r.title}</h3>
+            <p className="mt-2 text-base">{r.summary}</p>
           </div>
           <Icon
             name="up"
@@ -396,7 +391,7 @@ export function Updates() {
           />
         </a>
       ))}
-      <a className={textLink} href={`${APP_URL}/changelog`}>
+      <a className={textLink} href={localePath(locale, "/changelog")}>
         {t("viewAll")} <Icon name="right" />
       </a>
     </section>
@@ -542,7 +537,7 @@ const footerGroups = [
     links: [
       { id: "tour", to: "/#tour" },
       { id: "briefs", to: "/#brief" },
-      { id: "changelog", app: "/changelog" },
+      { id: "changelog", to: "/changelog" },
       { id: "faq", to: "/#faq" },
     ],
   },

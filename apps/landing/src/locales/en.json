@@ -34,6 +34,10 @@
     "customAgents": {
       "title": "Custom agents — Revent AI Lab",
       "description": "Explore custom AI agents designed around your team’s workflows. Run a 30-second check or browse 17 proposals across 10 industries."
+    },
+    "changelog": {
+      "title": "Changelog — Revent AI Lab",
+      "description": "A weekly record of what we ship to Revent AI Lab: new agents, improvements and fixes."
     }
   },
   "common": {
@@ -341,25 +345,7 @@
   "updates": {
     "eyebrow": "Changelog",
     "title": "Product updates.",
-    "viewAll": "View all updates",
-    "releases": {
-      "2026-W46": {
-        "title": "Supplier outreach and customer replies",
-        "text": "Procurement emails now greet vendors by name. Customer Desk adds a reply queue and a morning digest, with tighter access controls for CEO Brain."
-      },
-      "2026-W45": {
-        "title": "Cap Table Officer joins the marketplace",
-        "text": "GCC startups can track ownership for free. Procurement teams can export quotes, and SEO War Room now lets you explore coverage in detail."
-      },
-      "2026-W44": {
-        "title": "Clearer AI status and bilingual proposals",
-        "text": "See why AI activity paused and review updated English and Arabic proposal layouts in Sales Officer."
-      },
-      "2026-W43": {
-        "title": "Yearly billing and scheduled briefs",
-        "text": "Choose annual billing, schedule Business Pulse reports with calendar sync, and explore search coverage in SEO War Room."
-      }
-    }
+    "viewAll": "View all updates"
   },
   "founders": {
     "eyebrow": "Meet Revent",
@@ -4156,6 +4142,23 @@
       "initials": "DM",
       "role": "Solutions expert",
       "whatsapp": "Chat on WhatsApp"
+    }
+  },
+  "changelog": {
+    "eyebrow": "Changelog",
+    "titleA": "What's new in ",
+    "titleB": "Revent AI Lab",
+    "lead": "Every week we ship new agents, improvements and fixes. Here is what changed and what it means for your team.",
+    "latest": "Read the latest",
+    "start": "Try it free",
+    "updated": "Updated every week. Latest release {date}.",
+    "week": "Week {n}",
+    "newest": "Latest",
+    "inRelease": "Agents in this release",
+    "category": {
+      "feature": "New",
+      "improvement": "Improved",
+      "fix": "Fixed"
     }
   }
 }

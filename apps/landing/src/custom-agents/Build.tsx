@@ -2,17 +2,22 @@ import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
 import { Input } from "@repo/ui/components/input";
+import { Field, FieldError } from "@repo/ui/components/field";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect } from "@repo/ui/components/native-select";
 import { cn } from "@repo/ui/lib/utils";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
 import { useLocale, useTranslations } from "use-intl";
+import { FormField, invalidProps } from "@/components/FormField.tsx";
 import { PIcon } from "@/components/marketing/icons.tsx";
 import { Turnstile } from "@/components/Turnstile.tsx";
 import { CONTACT_EMAIL } from "@/contact.ts";
 import { localePath } from "@/i18n/index.ts";
 import { TURNSTILE_SITE_KEY } from "@/lib/env.ts";
 import { postForm, type FormError } from "@/lib/forms-api.ts";
+import { briefSchema, type BriefData, type BriefValues, type Msg } from "@/lib/form-schemas.ts";
 import { anchor, block, split, wrap } from "@/lib/layout.ts";
 import { partnerLists } from "@/partners-data.ts";
 import { quizComplete, STEPS, updateQuiz, useQuiz } from "./store.ts";
@@ -34,30 +39,6 @@ const intentValue: Record<string, string> = {
 
 const empty = { name: "", email: "", code: "AE", phone: "", company: "", website: "" };
 
-function Field({
-  text,
-  optional,
-  children,
-}: {
-  text: string;
-  optional?: string;
-  children: ReactNode;
-}) {
-  return (
-    <Label>
-      <span>
-        {text}
-        {optional && (
-          <small className="ms-[5px] text-[13px] font-normal text-muted-foreground">
-            {optional}
-          </small>
-        )}
-      </span>
-      <div className="mt-1.5">{children}</div>
-    </Label>
-  );
-}
-
 /** What happens next, and a short brief to send to the team, with the check's answers added. */
 export function Build() {
   const t = useTranslations("customAgentsBuild");
@@ -66,7 +47,21 @@ export function Build() {
   const locale = useLocale() as "en" | "ar";
   const codes = partnerLists[locale].codes;
   const quiz = useQuiz();
-  const [d, setD] = useState(empty);
+  const m: Msg = (key, values) => tf(`validation.${key}` as never, values as never) as string;
+  // The schema's messages follow the locale, so it is rebuilt only when that changes.
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
+  const schema = useMemo(() => briefSchema(m), [locale]);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<BriefValues, unknown, BriefData>({
+    resolver: zodResolver(schema),
+    defaultValues: empty,
+    mode: "onTouched",
+  });
+  // The values the visitor reviewed: trimmed, the email lowercased, the phone as digits.
+  const [d, setD] = useState<BriefData | null>(null);
   const [reviewing, setReviewing] = useState(false);
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState<"idle" | "sending" | "sent">("idle");
@@ -75,13 +70,12 @@ export function Build() {
   const [attempts, setAttempts] = useState(0);
   // A honeypot: people never see this field, so a value in it means a script filled the form.
   const [fax, setFax] = useState("");
-  const set = (key: keyof typeof empty, value: string) => setD((p) => ({ ...p, [key]: value }));
   const f = (key: string) => t(`form.${key}` as never) as string;
   const withQuiz = quizComplete(quiz);
 
   const dial =
     codes
-      .find(([id]) => id === d.code)?.[1]
+      .find(([id]) => id === d?.code)?.[1]
       .match(/\(\+\d+\)/)?.[0]
       .slice(1, -1) ?? "";
   const answer = (key: (typeof STEPS)[number]) => {
@@ -95,34 +89,35 @@ export function Build() {
   };
   const rows: [string, string][] = (
     [
-      [f("name"), d.name],
-      [f("email"), d.email],
-      [f("phone"), `${dial} ${d.phone}`],
-      [f("company"), d.company],
-      [f("website"), d.website],
+      [f("name"), d?.name ?? ""],
+      [f("email"), d?.email ?? ""],
+      [f("phone"), d ? `${dial} ${d.phone}` : ""],
+      [f("company"), d?.company ?? ""],
+      [f("website"), d?.website ?? ""],
       ...(withQuiz ? STEPS.map((k) => [tq(`q.${k}`), answer(k)] as [string, string]) : []),
     ] as [string, string][]
   ).filter(([, v]) => v.trim());
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("emailSubject"))}&body=${encodeURIComponent(text)}`;
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const submit = handleSubmit((data) => {
+    setD(data);
     setStatus("");
     setError("");
     setReviewing(true);
-  };
+  });
   const send = async () => {
+    if (!d) return;
     setSending("sending");
     setError("");
     const result = await postForm("bespoke-leads", {
       source: withQuiz ? "qualifier" : "form",
-      name: d.name.trim(),
-      email: d.email.trim(),
+      name: d.name,
+      email: d.email,
       phoneCountry: d.code,
-      phoneNational: d.phone.trim(),
-      company: d.company.trim() || undefined,
-      website: d.website.trim() || undefined,
+      phoneNational: d.phone,
+      company: d.company || undefined,
+      website: d.website || undefined,
       locale,
       fax,
       captchaToken: token ?? undefined,
@@ -182,6 +177,7 @@ export function Build() {
         <Card asChild>
           <form
             onSubmit={submit}
+            noValidate
             autoComplete="off"
             // Before hydration a submit does nothing, rather than reload with details in the URL.
             method="dialog"
@@ -203,33 +199,26 @@ export function Build() {
             )}
             {!reviewing ? (
               <div className="grid gap-[17px]">
-                <Field text={f("name")}>
+                <FormField id="brief-name" text={f("name")} error={errors.name?.message}>
                   <Input
-                    required
-                    maxLength={150}
                     dir="auto"
-                    value={d.name}
-                    onChange={(e) => set("name", e.target.value)}
+                    {...register("name")}
+                    {...invalidProps("brief-name", errors.name?.message)}
                   />
-                </Field>
-                <Field text={f("email")}>
+                </FormField>
+                <FormField id="brief-email" text={f("email")} error={errors.email?.message}>
                   <Input
-                    required
                     type="email"
                     dir="ltr"
                     placeholder="name@company.com"
-                    value={d.email}
-                    onChange={(e) => set("email", e.target.value)}
+                    {...register("email")}
+                    {...invalidProps("brief-email", errors.email?.message)}
                   />
-                </Field>
-                <div>
+                </FormField>
+                <Field>
                   <Label htmlFor="brief-phone">{f("phone")}</Label>
-                  <div dir="ltr" className="mt-1.5 grid grid-cols-[36%_1fr] gap-2.5">
-                    <NativeSelect
-                      aria-label={f("phoneCountryLabel")}
-                      value={d.code}
-                      onChange={(e) => set("code", e.target.value)}
-                    >
+                  <div dir="ltr" className="grid grid-cols-[36%_1fr] gap-2.5">
+                    <NativeSelect aria-label={f("phoneCountryLabel")} {...register("code")}>
                       {codes.map(([id, name]) => (
                         <option key={id} value={id}>
                           {name}
@@ -237,34 +226,42 @@ export function Build() {
                       ))}
                     </NativeSelect>
                     <Input
-                      id="brief-phone"
-                      required
                       type="tel"
                       dir="ltr"
                       inputMode="numeric"
-                      pattern="[0-9]{5,15}"
                       placeholder="501234567"
-                      value={d.phone}
-                      onChange={(e) => set("phone", e.target.value)}
+                      {...register("phone")}
+                      {...invalidProps("brief-phone", errors.phone?.message)}
                     />
                   </div>
-                </div>
-                <Field text={f("company")} optional={f("optional")}>
+                  <FieldError id="brief-phone-error">{errors.phone?.message}</FieldError>
+                </Field>
+                <FormField
+                  id="brief-company"
+                  text={f("company")}
+                  optional={f("optional")}
+                  error={errors.company?.message}
+                >
                   <Input
                     dir="auto"
-                    value={d.company}
-                    onChange={(e) => set("company", e.target.value)}
+                    {...register("company")}
+                    {...invalidProps("brief-company", errors.company?.message)}
                   />
-                </Field>
-                <Field text={f("website")} optional={f("optional")}>
+                </FormField>
+                <FormField
+                  id="brief-website"
+                  text={f("website")}
+                  optional={f("optional")}
+                  error={errors.website?.message}
+                >
                   <Input
                     type="url"
                     dir="ltr"
                     placeholder="https://"
-                    value={d.website}
-                    onChange={(e) => set("website", e.target.value)}
+                    {...register("website")}
+                    {...invalidProps("brief-website", errors.website?.message)}
                   />
-                </Field>
+                </FormField>
                 <Button type="submit" className="mt-1.5">
                   {t("review")}
                   <PIcon name="right" />

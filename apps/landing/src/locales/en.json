@@ -4173,6 +4173,16 @@
       "terms-stale": "The terms changed since you opened this page. Read the updated terms and accept them again.",
       "error": "Something went wrong on our side and nothing was saved. Try again, or send it by email.",
       "network": "We couldn’t reach the server. Check your connection and try again, or send it by email."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address, like name@company.com.",
+      "phoneDigits": "Enter a phone number of 4 to 14 digits, without the country code.",
+      "phoneCountry": "That number starts with a different country code. Pick that country, or remove the code.",
+      "url": "Enter a full web address, starting with https://",
+      "tooLong": "Use {max} characters or fewer.",
+      "country": "Select a country.",
+      "terms": "Accept the terms to continue."
     }
   }
 }

@@ -2,18 +2,28 @@ import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
 import { Checkbox } from "@repo/ui/components/checkbox";
+import { Field, FieldError } from "@repo/ui/components/field";
 import { Input } from "@repo/ui/components/input";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect } from "@repo/ui/components/native-select";
 import { RadioCard, RadioGroup } from "@repo/ui/components/radio-group";
 import { Textarea } from "@repo/ui/components/textarea";
 import { cn } from "@repo/ui/lib/utils";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { useLocale, useTranslations } from "use-intl";
+import { FormField, invalidProps } from "@/components/FormField.tsx";
 import { Turnstile } from "@/components/Turnstile.tsx";
 import { localePath } from "@/i18n/index.ts";
 import { TURNSTILE_SITE_KEY } from "@/lib/env.ts";
 import { fetchPartnerTerms, postForm, type FormError, type PartnerTerms } from "@/lib/forms-api.ts";
+import {
+  partnerSchema,
+  type Msg,
+  type PartnerData,
+  type PartnerValues,
+} from "@/lib/form-schemas.ts";
 import { anchor, block, wrap } from "@/lib/layout.ts";
 import { CONTACT_EMAIL } from "@/contact.ts";
 import { partnerLists } from "@/partners-data.ts";
@@ -22,8 +32,8 @@ import { PIcon } from "@/components/marketing/icons.tsx";
 type Kind = "individual" | "company";
 type Interest = "ready" | "custom" | "both";
 
-const empty = {
-  kind: "individual" as Kind,
+const empty: PartnerValues = {
+  kind: "individual",
   name: "",
   registration: "",
   country: "",
@@ -32,11 +42,17 @@ const empty = {
   email: "",
   code: "AE",
   phone: "",
-  interest: "ready" as Interest,
+  interest: "ready",
   plan: "",
   agree: false,
 };
-type Draft = typeof empty;
+
+/** The fields each step asks for, so a step is checked before the next one opens. */
+const stepFields = [
+  ["kind", "name", "registration", "country", "website"],
+  ["contact", "email", "code", "phone", "interest", "plan"],
+  ["agree"],
+] as const;
 
 /** The app's value for each interest the form offers. */
 const interestValue = { ready: "ready-made", custom: "bespoke", both: "both" } as const;
@@ -47,36 +63,32 @@ const interestKey = {
   both: "interestBoth",
 } as const;
 
-function Field({
-  text,
-  optional,
-  children,
-}: {
-  text: string;
-  optional?: string;
-  children: ReactNode;
-}) {
-  return (
-    <Label>
-      <span>
-        {text}
-        {optional && (
-          <small className="ms-[5px] text-[13px] font-normal text-muted-foreground">
-            {optional}
-          </small>
-        )}
-      </span>
-      <div className="mt-1.5">{children}</div>
-    </Label>
-  );
-}
-
 /** The application: three short steps, then a review that goes out by email. */
 export function ApplyContent() {
   const t = useTranslations("partnersApply");
   const locale = useLocale();
   const lists = partnerLists[locale === "ar" ? "ar" : "en"];
-  const [d, setD] = useState<Draft>(empty);
+  const tf = useTranslations("formsApi");
+  const m: Msg = (key, values) => tf(`validation.${key}` as never, values as never) as string;
+  // The schema's messages follow the locale, so it is rebuilt only when that changes.
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
+  const schema = useMemo(() => partnerSchema(m), [locale]);
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    control,
+    getValues,
+    setValue,
+    formState: { errors },
+  } = useForm<PartnerValues, unknown, PartnerData>({
+    resolver: zodResolver(schema),
+    defaultValues: empty,
+    mode: "onTouched",
+  });
+  const d = useWatch({ control });
+  // The values the visitor reviewed: trimmed, the email lowercased, the phone as digits.
+  const [r, setR] = useState<PartnerData | null>(null);
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState("");
   // The terms come from the app, which records consent against their version. `undefined` while
@@ -91,11 +103,8 @@ export function ApplyContent() {
   const form = useRef<HTMLFormElement>(null);
   const legend = useRef<HTMLLegendElement>(null);
   const moved = useRef(false);
-  const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
-    setD((p) => ({ ...p, [key]: value }));
   const company = d.kind === "company";
   const f = (key: string) => t(`form.${key}` as never) as string;
-  const tf = useTranslations("formsApi");
   const lang = locale === "ar" ? "ar" : "en";
 
   const loadTerms = () => {
@@ -116,56 +125,79 @@ export function ApplyContent() {
     form.current?.scrollIntoView({ block: "start" });
   }, [step]);
 
+  const reviewedCompany = r?.kind === "company";
   const dial =
     lists.codes
-      .find(([id]) => id === d.code)?.[1]
+      .find(([id]) => id === r?.code)?.[1]
       .match(/\(\+\d+\)/)?.[0]
       .slice(1, -1) ?? "";
-  const rows: [string, string][] = (
-    [
-      [f("applyingAs"), company ? f("kindCompany") : f("kindIndividual")],
-      [company ? f("companyName") : f("fullName"), d.name],
-      [f("registrationNumber"), company ? d.registration : ""],
-      [f("contactPerson"), d.contact],
-      [f("country"), lists.countries.find(([id]) => id === d.country)?.[1] ?? ""],
-      [f("website"), d.website],
-      [f("email"), d.email],
-      [f("phone"), `${dial} ${d.phone}`],
-      [f("interestedIn"), f(interestKey[d.interest])],
-      [f("plan"), d.plan],
-    ] as [string, string][]
-  ).filter(([, value]) => value.trim());
+  const rows: [string, string][] = r
+    ? (
+        [
+          [f("applyingAs"), reviewedCompany ? f("kindCompany") : f("kindIndividual")],
+          [reviewedCompany ? f("companyName") : f("fullName"), r.name],
+          [f("registrationNumber"), reviewedCompany ? r.registration : ""],
+          [f("contactPerson"), r.contact],
+          [f("country"), lists.countries.find(([id]) => id === r.country)?.[1] ?? ""],
+          [f("website"), r.website],
+          [f("email"), r.email],
+          [f("phone"), `${dial} ${r.phone}`],
+          [f("interestedIn"), f(interestKey[r.interest])],
+          [f("plan"), r.plan],
+        ] as [string, string][]
+      ).filter(([, value]) => value.trim())
+    : [];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("emailSubject"))}&body=${encodeURIComponent(text)}`;
 
-  const submit = (e: FormEvent) => {
+  const advance = () => {
+    moved.current = true;
+    setStatus("");
+    setError("");
+    setStep((n) => n + 1);
+  };
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (step === 0 && !company && !d.contact) set("contact", d.name);
+    if (step === 0 && !company && !getValues("contact")) setValue("contact", getValues("name"));
     if (step === 2 && !terms) return;
-    if (step < 3) {
-      moved.current = true;
-      setStatus("");
-      setError("");
-      setStep(step + 1);
+    if (step < 2) {
+      // Only this step's fields have to be right before the next one opens.
+      if (await trigger([...stepFields[step]!])) advance();
+      return;
     }
+    if (step === 2)
+      await handleSubmit(
+        (data) => {
+          setR(data);
+          advance();
+        },
+        (problems) => {
+          // Something on an earlier step is wrong: go back to the first step that has a problem.
+          const first = stepFields.findIndex((names) => names.some((name) => name in problems));
+          if (first >= 0 && first < step) {
+            moved.current = true;
+            setStep(first);
+          }
+        },
+      )();
   };
   const send = async () => {
-    if (!terms) return;
+    if (!terms || !r) return;
     setSending("sending");
     setError("");
     const result = await postForm("partner-applications", {
-      applicantKind: d.kind,
-      legalName: d.name.trim(),
-      registrationNumber: company ? d.registration.trim() || undefined : undefined,
-      country: d.country,
-      website: d.website.trim() || undefined,
-      contactPerson: d.contact.trim(),
-      email: d.email.trim(),
-      phoneCountry: d.code,
-      phoneNational: d.phone.trim(),
-      interestedIn: interestValue[d.interest],
-      plan: d.plan.trim(),
-      termsAccepted: d.agree,
+      applicantKind: r.kind,
+      legalName: r.name,
+      registrationNumber: reviewedCompany ? r.registration || undefined : undefined,
+      country: r.country,
+      website: r.website || undefined,
+      contactPerson: r.contact,
+      email: r.email,
+      phoneCountry: r.code,
+      phoneNational: r.phone,
+      interestedIn: interestValue[r.interest],
+      plan: r.plan,
+      termsAccepted: r.agree,
       termsVersion: terms.version,
       locale,
       fax,
@@ -181,7 +213,8 @@ export function ApplyContent() {
     setAttempts((n) => n + 1);
     if (result.error === "terms-stale") {
       // The wording changed since this page loaded: show the new one and ask again.
-      set("agree", false);
+      setValue("agree", false);
+      setR(null);
       loadTerms();
       moved.current = true;
       setStep(2);
@@ -223,6 +256,7 @@ export function ApplyContent() {
           <form
             ref={form}
             onSubmit={submit}
+            noValidate
             autoComplete="off"
             // Before the island hydrates, a submit does nothing: the default would reload the page
             // with the details in the address bar.
@@ -260,7 +294,7 @@ export function ApplyContent() {
                     className="mb-[22px]"
                     aria-label={legends[0]}
                     value={d.kind}
-                    onValueChange={(v) => set("kind", v as Kind)}
+                    onValueChange={(v) => setValue("kind", v as Kind)}
                   >
                     {(
                       [
@@ -279,29 +313,38 @@ export function ApplyContent() {
                     ))}
                   </RadioGroup>
                   <div className="grid gap-[17px]">
-                    <Field text={company ? f("companyName") : f("fullName")}>
+                    <FormField
+                      id="partner-name"
+                      text={company ? f("companyName") : f("fullName")}
+                      error={errors.name?.message}
+                    >
                       <Input
-                        required
-                        maxLength={160}
                         dir="auto"
-                        value={d.name}
-                        onChange={(e) => set("name", e.target.value)}
+                        {...register("name")}
+                        {...invalidProps("partner-name", errors.name?.message)}
                       />
-                    </Field>
+                    </FormField>
                     {company && (
-                      <Field text={f("registrationNumber")}>
+                      <FormField
+                        id="partner-registration"
+                        text={f("registrationNumber")}
+                        error={errors.registration?.message}
+                      >
                         <Input
                           dir="auto"
-                          value={d.registration}
-                          onChange={(e) => set("registration", e.target.value)}
+                          {...register("registration")}
+                          {...invalidProps("partner-registration", errors.registration?.message)}
                         />
-                      </Field>
+                      </FormField>
                     )}
-                    <Field text={f("country")}>
+                    <FormField
+                      id="partner-country"
+                      text={f("country")}
+                      error={errors.country?.message}
+                    >
                       <NativeSelect
-                        required
-                        value={d.country}
-                        onChange={(e) => set("country", e.target.value)}
+                        {...register("country")}
+                        {...invalidProps("partner-country", errors.country?.message)}
                       >
                         <option value="">{f("countryEmpty")}</option>
                         {lists.countries.map(([id, name]) => (
@@ -310,46 +353,49 @@ export function ApplyContent() {
                           </option>
                         ))}
                       </NativeSelect>
-                    </Field>
-                    <Field text={f("website")} optional={f("optional")}>
+                    </FormField>
+                    <FormField
+                      id="partner-website"
+                      text={f("website")}
+                      optional={f("optional")}
+                      error={errors.website?.message}
+                    >
                       <Input
                         type="url"
                         dir="ltr"
                         placeholder="https://"
-                        value={d.website}
-                        onChange={(e) => set("website", e.target.value)}
+                        {...register("website")}
+                        {...invalidProps("partner-website", errors.website?.message)}
                       />
-                    </Field>
+                    </FormField>
                   </div>
                 </>
               )}
               {step === 1 && (
                 <div className="grid gap-[17px]">
-                  <Field text={f("contactPerson")}>
+                  <FormField
+                    id="partner-contact"
+                    text={f("contactPerson")}
+                    error={errors.contact?.message}
+                  >
                     <Input
-                      required
                       dir="auto"
-                      value={d.contact}
-                      onChange={(e) => set("contact", e.target.value)}
+                      {...register("contact")}
+                      {...invalidProps("partner-contact", errors.contact?.message)}
                     />
-                  </Field>
-                  <Field text={f("email")}>
+                  </FormField>
+                  <FormField id="partner-email" text={f("email")} error={errors.email?.message}>
                     <Input
-                      required
                       type="email"
                       dir="ltr"
-                      value={d.email}
-                      onChange={(e) => set("email", e.target.value)}
+                      {...register("email")}
+                      {...invalidProps("partner-email", errors.email?.message)}
                     />
-                  </Field>
-                  <div>
+                  </FormField>
+                  <Field>
                     <Label htmlFor="partner-phone">{f("phone")}</Label>
                     <div dir="ltr" className="grid grid-cols-[36%_1fr] gap-2.5">
-                      <NativeSelect
-                        aria-label={f("phoneCountryLabel")}
-                        value={d.code}
-                        onChange={(e) => set("code", e.target.value)}
-                      >
+                      <NativeSelect aria-label={f("phoneCountryLabel")} {...register("code")}>
                         {lists.codes.map(([id, name]) => (
                           <option key={id} value={id}>
                             {name}
@@ -357,40 +403,34 @@ export function ApplyContent() {
                         ))}
                       </NativeSelect>
                       <Input
-                        id="partner-phone"
-                        required
                         type="tel"
                         dir="ltr"
                         inputMode="numeric"
-                        pattern="[0-9]{5,15}"
                         placeholder="501234567"
-                        value={d.phone}
-                        onChange={(e) => set("phone", e.target.value)}
+                        {...register("phone")}
+                        {...invalidProps("partner-phone", errors.phone?.message)}
                       />
                     </div>
-                  </div>
-                  <Field text={f("interestedIn")}>
-                    <NativeSelect
-                      value={d.interest}
-                      onChange={(e) => set("interest", e.target.value as Interest)}
-                    >
+                    <FieldError id="partner-phone-error">{errors.phone?.message}</FieldError>
+                  </Field>
+                  <FormField id="partner-interest" text={f("interestedIn")}>
+                    <NativeSelect id="partner-interest" {...register("interest")}>
                       {(Object.keys(interestKey) as Interest[]).map((key) => (
                         <option key={key} value={key}>
                           {f(interestKey[key])}
                         </option>
                       ))}
                     </NativeSelect>
-                  </Field>
-                  <Field text={f("plan")}>
+                  </FormField>
+                  <FormField id="partner-plan" text={f("plan")} error={errors.plan?.message}>
                     <Textarea
-                      required
                       dir="auto"
                       rows={3}
                       placeholder={f("planPlaceholder")}
-                      value={d.plan}
-                      onChange={(e) => set("plan", e.target.value)}
+                      {...register("plan")}
+                      {...invalidProps("partner-plan", errors.plan?.message)}
                     />
-                  </Field>
+                  </FormField>
                 </div>
               )}
               {step === 2 && (
@@ -423,15 +463,21 @@ export function ApplyContent() {
                       {tf("errors.terms-stale")}
                     </p>
                   )}
-                  <Label className="my-5 flex gap-3">
-                    <Checkbox
-                      className="mt-[3px]"
-                      required
-                      checked={d.agree}
-                      onCheckedChange={(v) => set("agree", v === true)}
-                    />
-                    <span>{f("agree")}</span>
-                  </Label>
+                  <Field className="my-5">
+                    <Label className="flex gap-3">
+                      <Checkbox
+                        className="mt-[3px]"
+                        checked={d.agree}
+                        onCheckedChange={(v) =>
+                          setValue("agree", v === true, { shouldValidate: true })
+                        }
+                        aria-invalid={errors.agree ? true : undefined}
+                        aria-describedby={errors.agree ? "partner-agree-error" : undefined}
+                      />
+                      <span>{f("agree")}</span>
+                    </Label>
+                    <FieldError id="partner-agree-error">{errors.agree?.message}</FieldError>
+                  </Field>
                   <p className="text-[15px] leading-[1.6]">
                     {f("privacy")}{" "}
                     <a

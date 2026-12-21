@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useMessages, useTranslations } from "use-intl";
 import { GuideMotion } from "./components/GuideMotion";
 import { Icon } from "./components/Icon";
-import { agents, tones, APP_URL, type GuideSlug, type IconName } from "./data";
+import { agentArt, agents, tones, APP_URL, type GuideSlug, type IconName } from "./data";
 import { localePath } from "./i18n";
 import { guideArt, toolLogos } from "./lib/guide-art";
 import { textLink, wrap } from "./lib/layout";
@@ -414,7 +414,7 @@ export function GuideContent({ slug }: { slug: GuideSlug }) {
           />
           <img
             className="absolute right-[-10%] bottom-[3%] w-1/4 animate-float-slow"
-            src={`/media/${agent.art}-320.webp`}
+            src={agentArt(agent.slug, 320)}
             width="320"
             height="320"
             alt=""

@@ -28,6 +28,11 @@
   --radius: 1.5rem;
   --primary-hover: var(--brand-fill-hover);
   --link: var(--brand);
+  /* Kit type: DM Sans for body and UI, Manrope for headlines. These replace the old Roboto,
+     Inter and Aeonik stacks that brand-tokens.css still carries. */
+  --font-brand: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-headline: "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-brand);
 }
 
 /* Dark, per the Revent-Source reference: navy-850 panels, 12% borders, inverted
@@ -67,8 +72,7 @@
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  /* Brand and marketing type is Roboto; the kit's --font-sans is Inter, for product UI. */
-  --font-heading: var(--font-brand);
+  --font-heading: var(--font-headline);
 }
 
 @layer base {

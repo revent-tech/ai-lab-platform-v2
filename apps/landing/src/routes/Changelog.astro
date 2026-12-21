@@ -7,7 +7,7 @@ import { cn } from "@repo/ui/lib/utils";
 import Page from "../components/Page.astro";
 import { Icon } from "../components/Icon.tsx";
 import { Static } from "../components/Static.tsx";
-import { APP_URL } from "../data.ts";
+import { APP_URL, agentArt } from "../data.ts";
 import { formatDate } from "../i18n/index.ts";
 import { releaseAgents, releaseArt, releasesFor, weekNumber } from "../lib/changelog.ts";
 import { block, gradientText, wrap } from "../lib/layout.ts";
@@ -21,6 +21,8 @@ const t = messages.changelog;
 const agentNames = messages.agents as Record<string, { name: string }>;
 const releases = releasesFor(await getCollection("changelog"), locale);
 const latest = releases[0];
+// In dev, remote images are plain <img>: a blocked or unreachable host must not break the page.
+const dev = import.meta.env.DEV;
 const path = localePath(locale, "/changelog");
 
 const categoryPill =
@@ -97,7 +99,7 @@ const prose = [
     <section class={cn(wrap, block)} aria-label={t.eyebrow}>
       <ol>
         {releases.map((r, i) => {
-          const { art, tone } = releaseArt(r);
+          const { artSrc, tone } = releaseArt(r);
           const cover = r.cover;
           return (
             <li
@@ -125,14 +127,22 @@ const prose = [
 
               <article aria-labelledby={`${r.week}-title`} class="min-w-0">
                 {cover ? (
-                  <Image
-                    src={cover.src}
-                    alt={cover.alt}
-                    inferSize
-                    widths={[640, 960, 1400]}
-                    sizes="(max-width: 900px) 90vw, 900px"
-                    class="aspect-[2/1] h-auto w-full rounded-[28px] border border-border bg-card object-cover max-[740px]:rounded-[20px]"
-                  />
+                  dev ? (
+                    <img
+                      src={cover.src}
+                      alt={cover.alt}
+                      class="aspect-[2/1] h-auto w-full rounded-[28px] border border-border bg-card object-cover max-[740px]:rounded-[20px]"
+                    />
+                  ) : (
+                    <Image
+                      src={cover.src}
+                      alt={cover.alt}
+                      inferSize
+                      widths={[640, 960, 1400]}
+                      sizes="(max-width: 900px) 90vw, 900px"
+                      class="aspect-[2/1] h-auto w-full rounded-[28px] border border-border bg-card object-cover max-[740px]:rounded-[20px]"
+                    />
+                  )
                 ) : (
                   <div
                     aria-hidden="true"
@@ -141,14 +151,14 @@ const prose = [
                   >
                     <img
                       class="absolute top-1/2 left-1/2 w-[29%] -translate-x-1/2 -translate-y-1/2 animate-float drop-shadow-[0_18px_12px_rgb(22_24_55/.12)] max-[740px]:w-[40%]"
-                      src={`/media/${art}-320.webp`}
+                      src={artSrc}
                       width="320"
                       height="320"
                       alt=""
                     />
                     <span
                       dir="ltr"
-                      class="absolute start-[4%] bottom-[7%] font-heading text-[clamp(15px,1.5vw,20px)] font-medium text-foreground/70"
+                      class="absolute start-[4%] bottom-[7%] font-heading text-[clamp(15px,1.5vw,20px)] font-[650] text-foreground/70"
                     >
                       {r.week.replace("-", " · ")}
                     </span>
@@ -175,7 +185,7 @@ const prose = [
                           >
                             <img
                               class="size-7"
-                              src={`/media/${a.art}-160.webp`}
+                              src={agentArt(a.slug, 160)}
                               width="160"
                               height="160"
                               alt=""
@@ -200,13 +210,17 @@ const prose = [
                       <p>{item.summary}</p>
                       {item.image && (
                         <p>
-                          <Image
-                            src={item.image.src}
-                            alt={item.image.alt}
-                            inferSize
-                            widths={[640, 960, 1400]}
-                            sizes="(max-width: 900px) 90vw, 900px"
-                          />
+                          {dev ? (
+                            <img src={item.image.src} alt={item.image.alt} />
+                          ) : (
+                            <Image
+                              src={item.image.src}
+                              alt={item.image.alt}
+                              inferSize
+                              widths={[640, 960, 1400]}
+                              sizes="(max-width: 900px) 90vw, 900px"
+                            />
+                          )}
                         </p>
                       )}
                     </>

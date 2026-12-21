@@ -1,0 +1,24 @@
+Revent AI Lab • Brand kit 02
+
+Extract the full folder. Open Start.html in a desktop browser. Files stay local unless you follow a link to the product. For a quick handoff, share Brand guide.pdf and Agent artwork.png.
+
+01   Look up the agent
+Search by name or department in Start.html. Use the matching form in every language. Download the 1600 px transparent PNG or 960 px WebP. Agent map.csv links each name to its file, accent and Blender scene. Scene numbers start at 01. Internal artwork IDs start at 0. Use the slug for integrations.
+
+02   Build a campaign
+Click Create on the agent, or open Campaign Studio.html. Agent spotlights lock the illustration. General campaigns allow a choice. Save the PNG before changing presets or closing. Use Marketing/Post planner.csv for all 26 graphics. Review Arabic drafts with an in-market writer. Check links and offers before publishing.
+
+03   Reuse a component
+Choose a theme in Start.html and copy the HTML. See Components/README.txt for integration. Identity contains the SVG originals, lockup exports, avatars and mark. Fonts includes desktop and web faces with licenses.
+
+04   Edit a video
+Use Reels/Reel guide.pdf, Storyboard.csv, safe-area overlays and transparent name labels. The English captions and scene stills are references from the existing CEO Brain edit. Use Source/Revent-Agent-Forms.blend in Blender 5.3. Frame 41 is the reference pose. Save edits to a copy before running the optional factory-startup build script, which regenerates the Blender file.
+
+05   Maintain the system
+Source/agents.json contains the assignments. Source/agents.js is the browser copy for offline use. Keep those, Agent map.csv and the embedded campaign data synchronized when making changes. Source includes brand colors and spacing. The original seven assignments remain for the featured agents. Scenes 08–14 replace duplicated forms in older work. This kit does not change the production website.
+
+06   Reusable forms · Edition 2.1
+Open Forms/index.html for the input library. See Forms/README.txt for setup, validation and integration notes.
+
+07   Interactive UI · Edition 2.2
+Open UI/index.html for 16 interactive examples. Choose Inputs in the separate Forms gallery for text, password, date, file and other fields. UI/README.txt explains the HTML, CSS, JavaScript and integration events.

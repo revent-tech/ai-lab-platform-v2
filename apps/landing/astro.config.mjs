@@ -29,9 +29,20 @@ for (const [name, value] of Object.entries({ PUBLIC_SITE_URL, PUBLIC_CDN_HOST })
     throw new Error(`Set ${name}. Locally, copy apps/landing/.env.example to apps/landing/.env.`);
 }
 const apiHost = new URL(APP_API_URL);
+// IMAGE_ORIGINS is optional: comma-separated origins to allow as well. Locally, the API can link
+// its media on another port than its own, such as http://localhost:3000.
+const extraHosts = (process.env.IMAGE_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+  .map((origin) => {
+    const url = new URL(origin);
+    return { protocol: url.protocol.slice(0, -1), hostname: url.hostname, port: url.port };
+  });
 const imageHosts = [
   { protocol: apiHost.protocol.slice(0, -1), hostname: apiHost.hostname, port: apiHost.port },
   { protocol: "https", hostname: PUBLIC_CDN_HOST },
+  ...extraHosts,
 ];
 
 export default defineConfig({

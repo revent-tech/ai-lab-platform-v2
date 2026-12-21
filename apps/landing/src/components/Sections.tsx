@@ -9,7 +9,7 @@ import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
-import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
+import { APP_URL, FOUNDER_CALL_URL, agentArt, type IconName } from "../data";
 import { formatDate, localePath, switchPath } from "../i18n";
 import { usePath } from "../lib/path";
 import type { TeaserRelease } from "../lib/changelog";
@@ -79,14 +79,14 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
               <div className="my-[15px] flex items-stretch gap-2.5">
                 <div className="flex-[1.5] rounded-xl bg-[color-mix(in_srgb,var(--color-brand-purple)_12%,var(--surface-base))] p-3">
                   <small className={caption}>{t("mock.attention")}</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.02em] max-[520px]:text-[15px]">
                     {t("mock.drafts")}
                   </strong>
                   <small className={caption}>{tAgents("growth-officer.name")}</small>
                 </div>
                 <div className="flex-1 rounded-xl bg-muted p-3">
                   <small className={caption}>{t("mock.installed")}</small>
-                  <strong className="text-[17px] font-medium tracking-[-0.01em] max-[520px]:text-[15px]">
+                  <strong className="text-[17px] font-medium tracking-[-0.02em] max-[520px]:text-[15px]">
                     8
                   </strong>
                 </div>
@@ -101,7 +101,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
                     className="w-8 max-[520px]:w-[26px]"
                     width="160"
                     height="160"
-                    src={`/media/${a.art}-160.webp`}
+                    src={agentArt(a.slug, 160)}
                     alt=""
                   />
                   <div>
@@ -125,7 +125,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
         {stats.map(([value, key]) => (
           <div
             key={key}
-            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-medium tracking-[-0.035em] not-first:border-s not-first:border-border max-[520px]:nth-3:border-0"
+            className="flex-1 text-center font-heading text-[clamp(42px,5vw,70px)] leading-[1.15] font-[650] tracking-[-0.035em] not-first:border-s not-first:border-border max-[520px]:nth-3:border-0"
           >
             {value}
             <small className={cn(caption, "pt-2.5 text-base max-[780px]:text-[13px]")}>

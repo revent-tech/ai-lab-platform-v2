@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revent Lab • Brand library</title><link rel="stylesheet" href="Components/brand.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161837;background:#f7f8fc;font:16px/1.5 "DM Sans",sans-serif;letter-spacing:-.02em}
+main,nav{width:min(1232px,92%);margin:auto}nav,section>div:first-child,.toolbar,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:22px 0;font-size:15px;font-weight:600}nav img{width:155px}a{color:#263b8c;text-decoration:none}nav a:hover,.links a:hover{text-decoration:underline}
+h1,h2,h3{font:660 clamp(36px,5.4vw,80px)/1.04 Manrope;letter-spacing:-.064em;margin:0}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:22px;letter-spacing:-.04em}
+.hero{padding:6% 5%;color:white;background:radial-gradient(ellipse at 85% 50%,#895cdf66,transparent 52%),#0b0c1a;border-radius:32px;position:relative;overflow:hidden}
+.hero p{max-width:470px;color:#b8bcd0;font-size:18px;margin:22px 0 30px}.hero>img{width:36%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+.hero a,nav .launch{border-radius:32px;display:inline-block;padding:13px 21px;background:#fff;font-weight:600;color:#161837}nav .launch{background:#263b8c;color:white}
+.hero a+a{background:none;color:white}section{padding-top:70px}section>p{color:#494e6e;margin-bottom:24px}
+.cards,.components,.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.agent,.cell,.tools>a{border:1px solid #16183714;border-radius:22px;padding:18px;background:white;min-width:0}
+.agent img{width:74%;display:block;margin:auto}.plate{border-radius:15px;background:color-mix(in srgb,var(--accent) 13%,white);padding:11px}
+.agent h3{margin-top:15px;font-size:19px}.agent small{color:#494e6e;font-size:13px}.agent p{margin:8px 0;font-family:'IBM Plex Sans Arabic';font-weight:600}
+.links{font-size:14px;display:flex;gap:15px;font-weight:600;padding-top:10px}.components{grid-template-columns:repeat(2,1fr)}
+.toolbar{background:#fff;border-radius:18px;padding:16px;margin:20px 0;justify-content:flex-start}
+select,button,input{border:1px solid #16183722;background:#fff;padding:10px 14px;font:inherit;border-radius:12px;max-width:100%;cursor:pointer;color:#161837}
+.cell{padding:12px}.preview{background:#eef0f7;border-radius:16px;min-height:194px;display:grid;align-items:center;justify-items:center;padding:24px}
+.preview:has([data-theme=dark]){background:#0b0c1a}.actions{padding:12px 8px 2px}.actions button{font-size:14px}.actions b{font-size:16px}
+.tools>a{display:grid;gap:10px;align-content:start;color:#161837}.tools>a:hover{border-color:#895cdf}.tools small{color:#494e6e}.tools{margin:24px 0}
+footer{padding:35px 0;color:#494e6e}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{font-size:14px}.swatches span{height:12px;width:12px;display:inline-block;border-radius:4px;margin-right:8px}
+#feedback{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#263b8c;color:white;border-radius:30px;padding:12px 24px}#feedback:empty{display:none}
+@media(max-width:980px){.cards,.tools{grid-template-columns:repeat(2,1fr)}.hero p{width:55%}.components{grid-template-columns:1fr}}
+@media(max-width:600px){.cards,.tools{grid-template-columns:1fr}.agent img{max-width:155px}.hero>img{position:static;transform:none;width:48%;display:block;margin:auto}.hero p{width:auto}.hero{padding:25px}.hero a{font-size:14px;padding:12px}nav{font-size:14px}.preview{padding:14px}.toolbar{align-items:start;flex-direction:column}}
+</style>
+<nav><img src="Identity/revent-lab-logo.svg" alt="Revent Lab"><a href="#agents">Agents</a><a href="#components">Components</a><a href="Forms/index.html">Forms ↗</a><a href="UI/index.html">UI library ↗</a><a href="#resources">Resources</a><a class="launch" href="Campaign Studio.html">Campaign Studio ↗</a></nav>
+<main><div class="hero"><img src="Artwork/Web/growth-officer.webp" alt=""><h1>Revent AI Lab<br>Brand library</h1><p>Choose an agent, download its artwork or start a campaign with the right illustration already in place.</p><a href="Brand guide.pdf">Brand guide ↗</a><a href="Reels/Reel guide.pdf">Reel guide ↗</a></div>
+<section id="agents"><div><h2>Agent artwork</h2><input id="search" type="search" placeholder="Find an agent or team" aria-label="Find an agent or team"></div>
+<p>Use the same form for each agent in every language. The number identifies the animated scene in Blender.</p>
+<div id="cards" class="cards"></div></section>
+<section id="components"><div><h2>Components</h2><a href="Components/brand.css" download>Download CSS ↓</a></div>
+<p>Choose an agent and theme. Copy a component into a page with the kit’s folder structure and the linked stylesheet. Use the pre-rendered PNGs for slides and video.</p>
+<div class="toolbar"><label>Agent <select id="pick"></select></label><label>Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><a href="Components/README.txt">Usage notes ↗</a></div>
+<div id="examples" class="components"></div></section>
+<section id="resources"><div><h2>Resources</h2></div><p>Click a color to copy its hex value.</p><div class="swatches"></div><div class="tools"><a href="UI/index.html"><h3>UI library ↗</h3><small>Tables, navigation, overlays and feedback</small></a><a href="Forms/index.html"><h3>Form controls ↗</h3><small>Fields, states and templates</small></a>
+<a href="Agent map.csv" download><h3>Agent map ↓</h3><small>Names, artwork IDs and file paths</small></a>
+<a href="Source/Revent-Agent-Forms.blend" download><h3>3D source ↓</h3><small>14 animated Blender scenes</small></a>
+<a href="Fonts/README.txt"><h3>Typefaces ↗</h3><small>Desktop and web font guide</small></a>
+<a href="Marketing/Post planner.csv" download><h3>Post planner ↓</h3><small>Captions, alt text and links</small></a>
+<a href="Reels/safe-portrait.png" download><h3>Reel overlay ↓</h3><small>1080 × 1920 transparent guide</small></a>
+<a href="Reels/Storyboard.csv" download><h3>Storyboard ↓</h3><small>Eight editable scenes</small></a>
+<a href="Marketing/Email template.html"><h3>Launch email ↗</h3><small>Editable HTML campaign</small></a>
+<a href="Source/agents.json"><h3>Agent data ↗</h3><small>English and Arabic labels</small></a></div></section>
+<footer>Revent AI Lab &nbsp; / &nbsp; Marketing kit 2.2</footer></main><div id="feedback" role="status"></div>
+<script src="Source/agents.js"></script><script src="Components/library.js"></script></html>

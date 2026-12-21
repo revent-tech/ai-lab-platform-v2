@@ -81,6 +81,13 @@ export const agents = [
 
 export type AgentSlug = (typeof agents)[number]["slug"];
 
+/**
+ * An agent's own illustration. `art` only picks the brand tone (see `tones`); the picture is the
+ * agent's dedicated form from the brand kit, in 640, 320 and 160 px.
+ */
+export const agentArt = (slug: AgentSlug, size?: 160 | 320) =>
+  `/media/agents/${slug}${size ? `-${size}` : ""}.webp`;
+
 export const featuredAgents = agents.slice(0, 7);
 
 /** The four "how it works" steps; copy is under `how.steps.<key>`. */

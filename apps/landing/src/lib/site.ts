@@ -21,6 +21,7 @@ export const PAGES: Record<string, string> = {
   security: "/security",
   partners: "/partners",
   customAgents: "/custom-agents",
+  changelog: "/changelog",
   ...Object.fromEntries(guides.map((slug) => [`guide:${slug}`, `/agents/${slug}`])),
 };
 

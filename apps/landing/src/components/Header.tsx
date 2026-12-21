@@ -39,7 +39,7 @@ const resources = [
   { href: "#updates", icon: "growth", key: "updates" },
   { href: "#faq", icon: "support", key: "faqs" },
   { href: "/security", icon: "shield", key: "security" },
-  { href: `${APP_URL}/changelog`, icon: "history", key: "changelog" },
+  { href: "/changelog", icon: "history", key: "changelog" },
   { href: FOUNDER_CALL_URL, icon: "hr", key: "founder" },
 ] as const satisfies readonly { href: string; icon: IconName; key: string }[];
 

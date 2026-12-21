@@ -11,10 +11,20 @@ try {
   // No .env file: use the environment as it is.
 }
 
-// The app API's host. Content from the API (src/content.config.ts) links images there, which
-// the build downloads and resizes.
+// Hosts that content from the app API (src/content.config.ts) links images on: the API itself
+// and the app's media CDN. The build downloads and resizes those images.
 const { APP_API_URL } = process.env;
 const apiHost = APP_API_URL ? new URL(APP_API_URL) : undefined;
+const imageHosts = apiHost
+  ? [
+      {
+        protocol: apiHost.protocol.slice(0, -1),
+        hostname: apiHost.hostname,
+        port: apiHost.port,
+      },
+      { protocol: "https", hostname: "cdn.reventailab.com" },
+    ]
+  : [];
 
 export default defineConfig({
   site: "https://ailab.revent.store",
@@ -26,15 +36,7 @@ export default defineConfig({
   },
   build: { inlineStylesheets: "never" },
   image: {
-    remotePatterns: apiHost
-      ? [
-          {
-            protocol: apiHost.protocol.slice(0, -1),
-            hostname: apiHost.hostname,
-            port: apiHost.port,
-          },
-        ]
-      : [],
+    remotePatterns: imageHosts,
   },
   // Markdown is only the changelog entries, which have no code blocks. Shiki's inline styles
   // would not work with the CSP below, so highlighting stays off.

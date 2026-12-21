@@ -45,15 +45,23 @@ const keepIfLoads = async (m: ApiMedia | undefined) => {
 /**
  * Releases from the app's changelog API, fetched once per language at build time, with ids
  * `<locale>/<week>`. A failing API fails the build rather than ship an old list, but an image
- * that does not load is left out with a warning.
+ * that does not load is left out with a warning. In `astro dev` an unreachable API only warns and
+ * the changelog is empty, so the rest of the site keeps working without the app running.
  */
 const changelog = defineCollection({
   loader: async () => {
     const fetchLocale = async (locale: "en" | "ar") => {
       const url = appApi("public/changelog", { locale });
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
-      const { releases } = (await res.json()) as { releases: ApiRelease[] };
+      let releases: ApiRelease[];
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
+        ({ releases } = (await res.json()) as { releases: ApiRelease[] });
+      } catch (error) {
+        if (!import.meta.env.DEV) throw error;
+        console.warn(`Changelog API unavailable, skipping the changelog in dev: ${url}`);
+        return [];
+      }
       return Promise.all(
         releases.map(async (r) => ({
           ...r,

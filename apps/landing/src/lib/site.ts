@@ -94,7 +94,7 @@ export function structuredData(page: string, locale: Locale, path: string, descr
 
 export const PRELOADED_FONTS: Record<Locale, string[]> = {
   en: [400, 500, 700].map((w) => `/fonts/roboto/roboto-latin-${w}-normal.woff2`),
-  ar: [400, 500, 700].map(
+  ar: [400, 500, 600, 700].map(
     (w) => `/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-${w}-normal.woff2`,
   ),
 };

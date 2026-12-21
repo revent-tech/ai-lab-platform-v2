@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
-import { APP_URL, agents, featuredAgents, tones } from "../data";
+import { APP_URL, agentArt, agents, featuredAgents, tones } from "../data";
 import { guideHref } from "../lib/guides";
 import { buttonRow, gradientText } from "../lib/layout";
 import { Icon, Svg } from "./Icon";
@@ -140,8 +140,8 @@ export function Hero({ paused, onTogglePaused }: Props) {
                 alt=""
                 width="640"
                 height="640"
-                src={`/media/${a.art}.webp`}
-                srcSet={`/media/${a.art}-320.webp 320w, /media/${a.art}.webp 640w`}
+                src={agentArt(a.slug)}
+                srcSet={`${agentArt(a.slug, 320)} 320w, ${agentArt(a.slug)} 640w`}
                 sizes="(max-width: 950px) 40vw, 20vw"
               />
               <strong className="relative text-start font-heading text-[calc(var(--w)*.084)] leading-[1.2] font-medium tracking-[-0.03em] text-balance max-[560px]:text-[calc(var(--w)*.083)]">

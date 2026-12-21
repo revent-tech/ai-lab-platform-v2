@@ -9,7 +9,7 @@ import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui/lib/utils";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
-import { APP_URL, FOUNDER_CALL_URL, type IconName } from "../data";
+import { APP_URL, FOUNDER_CALL_URL, agentArt, type IconName } from "../data";
 import { formatDate, localePath, switchPath } from "../i18n";
 import { usePath } from "../lib/path";
 import type { TeaserRelease } from "../lib/changelog";
@@ -101,7 +101,7 @@ export function Overview({ onStartTour }: { onStartTour: () => void }) {
                     className="w-8 max-[520px]:w-[26px]"
                     width="160"
                     height="160"
-                    src={`/media/${a.art}-160.webp`}
+                    src={agentArt(a.slug, 160)}
                     alt=""
                   />
                   <div>

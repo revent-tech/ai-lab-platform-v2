@@ -31,6 +31,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 
 - **Tailwind v4 utility classes first.** Class names must be literal strings, since Tailwind cannot detect composed ones. CSS files hold only theme tokens, `@font-face` and base typography.
 - **Reusable primitives go in `packages/ui`; page-specific code stays in `apps/landing`.** Components follow shadcn (new-york) conventions on the `radix-ui` package; write them by hand, not through the CLI.
+- **The full brand kit is stored in `docs/brand-kit/v2.2/`** (see `docs/brand-kit/README.md` for what differs from the repo). Check it before any brand decision.
 - **Follow the Revent brand kit.** Colors come from the vendored `packages/ui/src/styles/brand-tokens.css`: use its variables, never raw hex values, and never sample colors by eye. Do not edit that file by hand; re-copy it from the kit.
 - Brand type is Roboto (IBM Plex Sans Arabic for Arabic). White text goes only on `*-fill` tokens, such as `--brand-fill`. Copy is in sentence case.
 - Embed `revent-lab-logo.svg` on light surfaces and `revent-lab-logo-dark.svg` on dark ones (both from the kit); never redraw, recolor, mirror or rotate it. If the palette lacks a color you need, ask instead of inventing one.

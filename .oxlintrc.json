@@ -2,5 +2,5 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react"],
   "categories": { "correctness": "error" },
-  "ignorePatterns": ["out/**", "build/**", "dist/**"]
+  "ignorePatterns": ["out/**", "build/**", "dist/**", "docs/brand-kit/**"]
 }

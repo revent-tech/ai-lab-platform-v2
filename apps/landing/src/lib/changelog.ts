@@ -1,4 +1,4 @@
-import { agents, tones } from "../data.ts";
+import { agentArt, agents, tones } from "../data.ts";
 import type { Locale } from "./site.ts";
 
 export type Category = "feature" | "improvement" | "fix";
@@ -97,6 +97,11 @@ export const releaseAgents = (slugs: readonly string[]) =>
  * from the week number so neighbouring releases differ.
  */
 export function releaseArt(release: { week: string; agents: readonly string[] }) {
-  const art = releaseAgents(release.agents)[0]?.art ?? weekNumber(release.week) % tones.length;
-  return { art, tone: tones[art]! };
+  const agent = releaseAgents(release.agents)[0];
+  const art = agent?.art ?? weekNumber(release.week) % tones.length;
+  return {
+    art,
+    artSrc: agent ? agentArt(agent.slug, 320) : `/media/${art}-320.webp`,
+    tone: tones[art]!,
+  };
 }

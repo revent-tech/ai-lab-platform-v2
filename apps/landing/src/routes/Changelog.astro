@@ -7,7 +7,7 @@ import { cn } from "@repo/ui/lib/utils";
 import Page from "../components/Page.astro";
 import { Icon } from "../components/Icon.tsx";
 import { Static } from "../components/Static.tsx";
-import { APP_URL } from "../data.ts";
+import { APP_URL, agentArt } from "../data.ts";
 import { formatDate } from "../i18n/index.ts";
 import { releaseAgents, releaseArt, releasesFor, weekNumber } from "../lib/changelog.ts";
 import { block, gradientText, wrap } from "../lib/layout.ts";
@@ -97,7 +97,7 @@ const prose = [
     <section class={cn(wrap, block)} aria-label={t.eyebrow}>
       <ol>
         {releases.map((r, i) => {
-          const { art, tone } = releaseArt(r);
+          const { artSrc, tone } = releaseArt(r);
           const cover = r.cover;
           return (
             <li
@@ -141,7 +141,7 @@ const prose = [
                   >
                     <img
                       class="absolute top-1/2 left-1/2 w-[29%] -translate-x-1/2 -translate-y-1/2 animate-float drop-shadow-[0_18px_12px_rgb(22_24_55/.12)] max-[740px]:w-[40%]"
-                      src={`/media/${art}-320.webp`}
+                      src={artSrc}
                       width="320"
                       height="320"
                       alt=""
@@ -175,7 +175,7 @@ const prose = [
                           >
                             <img
                               class="size-7"
-                              src={`/media/${a.art}-160.webp`}
+                              src={agentArt(a.slug, 160)}
                               width="160"
                               height="160"
                               alt=""

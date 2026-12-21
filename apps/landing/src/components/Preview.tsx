@@ -1,7 +1,7 @@
 import { Button } from "@repo/ui/components/button";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import { agents, type IconName } from "../data";
+import { agentArt, type IconName } from "../data";
 import { Icon, Svg } from "./Icon";
 
 const row = "flex items-center gap-[13px] border-b border-border py-4";
@@ -62,7 +62,7 @@ export function Preview({ step }: { step: number }) {
               alt=""
               width="160"
               height="160"
-              src={`/media/${agents[0]?.art}-160.webp`}
+              src={agentArt("growth-officer", 160)}
             />
             {tAgents("growth-officer.name")}
           </div>

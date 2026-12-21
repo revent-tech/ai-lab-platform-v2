@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { localePath } from "../i18n";
 import { guideHref } from "../lib/guides";
-import { agents, departments } from "../data";
+import { agentArt, agents, departments } from "../data";
 import { anchor, block, buttonRow, wrap } from "../lib/layout";
 import { proAgents } from "../pricing";
 import { Icon } from "./Icon";
@@ -51,7 +51,7 @@ export function Catalog() {
                   alt=""
                   width="160"
                   height="160"
-                  src={`/media/${a.art}-160.webp`}
+                  src={agentArt(a.slug, 160)}
                 />
                 <Icon name="up" className="absolute end-[22px] top-6" />
                 <h3>{tAgents(`${a.slug}.name`)}</h3>

@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # Builds and serves the landing site. Build from the repository root, since the app depends on
 # the workspace packages:
 #
@@ -36,7 +38,17 @@ ARG PUBLIC_CDN_HOST
 ARG PUBLIC_NOINDEX
 ARG PUBLIC_TURNSTILE_SITE_KEY
 ENV PUBLIC_APP_URL=$PUBLIC_APP_URL PUBLIC_SITE_URL=$PUBLIC_SITE_URL PUBLIC_CDN_HOST=$PUBLIC_CDN_HOST PUBLIC_NOINDEX=$PUBLIC_NOINDEX PUBLIC_TURNSTILE_SITE_KEY=$PUBLIC_TURNSTILE_SITE_KEY
-RUN bun run --cwd apps/landing build
+# Sentry, all optional. Without PUBLIC_SENTRY_DSN the site ships no Sentry code.
+# PUBLIC_SENTRY_ENVIRONMENT: "staging" on staging; defaults to "production".
+# PUBLIC_SENTRY_RELEASE: the version errors are filed under, such as the commit SHA.
+ARG PUBLIC_SENTRY_DSN
+ARG PUBLIC_SENTRY_ENVIRONMENT
+ARG PUBLIC_SENTRY_RELEASE
+ENV PUBLIC_SENTRY_DSN=$PUBLIC_SENTRY_DSN PUBLIC_SENTRY_ENVIRONMENT=$PUBLIC_SENTRY_ENVIRONMENT PUBLIC_SENTRY_RELEASE=$PUBLIC_SENTRY_RELEASE
+# SENTRY_AUTH_TOKEN is a build secret, not an argument, so it stays out of the image's history.
+# With it, the build uploads source maps to Sentry and deletes them from dist.
+RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN \
+  bun run --cwd apps/landing build
 
 FROM nginx:1.27-alpine
 RUN rm /etc/nginx/conf.d/default.conf && mkdir -p /etc/nginx/snippets

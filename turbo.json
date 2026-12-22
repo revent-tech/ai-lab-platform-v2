@@ -6,6 +6,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "env": ["APP_API_URL"],
+      "passThroughEnv": ["SENTRY_AUTH_TOKEN"],
       "outputs": ["dist/**"]
     },
     "check-types": {

@@ -1,4 +1,5 @@
 import react from "@astrojs/react";
+import sentry from "@sentry/astro/integration";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
@@ -40,6 +41,25 @@ if (!PUBLIC_APP_URL)
 const appOrigin = new URL(PUBLIC_APP_URL).origin;
 const turnstileOrigin = PUBLIC_TURNSTILE_SITE_KEY ? ["https://challenges.cloudflare.com"] : [];
 
+// Sentry is optional: without a DSN, no Sentry code reaches the pages. Source maps are made and
+// uploaded only when the build has a token, and are then deleted from dist.
+const { PUBLIC_SENTRY_DSN, PUBLIC_SENTRY_RELEASE, SENTRY_AUTH_TOKEN } = process.env;
+const sentryOrigin = PUBLIC_SENTRY_DSN ? [new URL(PUBLIC_SENTRY_DSN).origin] : [];
+const sentryIntegration = () =>
+  sentry({
+    org: "revent-jp",
+    project: "ai-lab-landing",
+    authToken: SENTRY_AUTH_TOKEN,
+    // The pages are static, so there is no server to watch.
+    enabled: { client: true, server: false },
+    clientInitPath: fileURLToPath(new URL("./src/sentry.client.ts", import.meta.url)),
+    // src/sentry.client.ts sets the release; injecting it would add an inline script.
+    release: { name: PUBLIC_SENTRY_RELEASE || undefined, inject: false },
+    sourcemaps: { upload: !!SENTRY_AUTH_TOKEN, injectDebugIds: !!SENTRY_AUTH_TOKEN },
+    bundleSizeOptimizations: { excludeDebugStatements: true },
+    telemetry: false,
+  });
+
 const apiHost = new URL(APP_API_URL);
 // IMAGE_ORIGINS is optional: comma-separated origins to allow as well. Locally, the API can link
 // its media on another port than its own, such as http://localhost:3000.
@@ -59,7 +79,7 @@ const imageHosts = [
 
 export default defineConfig({
   site: PUBLIC_SITE_URL,
-  integrations: [react()],
+  integrations: [react(), ...(PUBLIC_SENTRY_DSN ? [sentryIntegration()] : [])],
   i18n: {
     locales: ["en", "ar"],
     defaultLocale: "en",
@@ -77,7 +97,7 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        `connect-src 'self' ${[appOrigin, ...turnstileOrigin].join(" ")}`,
+        `connect-src 'self' ${[appOrigin, ...turnstileOrigin, ...sentryOrigin].join(" ")}`,
         ...(turnstileOrigin.length ? [`frame-src ${turnstileOrigin.join(" ")}`] : []),
         "object-src 'none'",
         "base-uri 'self'",

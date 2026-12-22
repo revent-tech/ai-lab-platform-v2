@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { onFormFailure } from "../lib/form-failure.ts";
 import {
   getPartnerTerms,
   submitBespokeLead,
@@ -50,6 +51,23 @@ describe("submitting a form", () => {
   it("reports an unreachable app as a network error", async () => {
     unreachable();
     expect(await submitBespokeLead(lead)).toEqual({ ok: false, error: "network" });
+  });
+
+  it("reports a failure without anything the visitor typed", async () => {
+    const listen = vi.fn();
+    onFormFailure(listen);
+    answer({ ok: true });
+    await submitBespokeLead(lead);
+    expect(listen).not.toHaveBeenCalled();
+
+    answer({ error: "captcha" }, 400);
+    await submitBespokeLead(lead);
+    unreachable();
+    await submitBespokeLead(lead);
+    expect(listen.mock.calls).toEqual([
+      [{ endpoint: "bespoke-leads", error: "captcha", status: 400 }],
+      [{ endpoint: "bespoke-leads", error: "network" }],
+    ]);
   });
 });
 

@@ -17,6 +17,7 @@
     "@astrojs/react": "^7.1.10",
     "@hookform/resolvers": "^7.0.24",
     "@repo/ui": "*",
+    "@sentry/astro": "^11.29.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "react": "^19.3.1",

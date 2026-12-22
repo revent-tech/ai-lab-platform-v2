@@ -40,10 +40,11 @@ Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/too
 Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/styles/global.css`).
 
 - **Reusable primitives** (button, badge, dialog, accordion) live in `packages/ui/src/components`. Page-specific components stay in `apps/landing`.
-- **Brand tokens** come from the Revent brand kit and are vendored in `packages/ui/src/styles/brand-tokens.css` (a copy of the kit's `tokens.css`). Do not edit it by hand: re-copy it from the kit when the kit version changes. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values.
-- **Theme:** the page uses the kit's light theme (`data-theme="light"` on `<html>`). `packages/ui/src/styles/globals.css` maps the shadcn variable names onto the kit's semantic tokens.
-- **Type:** Roboto for brand and marketing pages, IBM Plex Sans Arabic for Arabic. Font files are vendored from the kit in `apps/landing/public/fonts`.
-- **Logo:** embed `apps/landing/public/media/revent-lab-logo.svg` (from the kit). Never redraw or recolor it.
+- **Brand kit:** the full Revent kit is in `docs/brand-kit/v2.2/`; see [docs/brand-kit/README.md](docs/brand-kit/README.md) for what differs from the repo. Check it before any brand decision.
+- **Brand tokens** are vendored in `packages/ui/src/styles/brand-tokens.css`. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values, and do not edit it by hand. Kit v2.2 no longer ships that file, so when the kit changes, update its values from the kit's `Source/brand-tokens.json`.
+- **Theme:** light and dark, set as `data-theme` on `<html>`. It follows the system setting until the visitor chooses, and the choice is shared with the app (`revent.theme`). `packages/ui/src/styles/globals.css` maps the shadcn variable names onto the kit's semantic tokens.
+- **Type:** Manrope for headlines, DM Sans for body and UI, IBM Plex Sans Arabic for Arabic. Font files are vendored from the kit in `apps/landing/public/fonts`.
+- **Logo:** embed `apps/landing/public/media/revent-lab-logo.svg` on light surfaces and `revent-lab-logo-dark.svg` on dark ones (both from the kit). Never redraw or recolor them.
 
 ## Commands
 
@@ -82,7 +83,7 @@ The landing is deployed on [Dokploy](https://dokploy.com/) as the **Landing** ap
 - **Source:** GitHub `revent-tech/ai-lab-platform-v2`, branch `main`.
 - **Build:** Dockerfile `apps/landing/Dockerfile`, build context `/` (the repo root). It builds the static site with Bun and serves `dist/` with nginx on port 80. Nginx only sets `frame-ancestors`; the rest of the CSP comes from Astro.
 - **Auto deploy:** off. Pushing to `main` does not deploy; deploy by hand (see below).
-- **Changelog:** the build argument `APP_API_URL` is required: set it to the app's API base, `https://ailab.revent.store/api`. The build reads `/changelog` and the home page's updates from its `public/changelog` endpoint, in English and Arabic, and copies their images into the site; without it, the build stops. The page changes only when the landing is rebuilt, so deploy after publishing a new edition. Locally, copy `apps/landing/.env.example` to `apps/landing/.env` (`bun run dev` needs it too).
+- **App data:** the build argument `APP_API_URL` is required: set it to the app's API base, `https://ailab.revent.store/api`. The build reads plans, prices, agent tiers and the plan comparison from its `public/pricing` endpoint, and stops if that fails or has an unexpected shape, so a price change needs a new deploy. It also reads `/changelog` and the home page's updates from its `public/changelog` endpoint, in English and Arabic, and copies their images into the site; without `APP_API_URL`, or if the endpoint fails, the build stops. The changelog changes only when the landing is rebuilt, so deploy after publishing a new edition. Locally, copy `apps/landing/.env.example` to `apps/landing/.env` (`bun run dev` needs it too).
 - **Environment URLs:** build arguments `PUBLIC_APP_URL` (the app's origin), `PUBLIC_SITE_URL` (this site's origin, used for canonical links, sitemap and robots.txt) and `PUBLIC_CDN_HOST` (the media CDN's hostname) are required too. Staging and production differ only in these and `APP_API_URL`; values are inlined at build time, so each environment is its own build. Set `PUBLIC_TURNSTILE_SITE_KEY` (the Cloudflare Turnstile site key the app uses) wherever the app has a `TURNSTILE_SECRET_KEY`: the forms render the check only when it is set, and the app refuses submissions without a token. Set the optional `PUBLIC_NOINDEX=true` on staging: pages get a `noindex` tag and `robots.txt` disallows everything. See `apps/landing/.env.example`.
 - **Live site:** <https://ailab.revent.store>
 

@@ -12,6 +12,10 @@ bunx turbo dev --filter=landing
 - `src/locales/en.json` and `ar.json` hold every message; `bun run check-locales` fails when they drift.
 - `astro.config.mjs` turns on `security.csp`, so each page carries its own hashed policy.
 
+## Sentry
+
+`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-failure.ts`.
+
 ## App API
 
 Each endpoint the landing calls is a function in `src/services`, taking a typed request and returning a typed promise. The base URLs come from the environment (see [.env.example](.env.example)).

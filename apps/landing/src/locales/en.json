@@ -3567,7 +3567,7 @@
         [
           "Sentry",
           "Error monitoring",
-          "Error reports from our servers and from the browser. Personal-data capture is switched off, and Sentry runs no session recording (product analytics is PostHog, above)."
+          "Error reports from our servers and from the browser, plus page-load timings and notices of failed form submissions from this website, with the browser, operating system and an approximate location. Personal-data capture is switched off, and Sentry runs no session recording (product analytics is PostHog, above)."
         ],
         [
           "GitHub",
@@ -3628,7 +3628,7 @@
         "Self-serve deletion with cryptographic erasure and token revocation",
         "Dependency and secret scanning on every change, plus a weekly sweep",
         "Signature-verified webhooks and Stripe-hosted payments",
-        "Server-side-only error monitoring with personal-data capture off"
+        "Error monitoring with personal-data capture and session recording off"
       ],
       "nextTitle": "What we are building next",
       "next": [

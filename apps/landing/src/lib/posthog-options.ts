@@ -23,7 +23,9 @@ export const posthogOptions = (environment: string) =>
     // The EU cloud, which the security page names.
     api_host: "https://eu.i.posthog.com",
     defaults: "2026-08-30",
-    // Page speed is off in the project's settings, so it is turned on here.
+    // Heatmaps and page speed are off in the project's settings, so they are turned on here.
+    // Which pages have a heatmap is chosen in PostHog.
+    capture_heatmaps: true,
     capture_performance: { web_vitals: true, network_timing: true },
     // Sentry handles errors.
     capture_exceptions: false,

@@ -3,7 +3,8 @@
  * PUBLIC_SENTRY_DSN is set (see astro.config.mjs).
  */
 import * as Sentry from "@sentry/astro";
-import { onFormFailure } from "./lib/form-failure.ts";
+import { onTrack } from "./lib/events.ts";
+import { onReplayLink } from "./lib/replay-link.ts";
 import { sentryOptions } from "./lib/sentry-options.ts";
 
 Sentry.init(
@@ -15,4 +16,7 @@ Sentry.init(
   }),
 );
 
-onFormFailure((failure) => Sentry.logger.warn("Form submission failed", failure));
+onTrack((name, properties) => {
+  if (name === "form_failed") Sentry.logger.warn("Form submission failed", { ...properties });
+});
+onReplayLink((url) => Sentry.setContext("PostHog", { recording: url }));

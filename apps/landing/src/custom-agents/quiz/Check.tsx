@@ -1,6 +1,7 @@
 import { Card } from "@repo/ui/components/card";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
+import { track } from "@/lib/events.ts";
 import { quizComplete, STEPS, updateQuiz, useQuiz } from "../store.ts";
 import { QuizHeader } from "./QuizHeader.tsx";
 import { QuizQuestion } from "./QuizQuestion.tsx";
@@ -25,6 +26,7 @@ export function Check() {
   }, [q.step]);
   const go = (step: number) => {
     moved.current = true;
+    if (step > q.step) track("form_step_completed", { form: "quiz", step });
     updateQuiz({ step });
   };
 

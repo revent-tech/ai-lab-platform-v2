@@ -14,7 +14,13 @@ bunx turbo dev --filter=landing
 
 ## Sentry
 
-`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-failure.ts`.
+`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/events.ts`.
+
+`src/posthog.client.ts` starts PostHog once the page is idle, in builds that have `PUBLIC_POSTHOG_KEY`. The dev server never loads it. The options are in `src/lib/posthog-options.ts`, and the SDK and its session recorder are bundled, so the CSP allows no outside scripts.
+
+- **Events** are listed in `src/lib/events.ts`; report one with `track("name", { … })`. `src/lib/track-page.ts` reports page types, clicks on calls to action, videos (`data-track` on the `<video>`) and forms (`data-track` on the `<form>`) without changes to each component. Never put anything a visitor typed in a property.
+- **Labels:** the PostHog project also holds the older app's events, so every event carries `app: landing-v2`, `environment` (from `PUBLIC_SENTRY_ENVIRONMENT`) and `language`. Filter on `app` in every PostHog insight.
+- **Recordings** run in production only, with typing masked. Give an element that repeats typed text the `ph-no-capture` class. Addresses lose their query strings before anything is sent, as the security page says.
 
 ## App API
 

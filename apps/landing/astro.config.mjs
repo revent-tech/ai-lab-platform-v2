@@ -60,6 +60,22 @@ const sentryIntegration = () =>
     telemetry: false,
   });
 
+// PostHog is optional too, and off in the dev server even with a key: only a build gets the script.
+const { PUBLIC_POSTHOG_KEY } = process.env;
+const posthogOrigins = PUBLIC_POSTHOG_KEY
+  ? ["https://eu.i.posthog.com", "https://eu-assets.i.posthog.com"]
+  : [];
+const posthogIntegration = {
+  name: "posthog",
+  hooks: {
+    "astro:config:setup": ({ command, injectScript }) => {
+      if (command !== "build") return;
+      const script = fileURLToPath(new URL("./src/posthog.client.ts", import.meta.url));
+      injectScript("page", `import ${JSON.stringify(script)};`);
+    },
+  },
+};
+
 const apiHost = new URL(APP_API_URL);
 // IMAGE_ORIGINS is optional: comma-separated origins to allow as well. Locally, the API can link
 // its media on another port than its own, such as http://localhost:3000.
@@ -79,7 +95,11 @@ const imageHosts = [
 
 export default defineConfig({
   site: PUBLIC_SITE_URL,
-  integrations: [react(), ...(PUBLIC_SENTRY_DSN ? [sentryIntegration()] : [])],
+  integrations: [
+    react(),
+    ...(PUBLIC_SENTRY_DSN ? [sentryIntegration()] : []),
+    ...(PUBLIC_POSTHOG_KEY ? [posthogIntegration] : []),
+  ],
   i18n: {
     locales: ["en", "ar"],
     defaultLocale: "en",
@@ -97,7 +117,7 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        `connect-src 'self' ${[appOrigin, ...turnstileOrigin, ...sentryOrigin].join(" ")}`,
+        `connect-src 'self' ${[appOrigin, ...turnstileOrigin, ...sentryOrigin, ...posthogOrigins].join(" ")}`,
         ...(turnstileOrigin.length ? [`frame-src ${turnstileOrigin.join(" ")}`] : []),
         "object-src 'none'",
         "base-uri 'self'",

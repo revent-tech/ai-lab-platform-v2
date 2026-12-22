@@ -7,7 +7,8 @@ import { PIcon } from "@/components/marketing/icons.tsx";
 /**
  * What a form shows once the app has stored the submission: who it came from, where the reply
  * goes, and three ways to move things along (a calendar slot, WhatsApp, email) so the visitor is
- * not left waiting. `text` is the form's own next-step sentence.
+ * not left waiting. `text` is the form's own next-step sentence. It repeats what was typed, so
+ * `ph-no-capture` keeps it out of session recordings.
  */
 export function SubmitSuccess({
   name,
@@ -31,7 +32,7 @@ export function SubmitSuccess({
   }, []);
 
   return (
-    <div className="rounded-[18px] border border-border bg-secondary p-[clamp(20px,2.4vw,30px)]">
+    <div className="ph-no-capture rounded-[18px] border border-border bg-secondary p-[clamp(20px,2.4vw,30px)]">
       <span className="grid size-10 place-items-center rounded-full bg-[color-mix(in_srgb,var(--status-success)_16%,transparent)] text-(--status-success)">
         <PIcon name="check" className="size-[18px]" />
       </span>

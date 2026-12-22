@@ -34,6 +34,7 @@ export function ApplyForm() {
     <Card asChild>
       <form
         ref={form}
+        data-track="partner-applications"
         onSubmit={submit}
         noValidate
         autoComplete="off"

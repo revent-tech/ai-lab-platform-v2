@@ -28,6 +28,7 @@ export function Overview({
         </DialogTitle>
         <DialogDescription className="sr-only">{t("dialogText")}</DialogDescription>
         <video
+          data-track="overview"
           className="block aspect-video max-h-[74dvh] w-full bg-black"
           controls
           autoPlay

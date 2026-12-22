@@ -16,6 +16,7 @@ export function Tour() {
       </Badge>
       <h2>{t("title")}</h2>
       <video
+        data-track="tour"
         className="mx-auto aspect-video w-full max-w-[1010px] rounded-3xl bg-night shadow-[0_24px_60px_rgb(22_24_55/.14)] max-[780px]:rounded-xl"
         controls
         playsInline

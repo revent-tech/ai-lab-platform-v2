@@ -14,7 +14,7 @@ bunx turbo dev --filter=landing
 
 ## Sentry
 
-`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Session Replay and personal-data capture stay off, because the security page says so: change that page's text (`security` in both locale files) along with them. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-failure.ts`.
+`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-failure.ts`.
 
 ## App API
 

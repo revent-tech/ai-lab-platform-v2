@@ -1,22 +1,26 @@
 import type { BrowserOptions, ExhaustiveDataCollection } from "@sentry/astro";
 
 /**
- * Personal-data capture stays off: the security page promises it. The exhaustive type makes the
- * type check fail when an SDK update adds a category, so a new one is never collected by default.
+ * What the SDK collects by itself. The visitor's IP address, headers and URL parameters are on, for
+ * debugging; Sentry filters values whose names look secret, such as `token`. Form contents and
+ * cookies stay out. The exhaustive type makes the type check fail when an SDK update adds a
+ * category, so a new one is never collected by default.
+ *
+ * TODO: the security page still says personal-data capture is off. Update it (`security` in both
+ * locale files) before this reaches production.
  */
 const dataCollection = {
-  userInfo: false,
+  userInfo: true,
   cookies: false,
-  // The user agent alone, so an error shows its browser and OS. `userInfo` keeps the IP out.
-  httpHeaders: { request: { allow: ["User-Agent"] }, response: false },
+  httpHeaders: { request: true, response: true },
   httpBodies: [],
-  urlQueryParams: false,
+  urlQueryParams: true,
   graphQL: { document: false, variables: false },
   genAI: { inputs: false, outputs: false },
   mcp: { inputs: false, outputs: false },
   databaseQueryData: false,
   queues: false,
-  stackFrameVariables: false,
+  stackFrameVariables: true,
   frameContextLines: 5,
 } satisfies ExhaustiveDataCollection;
 

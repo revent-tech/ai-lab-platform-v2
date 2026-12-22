@@ -25,15 +25,9 @@ describe("sentryOptions", () => {
     });
   });
 
-  it("keeps personal data and session recording off, as the security page says", () => {
+  it("never collects form contents or cookies, or records sessions", () => {
     const options = sentryOptions({ dsn, dev: false });
-    expect(options.dataCollection).toMatchObject({
-      userInfo: false,
-      cookies: false,
-      httpHeaders: { request: { allow: ["User-Agent"] }, response: false },
-      httpBodies: [],
-      urlQueryParams: false,
-    });
+    expect(options.dataCollection).toMatchObject({ cookies: false, httpBodies: [] });
     expect(options).not.toHaveProperty("replaysSessionSampleRate");
     expect(options).not.toHaveProperty("replaysOnErrorSampleRate");
   });

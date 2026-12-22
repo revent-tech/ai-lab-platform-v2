@@ -2,6 +2,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
+import { pricingData } from "./pricing-plugin.mjs";
 
 // Astro runs under Node, which does not read .env by itself. Values already in the environment
 // win, so a deploy's build arguments override the file.
@@ -92,7 +93,7 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), pricingData(APP_API_URL)],
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },

@@ -1,6 +1,6 @@
 import { Button } from "@repo/ui/components/button";
 import { useTranslations } from "use-intl";
-import type { PartnerTerms } from "@/lib/forms-api.ts";
+import type { PartnerTermsResponse } from "@/services/forms-service.ts";
 
 /** The terms as the app has them: the list, a loading line, or a way to try again. */
 export function TermsList({
@@ -8,7 +8,7 @@ export function TermsList({
   onRetry,
 }: {
   /** `undefined` while loading, `null` when they could not be read. */
-  terms: PartnerTerms | null | undefined;
+  terms: PartnerTermsResponse | null | undefined;
   onRetry: () => void;
 }) {
   const t = useTranslations("partnersApply");

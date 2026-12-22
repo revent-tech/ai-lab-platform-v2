@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TURNSTILE_SITE_KEY } from "./env.ts";
-import { postForm, type FormError, type FormResult } from "./forms-api.ts";
+import type { FormError, FormResponse, SpamFields } from "../services/forms-service.ts";
 
 export type SubmitStatus = "idle" | "sending" | "sent";
 
@@ -8,7 +8,9 @@ export type SubmitStatus = "idle" | "sending" | "sent";
  * Sending a form to the app: the status, the last error, and the anti-spam inputs (the honeypot
  * and the Turnstile token) that go with every attempt.
  */
-export function useSubmission(endpoint: "bespoke-leads" | "partner-applications") {
+export function useSubmission<Request extends SpamFields>(
+  submit: (request: Request) => Promise<FormResponse>,
+) {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [error, setError] = useState<FormError | "">("");
   const [token, setToken] = useState<string | null>(null);
@@ -18,10 +20,10 @@ export function useSubmission(endpoint: "bespoke-leads" | "partner-applications"
   // The Turnstile script could not load, so no token will come: let the visitor try anyway.
   const [captchaUnavailable, setCaptchaUnavailable] = useState(false);
 
-  const send = async (body: object): Promise<FormResult> => {
+  const send = async (body: Request): Promise<FormResponse> => {
     setStatus("sending");
     setError("");
-    const result = await postForm(endpoint, { ...body, fax, captchaToken: token ?? undefined });
+    const result = await submit({ ...body, fax, captchaToken: token ?? undefined });
     if (result.ok) {
       setStatus("sent");
     } else {
@@ -48,4 +50,5 @@ export function useSubmission(endpoint: "bespoke-leads" | "partner-applications"
   };
 }
 
-export type Submission = ReturnType<typeof useSubmission>;
+/** Everything but `send`, for the fields that only show a submission's state. */
+export type Submission = Omit<ReturnType<typeof useSubmission>, "send">;

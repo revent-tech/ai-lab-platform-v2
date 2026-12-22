@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import { fetchPartnerTerms, type PartnerTerms } from "@/lib/forms-api.ts";
+import { getPartnerTerms, type PartnerTermsResponse } from "@/services/forms-service.ts";
 
 /**
  * The terms come from the app, which records consent against their version: `undefined` while
  * loading, `null` when they could not be read.
  */
 export function usePartnerTerms(lang: "en" | "ar") {
-  const [terms, setTerms] = useState<PartnerTerms | null | undefined>(undefined);
+  const [terms, setTerms] = useState<PartnerTermsResponse | null | undefined>(undefined);
 
   const reload = () => {
     setTerms(undefined);
-    void fetchPartnerTerms(lang).then(setTerms);
+    void getPartnerTerms({ locale: lang }).then(setTerms);
   };
   useEffect(() => {
     let current = true;
-    void fetchPartnerTerms(lang).then((value) => current && setTerms(value));
+    void getPartnerTerms({ locale: lang }).then((value) => current && setTerms(value));
     return () => {
       current = false;
     };

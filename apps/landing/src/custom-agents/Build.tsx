@@ -1,7 +1,7 @@
 import { cn } from "@repo/ui/lib/utils";
 import { anchor, block, split, wrap } from "@/lib/layout.ts";
-import { BriefForm } from "./build/BriefForm.tsx";
-import { BuildIntro } from "./build/BuildIntro.tsx";
+import { BriefForm } from "./brief/BriefForm.tsx";
+import { BuildIntro } from "./brief/BuildIntro.tsx";
 
 /** What happens next, and a short brief to send to the team, with the check's answers added. */
 export function Build() {

@@ -1,6 +1,6 @@
 import { cn } from "@repo/ui/lib/utils";
 import { useTranslations } from "use-intl";
-import type { FormError } from "@/lib/forms-api.ts";
+import type { FormError } from "@/services/forms-service.ts";
 
 /** Why a send failed, with the visitor's mail app as the way round it. */
 export function SubmitError({

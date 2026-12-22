@@ -1,26 +1,35 @@
+import pricing from "virtual:pricing";
 import { agents, type AgentSlug } from "./data";
 
 /**
- * TODO(pricing): Replace these hardcoded plans with the app's live ones. The app reads them
- * from its database (`planConfigs`, the yearly-billing flag and the tier catalog; see
- * src/app/pricing/page.tsx in ai-lab-platform). Expose them from the app, for example as
- * GET /api/public/pricing, and fetch them at build time, so a price change needs no edit here.
- *
- * Copied from https://ailab.revent.store/pricing on 2026-12-15. Prices are whole US dollars.
+ * Plans, agent tiers and plan features come from the app's `GET /public/pricing`, fetched when the
+ * site is built or started (see pricing-plugin.mjs), so a price change needs a rebuild but no edit
+ * here. Prices are whole US dollars; `yearly` is the total for the year.
  */
+const [, pro, max] = pricing.plans;
+
+/** The artwork on each paid card is the landing's choice, not the app's. */
 export const paidPlans = [
-  { tier: "pro", monthly: 99, yearly: 1068, seats: 3, trialDays: 7, art: 0 },
-  { tier: "max", monthly: 299, yearly: 2868, seats: 10, trialDays: 7, art: 2 },
+  { ...pro, art: 0 },
+  { ...max, art: 2 },
 ] as const;
 
 export type PaidPlan = (typeof paidPlans)[number];
-const [pro, max] = paidPlans;
 
-/** TODO(pricing): from the app's tier catalog. Agents only Pro and above unlock. */
-export const proAgents: AgentSlug[] = ["business-dashboard", "business-pulse"];
+const tierOf = (slug: AgentSlug) => {
+  const tier = pricing.agents.find((a) => a.slug === slug)?.minTier;
+  if (!tier) throw new Error(`Pricing API: no tier for the agent "${slug}".`);
+  if (tier === "max") throw new Error(`Pricing API: "${slug}" needs Max; the pages only show Pro.`);
+  return tier;
+};
+
+/** Agents only Pro and above unlock. */
+export const proAgents: AgentSlug[] = agents
+  .filter((a) => tierOf(a.slug) === "pro")
+  .map((a) => a.slug);
 
 /** Agents a Free workspace can use, with their free features only. */
-export const freeAgents = agents.filter((a) => !proAgents.includes(a.slug)).map((a) => a.slug);
+export const freeAgents = agents.filter((a) => tierOf(a.slug) === "free").map((a) => a.slug);
 
 /**
  * A cell of the plan comparison: included, unavailable, or a number shown through the
@@ -38,10 +47,10 @@ type Feature =
   | "scheduled"
   | "experts";
 
-/**
- * The plan comparison table, one row per feature, with Free, Pro and Max cells.
- * TODO(pricing): from the app's tier catalog, with the plans above.
- */
+/** Features the page has a label for; the app may list others, which are left out. */
+const known = new Set<string>(["encryption", "full", "learning", "scheduled", "experts"]);
+
+/** The plan comparison table, one row per feature, with Free, Pro and Max cells. */
 export const compareRows: { key: Feature; cells: readonly [Cell, Cell, Cell] }[] = [
   {
     key: "agents",
@@ -53,17 +62,18 @@ export const compareRows: { key: Feature; cells: readonly [Cell, Cell, Cell] }[]
   },
   { key: "seats", cells: [false, ["seats", pro.seats], ["seats", max.seats]] },
   { key: "trial", cells: [false, ["days", pro.trialDays], ["days", max.trialDays]] },
-  { key: "encryption", cells: [true, true, true] },
-  { key: "full", cells: [false, true, true] },
-  { key: "learning", cells: [false, false, true] },
-  { key: "scheduled", cells: [false, false, true] },
-  { key: "experts", cells: [false, false, true] },
+  ...pricing.features
+    .filter((f) => known.has(f.key))
+    .map((f) => ({
+      key: f.key as Feature,
+      cells: [f.tiers.free, f.tiers.pro, f.tiers.max] as const,
+    })),
 ];
 
 export type Interval = "month" | "year";
 
 /** The view the page opens with, as on the app's page; `?billing=monthly` overrides it. */
-export const defaultInterval: Interval = "year";
+export const defaultInterval: Interval = pricing.defaultInterval;
 
 /** What a yearly plan costs per month, and what it saves against twelve monthly payments. */
 export function yearlyDeal(plan: PaidPlan) {

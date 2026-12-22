@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { agents, type AgentSlug } from "./data.ts";
+import { getChangelog, type ApiMedia, type ApiRelease } from "./services/changelog-service.ts";
 
 const agentSlugs = agents.map((a) => a.slug) as [AgentSlug, ...AgentSlug[]];
 
@@ -10,17 +11,7 @@ const agentSlugs = agents.map((a) => a.slug) as [AgentSlug, ...AgentSlug[]];
  */
 const { APP_API_URL } = process.env;
 
-/** URL of an app API endpoint, such as `public/changelog`, with its query parameters. */
-const appApi = (path: string, params: Record<string, string> = {}) => {
-  const url = new URL(path.replace(/^\//, ""), APP_API_URL!.replace(/\/?$/, "/"));
-  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
-  return url;
-};
-
 const media = z.object({ url: z.string().url(), alt: z.string().min(1) });
-
-type ApiMedia = { url: string; alt: string };
-type ApiRelease = { week: string; cover?: ApiMedia; items?: { image?: ApiMedia }[] };
 
 /** Whether a URL serves an image; checked once per URL. */
 const imageChecks = new Map<string, Promise<boolean>>();
@@ -51,15 +42,12 @@ const keepIfLoads = async (m: ApiMedia | undefined) => {
 const changelog = defineCollection({
   loader: async () => {
     const fetchLocale = async (locale: "en" | "ar") => {
-      const url = appApi("public/changelog", { locale });
       let releases: ApiRelease[];
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
-        ({ releases } = (await res.json()) as { releases: ApiRelease[] });
+        ({ releases } = await getChangelog({ baseUrl: APP_API_URL!, locale }));
       } catch (error) {
         if (!import.meta.env.DEV) throw error;
-        console.warn(`Changelog API unavailable, skipping the changelog in dev: ${url}`);
+        console.warn("Changelog API unavailable, skipping the changelog in dev:", error);
         return [];
       }
       return Promise.all(

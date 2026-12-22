@@ -11,6 +11,7 @@ import {
 import { mailtoLink } from "@/lib/mailto.ts";
 import { useSubmission } from "@/lib/use-submission.ts";
 import { partnerLists } from "@/partners-data.ts";
+import { submitPartnerApplication } from "@/services/forms-service.ts";
 import { applyPayload } from "./apply-payload.ts";
 import { applyRows } from "./apply-summary.ts";
 import { empty, LAST_STEP, stepFields } from "./apply-data.ts";
@@ -41,7 +42,7 @@ export function useApplyForm() {
     mode: "onTouched",
   });
   const values = useWatch({ control });
-  const submission = useSubmission("partner-applications");
+  const submission = useSubmission(submitPartnerApplication);
   const { terms, reload: reloadTerms } = usePartnerTerms(lang);
   // The values that were sent: trimmed, the email lowercased, the phone as digits.
   const [sent, setSent] = useState<PartnerData | null>(null);
@@ -67,7 +68,7 @@ export function useApplyForm() {
   const send = async (data: PartnerData) => {
     if (!terms) return;
     setSent(data);
-    const result = await submission.send(applyPayload(data, locale, terms.version));
+    const result = await submission.send(applyPayload(data, lang, terms.version));
     if (!result.ok && result.error === "terms-stale") {
       // The wording changed since this page loaded: show the new one and ask again.
       setValue("agree", false);

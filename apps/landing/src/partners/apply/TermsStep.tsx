@@ -3,7 +3,7 @@ import { Honeypot } from "@/components/form/Honeypot.tsx";
 import { PrivacyNote } from "@/components/form/PrivacyNote.tsx";
 import { SubmitError } from "@/components/form/SubmitError.tsx";
 import { Turnstile } from "@/components/form/Turnstile.tsx";
-import type { PartnerTerms } from "@/lib/forms-api.ts";
+import type { PartnerTermsResponse } from "@/services/forms-service.ts";
 import type { Submission } from "@/lib/use-submission.ts";
 import { AgreeField } from "./AgreeField.tsx";
 import type { PartnerControl } from "./apply-data.ts";
@@ -20,7 +20,7 @@ export function TermsStep({
 }: {
   control: PartnerControl;
   f: (key: string) => string;
-  terms: PartnerTerms | null | undefined;
+  terms: PartnerTermsResponse | null | undefined;
   onRetryTerms: () => void;
   submission: Submission;
   mailto: string;

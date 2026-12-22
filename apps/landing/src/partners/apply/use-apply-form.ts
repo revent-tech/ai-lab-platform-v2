@@ -8,7 +8,6 @@ import {
   type PartnerData,
   type PartnerValues,
 } from "@/lib/form-schemas.ts";
-import { track } from "@/lib/events.ts";
 import { mailtoLink } from "@/lib/mailto.ts";
 import { useSubmission } from "@/lib/use-submission.ts";
 import { partnerLists } from "@/partners-data.ts";
@@ -90,7 +89,6 @@ export function useApplyForm() {
       // Only this step's fields have to be right before the next one opens.
       if (await trigger([...stepFields[step]!], { shouldFocus: true })) {
         submission.clearError();
-        track("form_step_completed", { form: "partner-applications", step: step + 1 });
         goTo(step + 1);
       }
       return;

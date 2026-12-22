@@ -3,7 +3,7 @@
  * in the app.
  */
 import { APP_URL } from "../lib/env.ts";
-import { track } from "../lib/events.ts";
+import { reportFormResult } from "../lib/form-result.ts";
 import type { Locale } from "../lib/site.ts";
 import { apiUrl } from "./api-url.ts";
 
@@ -72,15 +72,15 @@ async function postForm(endpoint: string, request: object): Promise<FormResponse
     });
     const data: unknown = await res.json().catch(() => null);
     if (res.ok && (data as { ok?: unknown } | null)?.ok === true) {
-      track("form_submitted", { form: endpoint });
+      reportFormResult({ endpoint });
       return { ok: true };
     }
     const code = (data as { error?: unknown } | null)?.error;
     const error = typeof code === "string" && known.has(code) ? (code as FormError) : "error";
-    track("form_failed", { form: endpoint, error, status: res.status });
+    reportFormResult({ endpoint, error, status: res.status });
     return { ok: false, error };
   } catch {
-    track("form_failed", { form: endpoint, error: "network" });
+    reportFormResult({ endpoint, error: "network" });
     return { ok: false, error: "network" };
   }
 }

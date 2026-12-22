@@ -1,28 +1,20 @@
 /**
  * Starts PostHog in the browser. astro.config.mjs adds this file to every page of a build that has
- * PUBLIC_POSTHOG_KEY, and never to the dev server. The SDK itself loads once the page is idle;
- * events from before that wait for it.
+ * PUBLIC_POSTHOG_KEY, and never to the dev server.
  */
-import { APP_URL } from "./lib/env.ts";
-import { onTrack } from "./lib/events.ts";
-import { trackPage } from "./lib/track-page.ts";
+import posthog from "posthog-js";
+import { onFormResult } from "./lib/form-result.ts";
+import { posthogOptions } from "./lib/posthog-options.ts";
 
-type Send = (name: string, properties: object) => void;
-let send: Send | undefined;
-const waiting: Parameters<Send>[] = [];
+const environment = import.meta.env.PUBLIC_SENTRY_ENVIRONMENT || "production";
 
-onTrack((name, properties) => {
-  if (send) send(name, properties);
-  else waiting.push([name, properties]);
+posthog.init(import.meta.env.PUBLIC_POSTHOG_KEY, {
+  ...posthogOptions(environment),
+  // The project also holds the older app's events, so each of ours says where it is from.
+  loaded: (ph) => ph.register({ app: "landing-v2", environment }),
 });
-trackPage(APP_URL);
 
-async function start() {
-  const { startPosthog } = await import("./lib/posthog-sdk.ts");
-  send = await startPosthog();
-  for (const event of waiting.splice(0)) send(...event);
-}
-
-// Safari has no requestIdleCallback.
-if ("requestIdleCallback" in window) requestIdleCallback(() => void start(), { timeout: 3000 });
-else setTimeout(() => void start(), 1500);
+// PostHog captures clicks by itself, but only we know whether a form went through.
+onFormResult(({ endpoint, ...result }) =>
+  posthog.capture(result.error ? "form_failed" : "form_submitted", { form: endpoint, ...result }),
+);

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { onTrack } from "../lib/events.ts";
+import { onFormResult } from "../lib/form-result.ts";
 import {
   getPartnerTerms,
   submitBespokeLead,
@@ -55,7 +55,7 @@ describe("submitting a form", () => {
 
   it("reports the outcome without anything the visitor typed", async () => {
     const listen = vi.fn();
-    onTrack(listen);
+    onFormResult(listen);
     answer({ ok: true });
     await submitBespokeLead(lead);
     answer({ error: "captcha" }, 400);
@@ -63,9 +63,9 @@ describe("submitting a form", () => {
     unreachable();
     await submitBespokeLead(lead);
     expect(listen.mock.calls).toEqual([
-      ["form_submitted", { form: "bespoke-leads" }],
-      ["form_failed", { form: "bespoke-leads", error: "captcha", status: 400 }],
-      ["form_failed", { form: "bespoke-leads", error: "network" }],
+      [{ endpoint: "bespoke-leads" }],
+      [{ endpoint: "bespoke-leads", error: "captcha", status: 400 }],
+      [{ endpoint: "bespoke-leads", error: "network" }],
     ]);
   });
 });

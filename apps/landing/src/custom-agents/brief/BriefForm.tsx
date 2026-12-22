@@ -15,7 +15,6 @@ export function BriefForm() {
   return (
     <Card asChild>
       <form
-        data-track="bespoke-leads"
         onSubmit={submit}
         noValidate
         autoComplete="off"

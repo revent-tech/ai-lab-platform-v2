@@ -119,11 +119,13 @@ export default defineConfig({
         "media-src 'self'",
         `connect-src 'self' ${[appOrigin, ...turnstileOrigin, ...sentryOrigin, ...posthogOrigins].join(" ")}`,
         ...(turnstileOrigin.length ? [`frame-src ${turnstileOrigin.join(" ")}`] : []),
+        // PostHog compresses recordings in a worker.
+        ...(posthogOrigins.length ? ["worker-src 'self' blob:"] : []),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
-      scriptDirective: { resources: ["'self'", ...turnstileOrigin] },
+      scriptDirective: { resources: ["'self'", ...turnstileOrigin, ...posthogOrigins] },
       // Radix's scroll lock adds this one inline <style> when a dialog opens.
       styleDirective: {
         // React's style props become style attributes.

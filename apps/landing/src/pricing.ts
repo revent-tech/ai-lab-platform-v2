@@ -4,19 +4,24 @@ import { agents, type AgentSlug } from "./data";
 /**
  * Plans, agent tiers and plan features come from the app's `GET /public/pricing`, fetched when the
  * site is built or started (see pricing-plugin.mjs), so a price change needs a rebuild but no edit
- * here. Prices are whole US dollars; `yearly` is the total for the year.
+ * here. If that read fails, `pricingAvailable` is false, the lists here are empty and no prices are shown. Prices are whole US dollars; `yearly` is the total for the year.
  */
-const [, pro, max] = pricing.plans;
+export const pricingAvailable = pricing !== null;
+const [, pro, max] = pricing?.plans ?? [];
 
 /** The artwork on each paid card is the landing's choice, not the app's. */
-export const paidPlans = [
-  { ...pro, art: 0 },
-  { ...max, art: 2 },
-] as const;
+export const paidPlans =
+  pro && max
+    ? [
+        { ...pro, art: 0 },
+        { ...max, art: 2 },
+      ]
+    : [];
 
 export type PaidPlan = (typeof paidPlans)[number];
 
 const tierOf = (slug: AgentSlug) => {
+  if (!pricing) return undefined;
   const tier = pricing.agents.find((a) => a.slug === slug)?.minTier;
   if (!tier) throw new Error(`Pricing API: no tier for the agent "${slug}".`);
   if (tier === "max") throw new Error(`Pricing API: "${slug}" needs Max; the pages only show Pro.`);
@@ -51,29 +56,32 @@ type Feature =
 const known = new Set<string>(["encryption", "full", "learning", "scheduled", "experts"]);
 
 /** The plan comparison table, one row per feature, with Free, Pro and Max cells. */
-export const compareRows: { key: Feature; cells: readonly [Cell, Cell, Cell] }[] = [
-  {
-    key: "agents",
-    cells: [
-      ["count", freeAgents.length],
-      ["count", agents.length],
-      ["count", agents.length],
-    ],
-  },
-  { key: "seats", cells: [false, ["seats", pro.seats], ["seats", max.seats]] },
-  { key: "trial", cells: [false, ["days", pro.trialDays], ["days", max.trialDays]] },
-  ...pricing.features
-    .filter((f) => known.has(f.key))
-    .map((f) => ({
-      key: f.key as Feature,
-      cells: [f.tiers.free, f.tiers.pro, f.tiers.max] as const,
-    })),
-];
+export const compareRows: { key: Feature; cells: readonly [Cell, Cell, Cell] }[] =
+  pricing && pro && max
+    ? [
+        {
+          key: "agents",
+          cells: [
+            ["count", freeAgents.length],
+            ["count", agents.length],
+            ["count", agents.length],
+          ],
+        },
+        { key: "seats", cells: [false, ["seats", pro.seats], ["seats", max.seats]] },
+        { key: "trial", cells: [false, ["days", pro.trialDays], ["days", max.trialDays]] },
+        ...pricing.features
+          .filter((f) => known.has(f.key))
+          .map((f) => ({
+            key: f.key as Feature,
+            cells: [f.tiers.free, f.tiers.pro, f.tiers.max] as const,
+          })),
+      ]
+    : [];
 
 export type Interval = "month" | "year";
 
 /** The view the page opens with, as on the app's page; `?billing=monthly` overrides it. */
-export const defaultInterval: Interval = pricing.defaultInterval;
+export const defaultInterval: Interval = pricing?.defaultInterval ?? "year";
 
 /** What a yearly plan costs per month, and what it saves against twelve monthly payments. */
 export function yearlyDeal(plan: PaidPlan) {

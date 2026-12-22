@@ -8,7 +8,7 @@ import { localePath } from "../i18n";
 import { guideHref } from "../lib/guides";
 import { agentArt, agents, departments } from "../data";
 import { anchor, block, buttonRow, wrap } from "../lib/layout";
-import { proAgents } from "../pricing";
+import { pricingAvailable, proAgents } from "../pricing";
 import { Icon } from "./Icon";
 
 export function Catalog() {
@@ -56,9 +56,11 @@ export function Catalog() {
                 <Icon name="up" className="absolute end-[22px] top-6" />
                 <h3>{tAgents(`${a.slug}.name`)}</h3>
                 <p className="mt-[5px] text-base">{tAgents(`${a.slug}.summary`)}</p>
-                <span className="mt-3 inline-block rounded-full border border-border px-2.5 py-0.5 text-xs">
-                  {t(proAgents.includes(a.slug) ? "plan.pro" : "plan.free")}
-                </span>
+                {pricingAvailable && (
+                  <span className="mt-3 inline-block rounded-full border border-border px-2.5 py-0.5 text-xs">
+                    {t(proAgents.includes(a.slug) ? "plan.pro" : "plan.free")}
+                  </span>
+                )}
               </a>
             ) : null,
           )}

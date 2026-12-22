@@ -17,6 +17,7 @@ export function PricingFaq() {
   const t = useTranslations("pricing.faq");
   const { list } = useAgentNames();
   const [pro, max] = paidPlans;
+  if (!pro || !max) return null;
   const values = {
     count: String(freeAgents.length),
     proAgents: list(proAgents),

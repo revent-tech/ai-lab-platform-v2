@@ -35,9 +35,8 @@ const keepIfLoads = async (m: ApiMedia | undefined) => {
 
 /**
  * Releases from the app's changelog API, fetched once per language at build time, with ids
- * `<locale>/<week>`. A failing API fails the build rather than ship an old list, but an image
- * that does not load is left out with a warning. In `astro dev` an unreachable API only warns and
- * the changelog is empty, so the rest of the site keeps working without the app running.
+ * `<locale>/<week>`. A failing API or an image that does not load only warns, so the site still
+ * builds: the changelog is then empty, or the image left out.
  */
 const changelog = defineCollection({
   loader: async () => {
@@ -46,9 +45,8 @@ const changelog = defineCollection({
       try {
         ({ releases } = await getChangelog({ baseUrl: APP_API_URL!, locale }));
       } catch (error) {
-        if (!import.meta.env.DEV) throw error;
-        console.warn("Changelog API unavailable, skipping the changelog in dev:", error);
-        return [];
+        console.warn("Changelog API unavailable, building without the changelog:", error);
+        return null;
       }
       return Promise.all(
         releases.map(async (r) => ({
@@ -64,7 +62,9 @@ const changelog = defineCollection({
         })),
       );
     };
-    return (await Promise.all([fetchLocale("en"), fetchLocale("ar")])).flat();
+    // Both languages or neither: one alone would fail the check that they match.
+    const locales = await Promise.all([fetchLocale("en"), fetchLocale("ar")]);
+    return locales.every((releases) => releases !== null) ? locales.flat() : [];
   },
   schema: z.object({
     week: z.string().regex(/^\d{4}-W\d{2}$/),

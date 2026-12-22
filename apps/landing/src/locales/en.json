@@ -468,6 +468,10 @@
         "experts": "Direct access to Revent experts"
       }
     },
+    "unavailable": {
+      "title": "Pricing is unavailable right now",
+      "body": "We can’t show our plans at the moment. Please check back soon."
+    },
     "enterprise": {
       "name": "Enterprise Ultimate",
       "body": "Unlimited agent access, custom features and seat limits, and a service agreement tailored to your team.",
@@ -4135,6 +4139,7 @@
     }
   },
   "changelog": {
+    "empty": "No updates to show right now.",
     "eyebrow": "Changelog",
     "titleA": "What's new in ",
     "titleB": "Revent AI Lab",

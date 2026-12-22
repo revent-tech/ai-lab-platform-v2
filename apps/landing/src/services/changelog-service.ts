@@ -30,7 +30,7 @@ export async function getChangelog({
   locale,
 }: ChangelogRequest): Promise<ChangelogResponse> {
   const url = apiUrl(baseUrl, "public/changelog", { locale });
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`Changelog API: ${url} returned ${res.status}`);
   return (await res.json()) as ChangelogResponse;
 }

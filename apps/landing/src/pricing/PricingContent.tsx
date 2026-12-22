@@ -11,7 +11,15 @@ import { FreeCard } from "@/pricing/FreeCard.tsx";
 import { PaidCard } from "@/pricing/PaidCard.tsx";
 import { dealPill, planName } from "@/pricing/plan-styles.ts";
 import { PricingFaq } from "@/pricing/PricingFaq.tsx";
-import { defaultInterval, paidPlans, usd, yearlyDeal, type Interval } from "@/pricing.ts";
+import { PricingUnavailable } from "@/pricing/PricingUnavailable.tsx";
+import {
+  defaultInterval,
+  paidPlans,
+  pricingAvailable,
+  usd,
+  yearlyDeal,
+  type Interval,
+} from "@/pricing.ts";
 
 /** `?billing=monthly` or `?billing=yearly` picks the view, as on the app's page. */
 function readInterval(): Interval {
@@ -74,41 +82,51 @@ export function PricingContent() {
           <p className="text-[clamp(17px,1.35vw,21px)] max-[540px]:mx-auto max-[540px]:max-w-[350px] max-[540px]:text-base">
             {t("subtitle")}
           </p>
-          <ToggleGroup
-            variant="segmented"
-            className="mt-[31px]"
-            aria-label={t("interval.label")}
-            value={interval}
-            onValueChange={(v) => v && choose(v as typeof interval)}
-          >
-            {(["month", "year"] as const).map((value) => (
-              <ToggleGroupItem key={value} value={value}>
-                {t(value === "month" ? "interval.monthly" : "interval.yearly")}
-                {value === "year" && (
-                  <span className={cn(dealPill, "max-[540px]:px-[7px] max-[540px]:text-[11px]")}>
-                    {t("interval.saveUpTo", { percent: String(bestSaving) })}
-                  </span>
-                )}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          <div className="sr-only" role="status">
-            {status}
-          </div>
+          {pricingAvailable && (
+            <>
+              <ToggleGroup
+                variant="segmented"
+                className="mt-[31px]"
+                aria-label={t("interval.label")}
+                value={interval}
+                onValueChange={(v) => v && choose(v as typeof interval)}
+              >
+                {(["month", "year"] as const).map((value) => (
+                  <ToggleGroupItem key={value} value={value}>
+                    {t(value === "month" ? "interval.monthly" : "interval.yearly")}
+                    {value === "year" && (
+                      <span
+                        className={cn(dealPill, "max-[540px]:px-[7px] max-[540px]:text-[11px]")}
+                      >
+                        {t("interval.saveUpTo", { percent: String(bestSaving) })}
+                      </span>
+                    )}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+              <div className="sr-only" role="status">
+                {status}
+              </div>
+            </>
+          )}
         </section>
 
-        <section
-          aria-label={t("plansLabel")}
-          className={cn(
-            wrap,
-            "grid grid-cols-3 gap-5 max-[1100px]:w-[94%] max-[1100px]:gap-3.5 max-[900px]:w-[90%] max-[900px]:max-w-[560px] max-[900px]:grid-cols-1 max-[900px]:gap-6",
-          )}
-        >
-          <FreeCard />
-          {paidPlans.map((plan) => (
-            <PaidCard key={plan.tier} plan={plan} interval={interval} />
-          ))}
-        </section>
+        {pricingAvailable ? (
+          <section
+            aria-label={t("plansLabel")}
+            className={cn(
+              wrap,
+              "grid grid-cols-3 gap-5 max-[1100px]:w-[94%] max-[1100px]:gap-3.5 max-[900px]:w-[90%] max-[900px]:max-w-[560px] max-[900px]:grid-cols-1 max-[900px]:gap-6",
+            )}
+          >
+            <FreeCard />
+            {paidPlans.map((plan) => (
+              <PaidCard key={plan.tier} plan={plan} interval={interval} />
+            ))}
+          </section>
+        ) : (
+          <PricingUnavailable />
+        )}
 
         <section
           className={cn(
@@ -128,17 +146,21 @@ export function PricingContent() {
           </Button>
         </section>
 
-        <p
-          className={cn(
-            wrap,
-            "mt-[26px] max-w-[760px] text-center text-sm max-[900px]:max-w-[540px]",
-          )}
-        >
-          {t("note")}
-        </p>
+        {pricingAvailable && (
+          <>
+            <p
+              className={cn(
+                wrap,
+                "mt-[26px] max-w-[760px] text-center text-sm max-[900px]:max-w-[540px]",
+              )}
+            >
+              {t("note")}
+            </p>
 
-        <Compare />
-        <PricingFaq />
+            <Compare />
+            <PricingFaq />
+          </>
+        )}
       </main>
     </>
   );

@@ -35,7 +35,7 @@ export type PricingResponse = z.infer<typeof schema>;
 /** Throws on a failing or malformed answer. */
 export async function getPricing({ baseUrl }: PricingRequest): Promise<PricingResponse> {
   const url = apiUrl(baseUrl, "public/pricing");
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`Pricing API: ${url} returned ${res.status}`);
   const parsed = schema.safeParse(await res.json());
   if (!parsed.success) {

@@ -23,4 +23,4 @@ Each endpoint the landing calls is a function in `src/services`, taking a typed 
 | `getPartnerTerms`                               | `GET public/partner-terms`                                      | Browser, partner application                   |
 | `submitBespokeLead`, `submitPartnerApplication` | `POST public/bespoke-leads`, `POST public/partner-applications` | Browser, the two forms                         |
 
-If pricing cannot be read, a build fails, and so do the dev pages that show plans. A failing changelog only warns in dev, but stops a build.
+The site still builds and runs when the app cannot be reached, with a warning in the log: the pricing page says prices are unavailable, agent cards drop their plan label and the changelog is empty. `APP_API_URL` must still be set.

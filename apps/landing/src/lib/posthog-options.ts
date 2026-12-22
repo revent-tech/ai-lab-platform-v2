@@ -23,6 +23,8 @@ export const posthogOptions = (environment: string) =>
     // The EU cloud, which the security page names.
     api_host: "https://eu.i.posthog.com",
     defaults: "2026-08-30",
+    // Page speed is off in the project's settings, so it is turned on here.
+    capture_performance: { web_vitals: true, network_timing: true },
     // Sentry handles errors.
     capture_exceptions: false,
     // Not used here. Flag requests skip `before_send`, and surveys would be the older app's.

@@ -1,0 +1,39 @@
+name: Checks
+
+# Lint, format, type checks and the full test suite with coverage thresholds, on every pull request.
+# Tests are deliberately not a git hook.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      # --ignore-scripts skips the root "prepare" script, which installs git hooks.
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # The type check needs Astro's generated types, which are not committed. Generating them loads
+      # astro.config.mjs, which wants these URLs; nothing is deployed and no app needs to answer.
+      - run: bunx astro sync
+        working-directory: apps/landing
+        env:
+          APP_API_URL: http://localhost:3001/api
+          PUBLIC_APP_URL: http://localhost:3001
+          PUBLIC_SITE_URL: http://localhost:4321
+          PUBLIC_CDN_HOST: cdn.example.com
+      - run: bunx turbo run lint format check-types test:coverage --continue

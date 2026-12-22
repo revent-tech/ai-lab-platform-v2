@@ -1,0 +1,3 @@
+# Bun reads this from the current folder only, so apps/landing has its own.
+[test]
+preload = ["./scripts/no-bun-test.ts"]

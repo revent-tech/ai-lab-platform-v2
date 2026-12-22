@@ -8,7 +8,10 @@
     "build": "bun run check-locales && astro build",
     "preview": "astro preview",
     "check-types": "bun run check-locales && tsc --noEmit -p tsconfig.json",
-    "check-locales": "bun scripts/check-locales.ts"
+    "check-locales": "bun scripts/check-locales.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -27,6 +30,8 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "~7.0.2"
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
   }
 }

@@ -28,6 +28,10 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 - **One component per file, one responsibility per file.** A component lives in its own PascalCase file named after it. State and side effects go in a `use-*.ts` hook, pure mapping (payloads, summaries, data tables) in plain `.ts` files, and a screen is a thin composition of those pieces. A feature with several parts gets a folder (`custom-agents/brief/`, `partners/apply/`); pieces shared by several features live in `components/<area>/` (for example `components/form/`) or `lib/`. Calls to the app's API live in `apps/landing/src/services/`: one function per endpoint, taking a typed request and returning a typed promise. If a file grows past a screenful of JSX, split it.
 - Use `bun` (not npm/yarn/pnpm). Add dependencies with `bun add` in the target workspace.
 
+## Tests
+
+Vitest, in `apps/landing`, covers plain logic only: validation, payloads, API handling and data mapping, not components or pages. Run them with `bun run test`; `bun test` is Bun's own runner, which `bunfig.toml` stops with a message. A test sits beside its file as `*.test.ts`; shared fixtures are in `src/test/`. The config is a plain `vitest.config.ts`, not Astro's `getViteConfig()`, which needs a `.env` and fetches pricing. Coverage thresholds apply to the files listed in `coverage.include`; a new kind of logic file must be added there.
+
 ## Styling and brand
 
 - **Tailwind v4 utility classes first.** Class names must be literal strings, since Tailwind cannot detect composed ones. CSS files hold only theme tokens, `@font-face` and base typography.
@@ -41,7 +45,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 ## Before finishing a change
 
 ```sh
-bunx turbo run lint format check-types build
+bunx turbo run lint format check-types test:coverage build
 ```
 
 Use `bun run format:fix` to fix formatting.

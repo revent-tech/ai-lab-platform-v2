@@ -18,3 +18,16 @@ posthog.init(import.meta.env.PUBLIC_POSTHOG_KEY, {
 onFormResult(({ endpoint, ...result }) =>
   posthog.capture(result.error ? "form_failed" : "form_submitted", { form: endpoint, ...result }),
 );
+
+// Nor does it see videos. Each one counts once, however often it is paused or changes theme.
+// Media events do not bubble, hence the capture phase.
+const played = new WeakSet<EventTarget>();
+document.addEventListener(
+  "play",
+  ({ target }) => {
+    if (!(target instanceof HTMLVideoElement) || played.has(target)) return;
+    played.add(target);
+    posthog.capture("video_played", { video: new URL(target.src).pathname });
+  },
+  { capture: true },
+);

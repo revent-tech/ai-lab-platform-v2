@@ -3567,7 +3567,7 @@
         [
           "Sentry",
           "Error monitoring",
-          "Error reports from our servers and from the browser, plus page-load timings and notices of failed form submissions from this website, with an approximate location. Personal-data capture is switched off, and Sentry runs no session recording (product analytics is PostHog, above)."
+          "Error reports from our servers and from the browser, plus page-load timings and notices of failed form submissions from this website, with the browser, operating system and an approximate location. Personal-data capture is switched off, and Sentry runs no session recording (product analytics is PostHog, above)."
         ],
         [
           "GitHub",

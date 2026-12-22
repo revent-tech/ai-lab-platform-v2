@@ -30,6 +30,7 @@ describe("sentryOptions", () => {
     expect(options.dataCollection).toMatchObject({
       userInfo: false,
       cookies: false,
+      httpHeaders: { request: { allow: ["User-Agent"] }, response: false },
       httpBodies: [],
       urlQueryParams: false,
     });

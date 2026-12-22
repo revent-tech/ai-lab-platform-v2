@@ -7,7 +7,8 @@ import type { BrowserOptions, ExhaustiveDataCollection } from "@sentry/astro";
 const dataCollection = {
   userInfo: false,
   cookies: false,
-  httpHeaders: { request: false, response: false },
+  // The user agent alone, so an error shows its browser and OS. `userInfo` keeps the IP out.
+  httpHeaders: { request: { allow: ["User-Agent"] }, response: false },
   httpBodies: [],
   urlQueryParams: false,
   graphQL: { document: false, variables: false },

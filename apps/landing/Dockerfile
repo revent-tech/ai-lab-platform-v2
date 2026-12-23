@@ -45,6 +45,10 @@ ARG PUBLIC_SENTRY_DSN
 ARG PUBLIC_SENTRY_ENVIRONMENT
 ARG PUBLIC_SENTRY_RELEASE
 ENV PUBLIC_SENTRY_DSN=$PUBLIC_SENTRY_DSN PUBLIC_SENTRY_ENVIRONMENT=$PUBLIC_SENTRY_ENVIRONMENT PUBLIC_SENTRY_RELEASE=$PUBLIC_SENTRY_RELEASE
+# PostHog, optional. Without PUBLIC_POSTHOG_KEY the site ships no PostHog code. Its events carry
+# PUBLIC_SENTRY_ENVIRONMENT, and sessions are recorded only when that is "production".
+ARG PUBLIC_POSTHOG_KEY
+ENV PUBLIC_POSTHOG_KEY=$PUBLIC_POSTHOG_KEY
 # SENTRY_AUTH_TOKEN is a build secret, not an argument, so it stays out of the image's history.
 # With it, the build uploads source maps to Sentry and deletes them from dist.
 RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN \

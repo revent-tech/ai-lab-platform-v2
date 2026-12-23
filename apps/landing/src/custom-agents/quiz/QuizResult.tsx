@@ -41,7 +41,9 @@ export function QuizResult({ q, go }: Props) {
           </Collapsible>
         )}
         {q.pain.trim() && (
-          <p className="mt-3 text-base [word-break:break-word]">{t("yourTask") + q.pain.trim()}</p>
+          <p className="ph-no-capture mt-3 text-base [word-break:break-word]">
+            {t("yourTask") + q.pain.trim()}
+          </p>
         )}
       </div>
       <div className="mt-[25px] flex flex-wrap items-center justify-between gap-3">

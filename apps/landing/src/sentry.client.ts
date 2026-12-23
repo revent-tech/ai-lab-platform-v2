@@ -3,7 +3,7 @@
  * PUBLIC_SENTRY_DSN is set (see astro.config.mjs).
  */
 import * as Sentry from "@sentry/astro";
-import { onFormFailure } from "./lib/form-failure.ts";
+import { onFormResult } from "./lib/form-result.ts";
 import { sentryOptions } from "./lib/sentry-options.ts";
 
 Sentry.init(
@@ -15,4 +15,6 @@ Sentry.init(
   }),
 );
 
-onFormFailure((failure) => Sentry.logger.warn("Form submission failed", failure));
+onFormResult((result) => {
+  if (result.error) Sentry.logger.warn("Form submission failed", result);
+});

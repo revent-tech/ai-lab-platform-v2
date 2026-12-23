@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { onFormFailure } from "../lib/form-failure.ts";
+import { onFormResult } from "../lib/form-result.ts";
 import {
   getPartnerTerms,
   submitBespokeLead,
@@ -53,18 +53,17 @@ describe("submitting a form", () => {
     expect(await submitBespokeLead(lead)).toEqual({ ok: false, error: "network" });
   });
 
-  it("reports a failure without anything the visitor typed", async () => {
+  it("reports the outcome without anything the visitor typed", async () => {
     const listen = vi.fn();
-    onFormFailure(listen);
+    onFormResult(listen);
     answer({ ok: true });
     await submitBespokeLead(lead);
-    expect(listen).not.toHaveBeenCalled();
-
     answer({ error: "captcha" }, 400);
     await submitBespokeLead(lead);
     unreachable();
     await submitBespokeLead(lead);
     expect(listen.mock.calls).toEqual([
+      [{ endpoint: "bespoke-leads" }],
       [{ endpoint: "bespoke-leads", error: "captcha", status: 400 }],
       [{ endpoint: "bespoke-leads", error: "network" }],
     ]);

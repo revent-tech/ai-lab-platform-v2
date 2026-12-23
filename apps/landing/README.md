@@ -14,7 +14,12 @@ bunx turbo dev --filter=landing
 
 ## Sentry
 
-`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-failure.ts`.
+`src/sentry.client.ts` starts Sentry in the browser, and the integration in `astro.config.mjs` adds it to every page when `PUBLIC_SENTRY_DSN` is set. The options are in `src/lib/sentry-options.ts`. Errors carry the visitor's IP address, headers and URL parameters; form contents, cookies and Session Replay stay off. The security page (`security` in both locale files) describes what Sentry receives, so change its text along with these options. Islands do not import the SDK; a failed form post reaches it through `src/lib/form-result.ts`.
+
+`src/posthog.client.ts` starts PostHog in builds that have `PUBLIC_POSTHOG_KEY`; the dev server never loads it. PostHog captures page views, clicks, heatmaps and page speed by itself, so name the clicks that matter as actions in PostHog rather than in code. The only events of our own are `form_submitted`, `form_failed` and `video_played`. The options are in `src/lib/posthog-options.ts`.
+
+- **Labels:** the PostHog project also holds the older app's events, so every event carries `app: landing-v2` and `environment` (from `PUBLIC_SENTRY_ENVIRONMENT`). Filter on `app` in every insight.
+- **Recordings** run in production only, with typing masked. Give an element that repeats typed text the `ph-no-capture` class. Addresses lose their query strings before anything is sent, as the security page says.
 
 ## App API
 

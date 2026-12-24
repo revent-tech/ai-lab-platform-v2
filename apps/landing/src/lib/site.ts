@@ -17,6 +17,7 @@ export const localePath = (locale: Locale, path: string) =>
 /** The site's pages and their paths (without a locale prefix). */
 export const PAGES: Record<string, string> = {
   home: "/",
+  explore: "/explore",
   pricing: "/pricing",
   privacy: "/privacy",
   terms: "/terms",

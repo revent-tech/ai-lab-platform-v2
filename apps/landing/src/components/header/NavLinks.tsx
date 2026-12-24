@@ -39,12 +39,13 @@ export function NavLinks({
 }: Props) {
   const t = useTranslations("header");
   const locale = useLocale();
-  // Section links go to the home page, so they also work from other pages.
+  // Section links go to the home page, so they also work from other pages. Agents has its own
+  // page, and is also marked while its section of the home page is in view.
   const home = localePath(locale);
   const pricing = localePath(locale, "/pricing");
-  // An agent's guide sits under Agents.
+  // The agent list and each agent's guide sit under Agents.
   const path = usePath();
-  const onGuide = /\/agents\//.test(path);
+  const onAgents = /\/agents\/|\/explore\/?$/.test(path);
   const current = (id: string) => (active === id ? "location" : undefined);
   const resourcesActive = active !== null && !NAV_IDS.includes(active);
 
@@ -64,9 +65,9 @@ export function NavLinks({
         {t("product")}
       </a>
       <a
-        href={`${home}#agents`}
+        href={localePath(locale, "/explore")}
         className={navItem}
-        aria-current={onGuide ? "page" : current("agents")}
+        aria-current={onAgents ? "page" : current("agents")}
       >
         {t("agents")}
       </a>

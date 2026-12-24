@@ -7,6 +7,7 @@ import { Language } from "@/components/sections/Language.tsx";
 import { Tour } from "@/components/sections/Tour.tsx";
 import { Trust } from "@/components/sections/Trust.tsx";
 import { Updates } from "@/components/sections/Updates.tsx";
+import { ExploreHero } from "@/explore/ExploreHero.tsx";
 import { NotFoundContent } from "@/NotFoundContent.tsx";
 import { LegalContent } from "@/LegalContent.tsx";
 import type { TeaserRelease } from "../lib/changelog.ts";
@@ -22,14 +23,21 @@ type Static =
   | "Updates"
   | "Founders"
   | "End"
+  | "ExploreHero"
   | "Footer"
   | "NotFound"
   | "Legal";
 
-const sections = { Tour, Language, Trust, Integrations, Brief, Founders, End } as unknown as Record<
-  string,
-  () => React.ReactNode
->;
+const sections = {
+  Tour,
+  Language,
+  Trust,
+  Integrations,
+  Brief,
+  Founders,
+  End,
+  ExploreHero,
+} as unknown as Record<string, () => React.ReactNode>;
 
 /** Markup that is drawn at build time and never hydrated. */
 export function Static({

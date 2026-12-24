@@ -1,0 +1,24 @@
+---
+import Page from "../components/Page.astro";
+import { Static } from "../components/Static.tsx";
+import ExploreIsland from "../components/islands/ExploreIsland.tsx";
+import { localePath, pick, type Locale } from "../lib/site.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const path = localePath(locale, "/explore");
+---
+
+<Page locale={locale} page="explore" path="/explore">
+  <main>
+    <Static name="ExploreHero" locale={locale} path={path} />
+    <ExploreIsland
+      client:load
+      locale={locale}
+      path={path}
+      messages={pick(locale, "explore", "agents", "departments")}
+    />
+    <Static name="End" locale={locale} path={path} />
+  </main>
+</Page>

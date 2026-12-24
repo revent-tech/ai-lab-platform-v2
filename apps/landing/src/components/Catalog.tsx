@@ -66,6 +66,11 @@ export function Catalog() {
           )}
         </div>
         <div className={buttonRow}>
+          <Button asChild>
+            <a href={localePath(locale, "/explore")}>
+              {t("explore")} <Icon name="right" />
+            </a>
+          </Button>
           <Button asChild variant="outline">
             <a href={localePath(locale, "/pricing")}>{t("compare")}</a>
           </Button>

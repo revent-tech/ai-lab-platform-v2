@@ -54,7 +54,7 @@ export function NotFoundContent() {
                 <a href={localePath(locale)}>{t("home")}</a>
               </Button>
               <Button asChild variant="outline">
-                <a href={`${localePath(locale)}#agents`}>{t("agents")}</a>
+                <a href={localePath(locale, "/explore")}>{t("agents")}</a>
               </Button>
               <Button asChild variant="outline">
                 <a href={localePath(locale, "/pricing")}>{t("pricing")}</a>

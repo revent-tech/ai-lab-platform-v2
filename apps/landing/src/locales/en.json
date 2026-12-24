@@ -38,6 +38,10 @@
     "changelog": {
       "title": "Changelog — Revent AI Lab",
       "description": "A weekly record of what we ship to Revent AI Lab: new agents, improvements and fixes."
+    },
+    "explore": {
+      "title": "Explore agents — Revent AI Lab",
+      "description": "Browse 14 ready-made AI agents by department and plan. See what each one does and start with a free agent."
     }
   },
   "common": {
@@ -186,7 +190,31 @@
       "free": "Free",
       "pro": "Pro"
     },
-    "compare": "Compare plans"
+    "compare": "Compare plans",
+    "explore": "Explore agents"
+  },
+  "explore": {
+    "eyebrow": "Agent marketplace",
+    "title": "Find the right agent<br></br><em>for the job.</em>",
+    "subtitle": "Browse {count} ready-made agents by department. See how each one works, then put it on your team.",
+    "listTitle": "All agents",
+    "planFilter": "Filter by plan",
+    "departmentFilter": "Filter by department",
+    "showing": "Showing {count} of {total} agents",
+    "plans": {
+      "all": "All plans",
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "guide": "How it works",
+    "tryFree": "Try free",
+    "seePlans": "See plans",
+    "custom": {
+      "eyebrow": "Custom agents",
+      "title": "Need something else?",
+      "body": "We design and build agents around the way your team works.",
+      "cta": "See custom agents"
+    }
   },
   "overview": {
     "eyebrow": "Revent AI Lab",

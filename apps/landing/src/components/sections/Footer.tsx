@@ -11,7 +11,7 @@ const footerGroups = [
   {
     key: "product",
     links: [
-      { id: "agents", to: "/#agents" },
+      { id: "agents", to: "/explore" },
       { id: "custom-agents", to: "/custom-agents" },
       { id: "pricing", to: "/pricing" },
     ],

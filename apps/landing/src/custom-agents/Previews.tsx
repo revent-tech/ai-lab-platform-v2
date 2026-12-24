@@ -111,7 +111,7 @@ export function Previews() {
                   aria-label={t("prev")}
                   onClick={() => move(-1)}
                 >
-                  <PIcon name="right" className="rotate-180 rtl:rotate-0" />
+                  <PIcon name="right" className="rotate-180" />
                 </Button>
                 <span dir="ltr" className="text-sm font-medium tabular-nums">
                   {`${index + 1} / ${cards.length}`}

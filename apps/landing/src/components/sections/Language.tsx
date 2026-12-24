@@ -45,7 +45,7 @@ export function Language() {
         <Badge variant="eyebrow">{t("eyebrow")}</Badge>
         <h2>{t.rich("title", { br })}</h2>
         <p>{t("body")}</p>
-        <a className={textLink} href={`${localePath(locale, "/")}#agents`}>
+        <a className={textLink} href={localePath(locale, "/explore")}>
           {t("link")} <Icon name="right" />
         </a>
       </div>

@@ -77,7 +77,7 @@ export function GuideContent({ slug }: { slug: GuideSlug }) {
             <nav aria-label={t("breadcrumb")}>
               <ol className="m-0 flex list-none items-center gap-[11px] p-0 text-[15px] font-medium text-muted-foreground">
                 <li>
-                  <a className={link} href={`${localePath(locale)}#agents`}>
+                  <a className={link} href={localePath(locale, "/explore")}>
                     {t("agents")}
                   </a>
                 </li>

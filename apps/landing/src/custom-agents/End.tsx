@@ -10,7 +10,6 @@ import { cn } from "@repo/ui/lib/utils";
 import { useLocale, useTranslations } from "use-intl";
 import { PIcon } from "@/components/marketing/icons.tsx";
 import { Talk } from "@/components/marketing/Talk.tsx";
-import { APP_URL } from "@/data";
 import { awards, press } from "@/custom-agents-data.ts";
 import { localePath } from "@/i18n/index.ts";
 import { anchor, block, split, wrap } from "@/lib/layout.ts";
@@ -135,7 +134,7 @@ export function End() {
           <p className="mt-2.5 max-w-[55ch] text-base">{t("ready.text")}</p>
         </div>
         <Button asChild variant="outline" size="sm" className="ms-auto max-[740px]:ms-0">
-          <a href={`${APP_URL}/#agents`}>
+          <a href={localePath(locale, "/explore")}>
             {t("ready.cta")}
             <PIcon name="up" />
           </a>

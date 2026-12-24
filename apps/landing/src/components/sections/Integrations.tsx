@@ -1,8 +1,9 @@
 import { Badge } from "@repo/ui/components/badge";
 import { cn } from "@repo/ui/lib/utils";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/data";
+import { localePath } from "@/i18n";
 import { anchor, block, textLink, wrap } from "@/lib/layout";
 
 type ToolLabel = "driveSheets" | "embed" | "chat" | "x" | "supplier";
@@ -33,6 +34,7 @@ const toolIcon = "size-[26px] object-contain max-[780px]:size-5";
 
 export function Integrations() {
   const t = useTranslations("integrations");
+  const locale = useLocale();
   return (
     <section className={cn(wrap, block, anchor, "text-center")} id="integrations">
       <Badge variant="eyebrow" className="justify-center">
@@ -64,7 +66,7 @@ export function Integrations() {
           );
         })}
       </div>
-      <a className={cn(textLink, "justify-center")} href="#agents">
+      <a className={cn(textLink, "justify-center")} href={localePath(locale, "/explore")}>
         {t("link")} <Icon name="right" />
       </a>
     </section>

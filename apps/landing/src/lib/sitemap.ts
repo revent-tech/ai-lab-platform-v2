@@ -4,7 +4,7 @@ import { LOCALES, PAGES, localePath } from "./site.ts";
  * Public pages that the app serves on this site's domain. This sitemap replaces the app's own, so
  * they are listed here. They have one address for both languages.
  */
-export const APP_PAGES = ["/explore", "/request-access"];
+export const APP_PAGES = ["/explore"];
 
 /** The sitemap: every landing page in each language, then the app's public pages. */
 export function sitemapXml(siteUrl: string) {

@@ -13,7 +13,6 @@ describe("sitemapXml", () => {
 
   it("lists the app's public pages once, without an Arabic address", () => {
     expect(locs).toContain("https://site.test/explore");
-    expect(locs).toContain("https://site.test/request-access");
     expect(locs).not.toContain("https://site.test/ar/explore");
   });
 });

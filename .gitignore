@@ -40,3 +40,6 @@ yarn-error.log*
 # Claude Code preview servers (per machine)
 .claude/launch.json
 .astro
+
+# Marketing films and their sources: too heavy for the repo
+/docs/marketing/

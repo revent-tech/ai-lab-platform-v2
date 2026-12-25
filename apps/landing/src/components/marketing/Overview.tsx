@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@repo/ui/components/dialog";
 import { useLocale, useTranslations } from "use-intl";
+import { MEDIA_ORIGIN } from "@/lib/media.ts";
 
 /** The custom agents film in a dialog: narrated in the page language and drawn for the theme. */
 export function Overview({
@@ -35,7 +36,7 @@ export function Overview({
           preload="metadata"
           aria-label={t("dialogTitle")}
           poster={`${film}-${theme}.jpg`}
-          src={`${film}-${theme}.mp4`}
+          src={`${MEDIA_ORIGIN}${film}-${theme}.mp4`}
         >
           <track
             kind="captions"

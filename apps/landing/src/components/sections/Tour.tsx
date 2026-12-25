@@ -2,6 +2,7 @@ import { Badge } from "@repo/ui/components/badge";
 import { cn } from "@repo/ui/lib/utils";
 import { useLocale, useTranslations } from "use-intl";
 import { anchor, block, wrap } from "@/lib/layout";
+import { MEDIA_ORIGIN } from "@/lib/media.ts";
 
 export function Tour() {
   const t = useTranslations("tour");
@@ -22,9 +23,9 @@ export function Tour() {
         preload="none"
         aria-label={t("label")}
         poster={`${tour}-light.jpg`}
-        src={`${tour}-light.mp4${revision}`}
+        src={`${MEDIA_ORIGIN}${tour}-light.mp4${revision}`}
         data-dark-poster={`${tour}-dark.jpg`}
-        data-dark-src={`${tour}-dark.mp4${revision}`}
+        data-dark-src={`${MEDIA_ORIGIN}${tour}-dark.mp4${revision}`}
       >
         <track
           kind="captions"

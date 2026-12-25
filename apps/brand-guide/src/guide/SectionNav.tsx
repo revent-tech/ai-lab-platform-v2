@@ -1,22 +1,13 @@
-import { exampleGroups } from "@/guide/examples.ts";
+import type { Page } from "@/pages/pages.ts";
 
-const LINKS = [
-  ["identity", "Logo"],
-  ["colors", "Color"],
-  ["typography", "Type"],
-  ["shape", "Shape"],
-  ["agents", "Agents"],
-  ...exampleGroups.map((group) => [group.id, group.title] as const),
-  ["voice", "Voice"],
-] as const;
-
-export function SectionNav() {
+/** The sections of the page being read. */
+export function SectionNav({ page }: { page: Page }) {
   return (
     <nav
-      aria-label="Sections"
+      aria-label={`Sections of ${page.title}`}
       className="mx-auto flex w-[min(1176px,91%)] gap-5 overflow-x-auto pb-3 text-sm whitespace-nowrap [scrollbar-width:none]"
     >
-      {LINKS.map(([id, title]) => (
+      {page.sections.map(([id, title]) => (
         <a
           key={id}
           href={`#${id}`}

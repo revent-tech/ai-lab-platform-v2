@@ -20,7 +20,15 @@ export function Agents() {
             <span lang="ar" dir="rtl" className="block text-sm">
               {a.arabic}
             </span>
-            <span className="text-[13px] text-muted-foreground">{a.form}</span>
+            <span className="block text-[13px] text-muted-foreground">{a.form}</span>
+            <a
+              href={a.image}
+              download={`${a.slug}.webp`}
+              aria-label={`Download ${a.name} artwork`}
+              className="rounded-[4px] text-[13px] underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              Download
+            </a>
           </li>
         ))}
       </ul>

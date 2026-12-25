@@ -12,6 +12,8 @@ export default defineConfig({
       "@": path("./src"),
       // Logos, artwork, fonts and agent data come straight from the kit, never from copies.
       "@kit": path("../../docs/brand-kit/v2.2"),
+      // Posters, captions and one-pagers that the landing publishes.
+      "@landing": path("../landing/public/media"),
     },
   },
   // Relative URLs, so the built guide also works from a subfolder.

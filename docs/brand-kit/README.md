@@ -2,11 +2,11 @@
 
 `v2.2/` is the Revent AI Lab brand kit, edition 2.2, stored here as the source of truth for brand questions. Start with `v2.2/START HERE.txt` and `v2.2/Brand guide.pdf`.
 
-Left out to keep the repo small (they are in the original `Revent-Brand-Kit-v2.2.zip`): `Campaigns/`, `Reels/`, the 1600 px `Artwork/*.png` (the WebP set in `Artwork/Web/` is kept) and `Source/Revent-Agent-Forms.blend`.
+Left out to keep the repo small (they are in the original `Revent-Brand-Kit-v2.2.zip`): the 1600 px `Artwork/*.png` (the WebP set in `Artwork/Web/` is kept), `Reels/Reel guide.pdf` (the same pages as `Reel guide.html`) and `Source/Revent-Agent-Forms.blend`. `Campaigns/Web/` holds the 26 campaign graphics as JPEGs made from the 29 MB of originals in `Campaigns/*.png`.
 
-Also removed: `UI/`, `Forms/` and `Components/`, the kit's own HTML components, which `@repo/ui` replaces. The kit's `Start.html` relied on them, so its agent list and component previews no longer work; `Campaign Studio.html` is unaffected. The kit's text files still mention these folders.
+Also removed: `UI/`, `Forms/` and `Components/`, the kit's own HTML components, which `@repo/ui` replaces. The kit's `Start.html` relied on them, so its agent list and component previews no longer work. `Campaign Studio.html` is removed too: the guide's Studio page (`apps/brand-guide/src/studio`) replaces it, and `Start.html` links to it no longer work. The kit's text files still mention these folders.
 
-The guide to work from is `apps/brand-guide`, which reads its logos, artwork, fonts, colors and agent data from this folder.
+The guide to work from is `apps/brand-guide`, which reads its logos, artwork, fonts, colors, agent data, campaigns, copy and reel files from this folder, and adds prompts.
 
 Do not edit files under `v2.2/`. For a new edition, add `v3.x/` beside it and update the comparison below.
 

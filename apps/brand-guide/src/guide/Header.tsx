@@ -3,14 +3,18 @@ import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 import { MoonIcon, SunIcon } from "lucide-react";
 import type { Locale } from "@/guide/locale.ts";
 import { Logo } from "@/guide/Logo.tsx";
+import { PageNav } from "@/guide/PageNav.tsx";
 import { SectionNav } from "@/guide/SectionNav.tsx";
+import type { Page } from "@/pages/pages.ts";
 
 export function Header({
+  page,
   locale,
   dark,
   onLocale,
   onTheme,
 }: {
+  page: Page;
   locale: Locale;
   dark: boolean;
   onLocale: (locale: Locale) => void;
@@ -19,7 +23,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md">
       <div className="mx-auto flex w-[min(1176px,91%)] items-center justify-between gap-4 py-3.5">
-        <a href="#top" className="shrink-0">
+        <a href="#start" className="shrink-0">
           <Logo className="block w-[148px] max-[560px]:w-[132px]" />
         </a>
         <div className="flex items-center gap-2">
@@ -43,7 +47,8 @@ export function Header({
           </Button>
         </div>
       </div>
-      <SectionNav />
+      <PageNav page={page} />
+      {page.sections.length > 0 && <SectionNav page={page} />}
     </header>
   );
 }

@@ -42,7 +42,7 @@ Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/too
 Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/styles/global.css`).
 
 - **Reusable primitives** (button, badge, dialog, accordion) live in `packages/ui/src/components`. Page-specific components stay in `apps/landing`.
-- **Brand guide:** `bun run --cwd apps/brand-guide dev` opens the guide, built from `@repo/ui` itself, with each example's code. It replaces the kit's own component pages.
+- **Brand guide:** `bun run --cwd apps/brand-guide dev` opens the guide, built from `@repo/ui` itself, with each example's code. It also covers marketing, video, reels and a prompt library; add a prompt as a Markdown file, as `apps/brand-guide/src/prompts/README.md` explains. It replaces the kit's own component pages.
 - **Brand kit:** the full Revent kit is in `docs/brand-kit/v2.2/`; see [docs/brand-kit/README.md](docs/brand-kit/README.md) for what differs from the repo. Check it before any brand decision.
 - **Brand tokens** are vendored in `packages/ui/src/styles/brand-tokens.css`. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values, and do not edit it by hand. Kit v2.2 no longer ships that file, so when the kit changes, update its values from the kit's `Source/brand-tokens.json`.
 - **Theme:** light and dark, set as `data-theme` on `<html>`. It follows the system setting until the visitor chooses, and the choice is shared with the app (`revent.theme`). `packages/ui/src/styles/globals.css` maps the shadcn variable names onto the kit's semantic tokens.

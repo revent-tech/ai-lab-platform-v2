@@ -16,6 +16,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 ## Layout
 
 - `apps/landing`: Astro + React + TypeScript marketing site (static pages with React islands). The product app will be a separate Vite app.
+- `apps/brand-guide`: the brand guide, an internal Vite app that shows the brand and every `@repo/ui` component live (`bun run --cwd apps/brand-guide dev`). It is not deployed.
 - `packages/ui`: shared shadcn-style components, brand tokens and theme (`@repo/ui`).
 - `packages/typescript-config`: shared tsconfig presets (`base`, `react-library`, `vite-react`).
 
@@ -36,6 +37,8 @@ Vitest, in `apps/landing`, covers plain logic only: validation, payloads, API ha
 
 - **Tailwind v4 utility classes first.** Class names must be literal strings, since Tailwind cannot detect composed ones. CSS files hold only theme tokens, `@font-face` and base typography.
 - **Reusable primitives go in `packages/ui`; page-specific code stays in `apps/landing`.** Components follow shadcn (new-york) conventions on the `radix-ui` package; write them by hand, not through the CLI.
+- **`@repo/ui` is the only component library.** It replaces the kit's own HTML components, which were removed from `docs/brand-kit/v2.2/`; do not add them back. When you add or change a component, add or update its example in `apps/brand-guide/src/examples/<group>/` and list new files in `src/guide/examples.ts`. The guide shows each example's own source, so keep examples short and real. In this theme `rounded-sm` to `rounded-xl` are 16 to 28px; write smaller corners as `rounded-[12px]`.
+- **Status colors for text** are `text-success`, `text-warning`, `text-error` and `text-info`. The kit's `--status-*` variables are for fills and icons, and are too light for small text.
 - **The full brand kit is stored in `docs/brand-kit/v2.2/`** (see `docs/brand-kit/README.md` for what differs from the repo). Check it before any brand decision.
 - **Follow the Revent brand kit.** Colors come from the vendored `packages/ui/src/styles/brand-tokens.css`: use its variables, never raw hex values, and never sample colors by eye. Do not edit that file by hand. Kit v2.2 no longer ships it (only `Source/palette.css` and `Source/brand-tokens.json`, whose values it matches), so when the kit changes, update its values from `docs/brand-kit/<version>/Source/brand-tokens.json`. Its font stacks (Inter, Aeonik, Anton, Readex and others) are not in the kit and are unused; do not use them.
 - Type follows the kit's web components: Manrope for headlines (variable, weight 650 for display text) and DM Sans for body and UI, both shipped as the kit's variable fonts in `apps/landing/public/fonts`; IBM Plex Sans Arabic for Arabic (400/500/600/700). The tokens are `--font-headline` (Manrope) and `--font-brand` (DM Sans) in `packages/ui/src/styles/globals.css`, and the product app uses the same. Roboto is not used; the kit reserves it for corporate documents. Arabic keeps zero letter-spacing and at least 1.55 line-height. The logo lockup is never narrower than 132px (use the mark alone below that) and keeps clear space of 30% of its height.

@@ -1,5 +1,4 @@
 import artwork from "@kit/Agent artwork.png";
-import guide from "@kit/Brand guide.pdf?url";
 import onePagerAr from "@landing/revent-ai-lab-one-pager-ar.pdf?url";
 import onePagerEn from "@landing/revent-ai-lab-one-pager-en.pdf?url";
 import { DownloadList } from "@/guide/DownloadList.tsx";
@@ -17,12 +16,6 @@ const FILES = [
     text: "The PDF the landing page offers",
     url: onePagerAr,
     file: "Revent-AR.pdf",
-  },
-  {
-    name: "Brand guide PDF",
-    text: "The kit's 16 pages, for people outside the team",
-    url: guide,
-    file: "Revent-brand-guide.pdf",
   },
   {
     name: "Agent artwork sheet",

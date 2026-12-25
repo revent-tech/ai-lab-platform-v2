@@ -39,7 +39,7 @@ export function ReelFiles() {
     <Section
       id="reel-files"
       title="Files"
-      text="From the CEO Brain reel, to start a new one from. The finished reel itself is not in the kit."
+      text="From the CEO Brain reel, to start a new one from. The finished reel, its footage and its sound are in the revent-film project."
     >
       <DownloadList files={FILES} />
     </Section>

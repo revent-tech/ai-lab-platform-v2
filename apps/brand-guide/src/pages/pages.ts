@@ -31,8 +31,9 @@ export const topics: Page[] = [
   {
     id: "foundations",
     title: "Foundations",
-    text: "Logo, color, type, shape, the 14 agents and how we write.",
+    text: "What we say we do, logo, color, type, shape, the 14 agents and how we write.",
     sections: [
+      ["positioning", "Positioning"],
       ["identity", "Logo"],
       ["colors", "Color"],
       ["typography", "Type"],

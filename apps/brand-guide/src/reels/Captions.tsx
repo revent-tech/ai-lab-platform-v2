@@ -4,10 +4,7 @@ import { Section } from "@/guide/Section.tsx";
 const RULES = [
   ["Two lines at most", "Shorten a long cue or split it across shots."],
   ["Size", "At least 4.5% of the frame's height: 87 px on a 1920 px reel."],
-  [
-    "English type",
-    "Inter, 500 to 600. The kit does not ship the font, so get it from its own site.",
-  ],
+  ["English type", "Inter, 500 to 600. Install Inter.ttf from docs/brand-kit/v2.2/Fonts."],
   [
     "Arabic type",
     "IBM Plex Sans Arabic, aligned right, with 15% more line height and no letter spacing.",

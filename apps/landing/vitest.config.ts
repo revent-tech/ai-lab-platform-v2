@@ -41,7 +41,7 @@ export default defineConfig({
         "src/data.ts",
         "src/partners-data.ts",
         "src/custom-agents-data.ts",
-        "src/lib/{guide-art,layout,scroll,theme,tour-video,use-submission}.ts",
+        "src/lib/{guide-art,layout,media,scroll,theme,tour-video,use-submission}.ts",
       ],
       reporter: ["text", "html"],
       // A little below what the tests reach, so coverage cannot slip unnoticed.

@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
 import { pricingData } from "./pricing-plugin.mjs";
+import { MEDIA_ORIGIN } from "./src/lib/media.ts";
 
 // Astro runs under Node, which does not read .env by itself. Values already in the environment
 // win, so a deploy's build arguments override the file.
@@ -116,7 +117,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "media-src 'self'",
+        `media-src 'self' ${MEDIA_ORIGIN}`,
         `connect-src 'self' ${[appOrigin, ...turnstileOrigin, ...sentryOrigin, ...posthogOrigins].join(" ")}`,
         ...(turnstileOrigin.length ? [`frame-src ${turnstileOrigin.join(" ")}`] : []),
         // PostHog compresses recordings in a worker.

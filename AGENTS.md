@@ -31,7 +31,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 
 ## Tests
 
-Vitest, in `apps/landing`, covers plain logic only: validation, payloads, API handling and data mapping, not components or pages. Run them with `bun run test`; `bun test` is Bun's own runner, which `bunfig.toml` stops with a message. A test sits beside its file as `*.test.ts`; shared fixtures are in `src/test/`. The config is a plain `vitest.config.ts`, not Astro's `getViteConfig()`, which needs a `.env` and fetches pricing. Coverage thresholds apply to the files listed in `coverage.include`; a new kind of logic file must be added there. `.github/workflows/checks.yml` runs lint, format, type checks and the suite with coverage on every pull request; the pre-commit hook does not run tests.
+Vitest, in `apps/landing` and `apps/brand-guide`, covers plain logic only: validation, payloads, API handling and data mapping, not components or pages. Run them with `bun run test`; `bun test` is Bun's own runner, which `bunfig.toml` stops with a message. A test sits beside its file as `*.test.ts`; the landing's shared fixtures are in `src/test/`. The landing's config is a plain `vitest.config.ts`, not Astro's `getViteConfig()`, which needs a `.env` and fetches pricing. Coverage thresholds apply to the files listed in `coverage.include`; a new kind of logic file must be added there. `.github/workflows/checks.yml` runs lint, format, type checks and the suite with coverage on every pull request; the pre-commit hook does not run tests.
 
 ## Styling and brand
 

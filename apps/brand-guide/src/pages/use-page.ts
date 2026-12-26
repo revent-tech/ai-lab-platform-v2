@@ -1,7 +1,8 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { decodeHash } from "@/lib/hash.ts";
 import { pageOf } from "@/pages/pages.ts";
 
-const currentHash = () => decodeURIComponent(location.hash.slice(1));
+const currentHash = () => decodeHash(location.hash);
 
 function subscribe(onChange: () => void) {
   addEventListener("hashchange", onChange);

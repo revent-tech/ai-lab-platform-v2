@@ -11,6 +11,12 @@
     },
     "check-types": {
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/brand-kit/v2.2/Source/*.json"]
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/brand-kit/v2.2/**"]
+    },
+    "test:coverage": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/brand-kit/v2.2/**"]
     }
   }
 }

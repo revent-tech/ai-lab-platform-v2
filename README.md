@@ -28,7 +28,7 @@ New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScri
 - [Astro](https://astro.build/) for the landing's dev server and builds
 - [Vite](https://vite.dev/) for the product app (planned)
 - [TypeScript](https://www.typescriptlang.org/) for type checking
-- [Vitest](https://vitest.dev/) for unit tests and coverage (the landing's report is written to `apps/landing/coverage/`)
+- [Vitest](https://vitest.dev/) for unit tests and coverage (each app's report is written to its `coverage/` folder)
 - [Tailwind CSS v4](https://tailwindcss.com/) for styling, with [shadcn](https://ui.shadcn.com/)-style components built on Radix
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
 - [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for formatting (`.oxfmtrc.json`)

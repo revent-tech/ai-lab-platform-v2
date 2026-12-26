@@ -7,7 +7,10 @@ import type { Design } from "@/studio/presets.ts";
 /** Redraws the graphic on every change, and saves it as a PNG. */
 export function useCanvas(design: Design, name: string) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  // Remembers which design it is about, so a design that is still loading never counts as ready
+  // and a download cannot save the graphic before it.
+  const [last, setLast] = useState<{ design: Design; state: "ready" | "failed" }>();
+  const state = last?.design === design ? last.state : "loading";
 
   useEffect(() => {
     let stale = false;
@@ -15,9 +18,9 @@ export function useCanvas(design: Design, name: string) {
       (images) => {
         if (stale || !ref.current) return;
         draw(ref.current, design, images);
-        setState("ready");
+        setLast({ design, state: "ready" });
       },
-      () => !stale && setState("failed"),
+      () => !stale && setLast({ design, state: "failed" }),
     );
     return () => {
       stale = true;
@@ -25,7 +28,7 @@ export function useCanvas(design: Design, name: string) {
   }, [design]);
 
   const download = () => {
-    if (!ref.current) return;
+    if (!ref.current || state !== "ready") return;
     const { width, height } = formatOf(design.format);
     const link = document.createElement("a");
     // Not toBlob: browsers put it off until they are idle, which can take seconds.

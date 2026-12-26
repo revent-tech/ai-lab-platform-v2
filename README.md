@@ -16,6 +16,7 @@ bun install
 | Path                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
 | `apps/landing`               | Astro + React + TypeScript landing page (Revent AI Lab)             |
+| `apps/brand-guide`           | Brand guide: the brand and every `@repo/ui` component, live         |
 | `packages/ui`                | Shared shadcn-style components, brand tokens and theme (`@repo/ui`) |
 | `packages/typescript-config` | Shared `tsconfig` presets: `base`, `react-library`, `vite-react`    |
 
@@ -27,7 +28,7 @@ New apps go in `apps/*`, shared packages in `packages/*`. Everything is TypeScri
 - [Astro](https://astro.build/) for the landing's dev server and builds
 - [Vite](https://vite.dev/) for the product app (planned)
 - [TypeScript](https://www.typescriptlang.org/) for type checking
-- [Vitest](https://vitest.dev/) for unit tests and coverage (the landing's report is written to `apps/landing/coverage/`)
+- [Vitest](https://vitest.dev/) for unit tests and coverage (each app's report is written to its `coverage/` folder)
 - [Tailwind CSS v4](https://tailwindcss.com/) for styling, with [shadcn](https://ui.shadcn.com/)-style components built on Radix
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting (`.oxlintrc.json`)
 - [oxfmt](https://oxc.rs/docs/guide/usage/formatter) for formatting (`.oxfmtrc.json`)
@@ -41,7 +42,8 @@ Linting and formatting run as [root tasks](https://turborepo.dev/docs/guides/too
 Style with Tailwind utility classes. Keep CSS files to theme tokens, `@font-face` and base typography (`apps/landing/src/styles/global.css`).
 
 - **Reusable primitives** (button, badge, dialog, accordion) live in `packages/ui/src/components`. Page-specific components stay in `apps/landing`.
-- **Brand kit:** the full Revent kit is in `docs/brand-kit/v2.2/`; see [docs/brand-kit/README.md](docs/brand-kit/README.md) for what differs from the repo. Check it before any brand decision.
+- **Brand guide:** `bun run --cwd apps/brand-guide dev` opens the guide, built from `@repo/ui` itself, with each example's code. It also covers marketing, video, reels and a prompt library; add a prompt as a Markdown file, as `apps/brand-guide/src/prompts/README.md` explains. It replaces the kit's own component pages.
+- **Brand kit:** the Revent kit's source files are in `docs/brand-kit/v2.2/`; see [docs/brand-kit/README.md](docs/brand-kit/README.md) for what differs from the repo. Check it before any brand decision.
 - **Brand tokens** are vendored in `packages/ui/src/styles/brand-tokens.css`. Use its variables (`var(--color-brand-indigo)`, `--gradient-brand`, ...) instead of raw hex values, and do not edit it by hand. Kit v2.2 no longer ships that file, so when the kit changes, update its values from the kit's `Source/brand-tokens.json`.
 - **Theme:** light and dark, set as `data-theme` on `<html>`. It follows the system setting until the visitor chooses, and the choice is shared with the app (`revent.theme`). `packages/ui/src/styles/globals.css` maps the shadcn variable names onto the kit's semantic tokens.
 - **Type:** Manrope for headlines, DM Sans for body and UI, IBM Plex Sans Arabic for Arabic. Font files are vendored from the kit in `apps/landing/public/fonts`.
@@ -110,6 +112,18 @@ curl -X POST -H "x-api-key: $DOKPLOY_API_KEY" -H "content-type: application/json
 ```
 
 `DOKPLOY_URL` is the Dokploy panel address and the application id is in the application's URL in the dashboard. Never commit the API key; `.env` is git-ignored.
+
+### Brand guide
+
+The guide is a separate application with its own image. It takes no build arguments or secrets.
+
+- **Source:** the same repository, Dockerfile `apps/brand-guide/Dockerfile`, build context `/` (the repo root), port 80.
+- **Access:** the image has no sign-in of its own, so anyone with the address can open it. Protect it in Dokploy (the application's **Advanced** tab, **Security**) or in front of the domain. It tells search engines not to index it.
+
+```sh
+docker build -f apps/brand-guide/Dockerfile -t brand-guide .
+docker run --rm -p 8081:80 brand-guide
+```
 
 ## Useful links
 

@@ -1,0 +1,11 @@
+{
+  "extends": "@repo/typescript-config/vite-react.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kit/*": ["../../docs/brand-kit/v2.2/*"],
+      "@landing/*": ["../landing/public/media/*"]
+    }
+  },
+  "include": ["src"]
+}

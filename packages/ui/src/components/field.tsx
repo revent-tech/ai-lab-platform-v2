@@ -13,11 +13,20 @@ function Field({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function FieldHint({ className, ...props }: React.ComponentProps<"small">) {
+/** Helper text under a control; `success` confirms that the value was accepted. */
+function FieldHint({
+  className,
+  tone = "default",
+  ...props
+}: React.ComponentProps<"small"> & { tone?: "default" | "success" }) {
   return (
     <small
       data-slot="field-hint"
-      className={cn("block text-[13px] text-muted-foreground", className)}
+      className={cn(
+        "block text-[13px]",
+        tone === "success" ? "font-semibold text-success" : "text-muted-foreground",
+        className,
+      )}
       {...props}
     />
   );

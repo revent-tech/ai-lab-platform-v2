@@ -1,0 +1,9 @@
+﻿Seconds,First frame (0-based),Next cut (exclusive),Beat,Reference action,New script,Screen copy,Evidence or approval,Owner
+0–4.5,0,270,Quantity change,Add a zero to 500. Show the supplier call approaching.,,,,
+4.5–6.5,270,390,Agent reveal,Bring in CEO Brain’s teal stack and say the agent name.,,,,
+6.5–13,390,780,Show the source,"Ask the question, show the answer and open Friday’s note.",,,,
+13–17,780,1020,Next decision,Highlight the Thursday delivery question before the call.,,,,
+17–20,1020,1200,A second story,Match the phone framing as the applicant leaves an interview.,,,,
+20–26,1200,1560,Capture a promise,Show a voice note in a linked chat. Hold the saved state.,,,,
+26–30,1560,1800,Show the follow-up,A private brief surfaces the reminder. The applicant taps Send.,,,,
+30–35,1800,2100,Close the story,Settle the teal form and hold “Start with one note.”,,,,

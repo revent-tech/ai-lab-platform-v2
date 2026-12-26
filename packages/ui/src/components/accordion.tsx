@@ -24,14 +24,21 @@ function AccordionItem({
 function AccordionTrigger({
   className,
   children,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  /** `sm` is for lists inside an app screen or a panel. */
+  size?: "default" | "sm";
+}) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 cursor-pointer items-center justify-between gap-4 py-[21px] text-start text-[21px] font-medium tracking-[-0.02em] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-[560px]:text-lg [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 cursor-pointer items-center justify-between gap-4 text-start tracking-[-0.02em] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&[data-state=open]>svg]:rotate-180",
+          size === "sm"
+            ? "py-[13px] text-[15px] font-semibold"
+            : "py-[21px] text-[21px] font-medium max-[560px]:text-lg",
           className,
         )}
         {...props}

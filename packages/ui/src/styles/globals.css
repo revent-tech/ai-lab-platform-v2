@@ -31,6 +31,10 @@
   /* Kit form states: focus ring/border and error text. */
   --focus: var(--color-brand-indigo);
   --error: var(--status-danger-hover);
+  /* Status colors dark enough for small text, as in the kit's UI and form styles. Mixed from
+     the kit's status tokens, which are meant for fills and icons. */
+  --success: color-mix(in srgb, var(--status-success) 65%, black);
+  --warning: color-mix(in srgb, var(--status-warning) 70%, black);
   /* Kit type: DM Sans for body and UI, Manrope for headlines. These replace the old Roboto,
      Inter and Aeonik stacks that brand-tokens.css still carries. */
   --font-brand: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -50,6 +54,8 @@
   --link: color-mix(in srgb, var(--color-brand-purple) 60%, white);
   --focus: var(--color-accent-sky);
   --error: color-mix(in srgb, var(--color-red-500) 45%, white);
+  --success: color-mix(in srgb, var(--status-success) 60%, white);
+  --warning: color-mix(in srgb, var(--status-warning) 50%, white);
 }
 
 @theme inline {
@@ -73,13 +79,23 @@
   --color-ring: var(--ring);
   --color-focus: var(--focus);
   --color-error: var(--error);
-  /* Brand colour for text and icons; --primary is the fill behind white text. */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--focus);
+  /* Brand color for text and icons; --primary is the fill behind white text. */
   --color-brand: var(--link);
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --font-heading: var(--font-headline);
+
+  --animate-shimmer: shimmer 1.9s linear infinite;
+  @keyframes shimmer {
+    to {
+      background-position: -240% 0;
+    }
+  }
 }
 
 @layer base {

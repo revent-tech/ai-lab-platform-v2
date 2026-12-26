@@ -16,7 +16,7 @@ Turborepo monorepo on Bun workspaces (`apps/*`, `packages/*`). Node >= 24, Bun 1
 ## Layout
 
 - `apps/landing`: Astro + React + TypeScript marketing site (static pages with React islands). The product app will be a separate Vite app.
-- `apps/brand-guide`: the brand guide, an internal Vite app and the one place for the whole brand: foundations, every `@repo/ui` component live, marketing, video, reels and prompts (`bun run --cwd apps/brand-guide dev`). It is not deployed.
+- `apps/brand-guide`: the brand guide, an internal Vite app and the one place for the whole brand: foundations, every `@repo/ui` component live, marketing, video, reels and prompts (`bun run --cwd apps/brand-guide dev`). It deploys as its own image (`apps/brand-guide/Dockerfile`), apart from the landing.
 - `packages/ui`: shared shadcn-style components, brand tokens and theme (`@repo/ui`).
 - `packages/typescript-config`: shared tsconfig presets (`base`, `react-library`, `vite-react`).
 

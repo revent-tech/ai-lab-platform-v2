@@ -113,6 +113,18 @@ curl -X POST -H "x-api-key: $DOKPLOY_API_KEY" -H "content-type: application/json
 
 `DOKPLOY_URL` is the Dokploy panel address and the application id is in the application's URL in the dashboard. Never commit the API key; `.env` is git-ignored.
 
+### Brand guide
+
+The guide is a separate application with its own image. It takes no build arguments or secrets.
+
+- **Source:** the same repository, Dockerfile `apps/brand-guide/Dockerfile`, build context `/` (the repo root), port 80.
+- **Access:** the image has no sign-in of its own, so anyone with the address can open it. Protect it in Dokploy (the application's **Advanced** tab, **Security**) or in front of the domain. It tells search engines not to index it.
+
+```sh
+docker build -f apps/brand-guide/Dockerfile -t brand-guide .
+docker run --rm -p 8081:80 brand-guide
+```
+
 ## Useful links
 
 - [Turborepo tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
